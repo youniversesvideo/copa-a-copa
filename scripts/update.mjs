@@ -80,6 +80,7 @@ function slimPlayer(player) {
       id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies,
       gadgets: names(b.gadgets), starPowers: names(b.starPowers), gears: names(b.gears),
       hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null,
+      gearIds: (b.gears || []).map(g => g.id), hcIds: (b.hyperCharges || []).map(h => h.id),
       ...brawlerExtras(b)
     }))
   };

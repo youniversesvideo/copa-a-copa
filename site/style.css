@@ -269,3 +269,28 @@ a.blink{color:inherit;text-decoration:none;display:inline-flex;align-items:cente
 .btnl.pri{background:var(--n);color:#fff}
 .ilupa{width:20px;height:20px;vertical-align:-4px}
 img.mi{border-radius:6px}
+.wholine{color:#c9cbe6;font-weight:700}
+#whoRest{color:#c9cbe6}
+#who{display:inline}
+/* habilidades con imagen */
+.abil li{align-items:flex-start}
+img.ab{border-radius:10px;flex:none}
+.abph{width:44px;height:44px;border-radius:10px;background:var(--line);flex:none}
+.abico{width:44px;height:44px;flex:none}
+.ck{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--g);border-radius:99px;padding:1px 8px;margin-left:6px;width:auto;vertical-align:2px}
+.ck.no{background:var(--track);color:var(--mute)}
+/* mapas */
+.mapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mapc{display:grid;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;border-top:6px solid var(--mc)}
+.mapc:hover{border-color:var(--mc)}
+.mapc-img{height:150px;background:var(--n);overflow:hidden}
+.mapc-b{padding:12px 14px;display:grid;gap:8px}.mapc-b .bn div{display:grid}
+.mapc-top{display:flex;gap:4px;min-height:30px}
+.mapc .pill{justify-self:start}
+.maphead{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:20px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--mc);border-radius:20px;padding:16px}
+@media(max-width:700px){.maphead{grid-template-columns:minmax(0,1fr)}}
+.maphead-img{border-radius:14px;overflow:hidden;background:var(--n);max-height:420px}
+.mapbig{width:100%;height:auto;display:block}
+.maphead h2{font-size:clamp(32px,5vw,48px);margin:6px 0}
+.sugrow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--track);margin-bottom:8px;color:inherit;text-decoration:none}.sugrow div{display:grid}
+.sugrow:hover{outline:2px solid var(--p)}
