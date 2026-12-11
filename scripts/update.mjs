@@ -235,7 +235,7 @@ function expr(seg) {
   const txt = parts.filter(p => !/^\s*\d+(\.\d+)?\s*$/.test(p)).join(" ");
   return wclean(txt) || null;
 }
-function headClean(h) { return wclean(String(h).replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, "")).trim(); }
+function headClean(h) { return wclean(String(h).replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, "")).split("/")[0].trim(); }
 // Divide el texto por secciones de nivel 2 y, dentro, por nivel 3.
 function sectionTree(w) {
   const out = []; const re = /^(={2,3})\s*(.+?)\s*\1\s*$/gm; let m; const hs = [];
@@ -250,7 +250,7 @@ function kitEs(w) {
   const items = sec => { const list = []; for (const s of sec.subs) { if (/buffie/i.test(s.raw)) { if (list.length) list[list.length - 1].buff = expr(s.body); } else list.push({ name: s.name, desc: expr(s.body), buff: null }); } return list; };
   for (const s of tree) {
     const n = s.name.toLowerCase();
-    if (/^ataque/.test(n)) r.attack = s.subs[0]?.name || null;
+    if (/^ataque/.test(n)) r.attack = s.subs[0]?.name && !/^ataque$/i.test(s.subs[0].name) ? s.subs[0].name : null;
     else if (/súper|superataque/.test(n) && !r.super) r.super = s.subs[0]?.name || null;
     else if (/^gadgets?/.test(n)) r.gadgets = items(s);
     else if (/^habilidades? estelares?/.test(n)) r.stars = items(s);
@@ -294,7 +294,7 @@ async function wikiTexts(api, titles) {
 const KEEP = ["Health", "HealthLabel", "Attack", "AttackLabel", "AttackBullets", "AttackRange", "Reload", "Super", "SuperLabel", "SuperBullets", "SuperRange", "MovementSpeed", "HyperchargeMultiplier", "Gadget1Name", "Gadget1Cooldown", "Gadget2Name", "Gadget2Cooldown", "StarPower1Name", "StarPower1", "StarPower1Label", "StarPower2Name", "StarPower2", "StarPower2Label", "AttackSuperCharge", "Class", "Rarity", "Title"];
 async function updateWiki() {
   const fp = join(DATA, "wiki.json"), old = await readJSON(fp, { at: null, b: {} });
-  if (old.v === 3 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
+  if (old.v === 4 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
   const info = await readJSON(join(DATA, "brawlers-info.json"), []), cat = await readJSON(join(DATA, "brawlers.json"), []);
   const tc = s => String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z0-9])/g, (m, a, c) => a + c.toUpperCase());
   const names = [...new Set([...info.map(b => b.name), ...cat.map(b => tc(b.name)).filter(n => !info.some(i => i.name.toUpperCase() === n.toUpperCase()))])];
@@ -334,7 +334,15 @@ async function updateWiki() {
   const all = await readJSON(join(DATA, "maps-all.json"), { list: [] });
   const keepNames = new Set([...all.list.map(m => m.name), ...Object.values(out).map(b => b.page), ...all.list.map(m => m.mode).filter(Boolean)]);
   const esn = {}; for (const [en, es] of Object.entries(esMap)) if (keepNames.has(en) && es !== en) esn[en] = es;
-  await writeJSON(fp, { v: 3, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", names: esn, b: out });
+  await writeJSON(fp, { v: 4, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", names: esn, b: out });
+  // nombres oficiales compactos para toda la web (mapas y habilidades)
+  const ab = {};
+  for (const b of Object.values(out)) {
+    if (!b.es) continue;
+    for (const k of ["attack", "super", "hyper"]) if (b[k] && b.es[k]) ab[b[k]] = b.es[k];
+    for (const [en, v] of Object.entries(b.es.abil || {})) { const orig = [...(b.order.gadgets || []), ...(b.order.stars || [])].find(n => n.toLowerCase() === en); if (orig && v.name) ab[orig] = v.name; }
+  }
+  await writeJSON(join(DATA, "names-es.json"), { maps: esn, ab });
   return Object.keys(out).length;
 }
 

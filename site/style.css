@@ -418,3 +418,32 @@ a.blink:hover b,a.blink:hover,a.blink:focus-visible{text-decoration:underline;te
 a.blink img{transition:transform .15s}a.blink:hover img{transform:scale(1.08)}
 #newver{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:90;display:flex;gap:12px;align-items:center;background:#141b3a;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-weight:700;max-width:calc(100% - 24px)}
 @media(min-width:901px){#newver{bottom:20px}}
+/* cabecera compacta en móvil */
+@media(max-width:760px){
+  .hd{flex-wrap:nowrap;gap:8px;padding-block:8px}
+  .brand{gap:8px;min-width:0;flex:1}
+  .brand img{width:34px;height:34px;border-radius:10px}
+  .brand>div{min-width:0}
+  .brand h1{font-size:22px;line-height:1.05;margin:0;white-space:nowrap}
+  .wholine{font-size:12.5px;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hd-r{flex-wrap:nowrap;gap:5px}
+  .hd-r .rf{width:36px;height:36px;min-height:36px;padding:0;border-radius:10px}
+  .hd-r .rf.inst{width:36px}.hd-r .rf.inst span{display:none}
+  .lang button{min-height:32px;padding:0 8px;font-size:12px}
+  #upd{display:none}
+  .top.mini .wholine,.top.mini .lang,.top.mini #installBtn,.top.mini #setBtn{display:none}
+  .top.mini .hd{padding-block:5px}
+  .top.mini .brand img{width:28px;height:28px}
+  .top.mini .brand h1{font-size:18px}
+  .top{transition:box-shadow .2s}.top.mini{box-shadow:0 4px 14px #0006}
+}
+@media(max-width:380px){.lang{display:none}.top .brand h1{font-size:19px}}
+.ptype .chip{min-height:34px;padding:0 12px;font-size:13px}.statbox .row,.box>.row{gap:8px;flex-wrap:wrap}
+.note{background:var(--track);border-left:5px solid var(--y);border-radius:12px;padding:10px 12px;margin:10px 0}
+.foot .orig{font-size:12px;opacity:.75}
+@media(max-width:760px){
+  .hd-r .lang{display:none}
+  .brand h1{overflow:hidden;text-overflow:ellipsis}
+  .brand h1 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+.lang2{display:inline-flex!important}.lang2 button{min-height:40px!important;padding:0 16px!important;font-size:15px!important}
