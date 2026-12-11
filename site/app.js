@@ -803,6 +803,7 @@ window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); }
 
 // ───────── acciones ─────────
 document.addEventListener("click", e => {
+  if (e.target.closest("#who")) { e.preventDefault(); $("findbar").hidden = true; if (location.hash !== "#perfil") location.hash = "#perfil"; else window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const home = e.target.closest("#home, #brandName");
   if (home) { e.preventDefault(); $("findbar").hidden = true; if (location.hash !== "#hoy") location.hash = "#hoy"; else window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const b = e.target.closest("button"); if (!b) return;

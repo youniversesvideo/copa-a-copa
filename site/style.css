@@ -217,3 +217,5 @@ img.pi{border-radius:8px}
 .now{position:relative}.nowimg{position:absolute;right:clamp(14px,3vw,30px);top:50%;transform:translateY(-50%);width:clamp(64px,12vw,110px)!important;height:auto!important;border-radius:20px!important;background:#ffffff55!important}
 .now h2,.now .goal,.now .lbl{padding-right:clamp(70px,14vw,130px)}
 .tog{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important}.tog input{width:24px;height:24px;min-height:0;accent-color:var(--p)}.tog small{flex-basis:100%}
+#who{color:#c9cbe6;font-weight:700;text-decoration:none}
+#who:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
