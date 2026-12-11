@@ -60,16 +60,27 @@ function mergeBattles(old, items, tag, days) {
   const cutoff = Date.now() - days * 864e5;
   return [...byTime.values()].filter(b => parseBT(b.t).getTime() >= cutoff).sort((a, b) => b.t.localeCompare(a.t));
 }
+// Datos extra que da la API (liga, rachas, skin, buffies); se guardan si existen.
+const extras = p => ({
+  ranked: p.rankedRankName ? { name: p.rankedRankName, elo: p.rankedElo ?? null, bestName: p.highestAllTimeRankedRankName || null, bestElo: p.highestAllTimeRankedElo ?? null, seasonBest: p.highestSeasonRankedRankName || null } : null,
+  totalPrestige: p.totalPrestigeLevel ?? null
+});
+const brawlerExtras = b => ({
+  prestige: b.prestigeLevel ?? null, streak: b.currentWinStreak ?? null, maxStreak: b.maxWinStreak ?? null,
+  skin: b.skin?.name || null, buffies: b.buffies ? { g: !!b.buffies.gadget, s: !!b.buffies.starPower, h: !!b.buffies.hyperCharge } : null
+});
 function slimPlayer(player) {
   return {
     tag: player.tag, name: player.name, nameColor: player.nameColor || null,
     trophies: player.trophies, highestTrophies: player.highestTrophies, expLevel: player.expLevel,
     wins3v3: player["3vs3Victories"] ?? null, soloWins: player.soloVictories ?? null, duoWins: player.duoVictories ?? null,
     club: player.club?.name ? { tag: player.club.tag, name: player.club.name } : null,
+    ...extras(player),
     brawlers: (player.brawlers || []).map(b => ({
       id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies,
       gadgets: names(b.gadgets), starPowers: names(b.starPowers), gears: names(b.gears),
-      hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null
+      hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null,
+      ...brawlerExtras(b)
     }))
   };
 }

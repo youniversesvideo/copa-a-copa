@@ -31,6 +31,10 @@ const I18N = {
     forEvents: "Mejores elecciones para los eventos de ahora", onMap: "en este mapa", onMode: "en este modo", noPicks: "Aún no hay suficientes partidas de pros en este evento (mínimo 3 por brawler).",
     mostPicked: "Los más elegidos", mostPickedNote: "Porcentaje de partidas de los pros en las que se eligió cada brawler.",
     guidesIntro: "Consejos para subir copas y entender el juego. Pulsa un título para abrirlo.",
+    openNewTab: "Abrir su perfil en una pestaña nueva", myProfile: "Mi perfil", myProfileNow: "Tu perfil guardado es <b>{n}</b> ({t}). Es el que se abre siempre al entrar.", myProfileNone: "Aún no has guardado tu perfil.",
+    saveMine: "Guardar como mi perfil", myProfileHelp: "Al pulsar el nombre de otro jugador se abre en una pestaña nueva; tu perfil no cambia.", mineSaved: "Perfil guardado. Esta web abrirá siempre tus datos.",
+    rankedNow: "Clasificatoria", bestEver: "mejor:", winsTotal: "victorias totales", winsSplit: "{s} individual · {d} dúo · {t} 3c3", onStreak: "En racha:", streakNow: "Racha de victorias actual", maxStreak: "racha máx.", sStreak: "Mejor racha",
+    cBufG: "Buffie de gadget", cBufS: "Buffie de estelar", cBufH: "Buffie de hipercarga", buffiesS: "Buffies",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
     viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
     welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
@@ -106,6 +110,10 @@ const I18N = {
     forEvents: "Best picks for the current events", onMap: "on this map", onMode: "in this mode", noPicks: "Not enough pro games in this event yet (3 per brawler minimum).",
     mostPicked: "Most picked", mostPickedNote: "Share of the pros' games in which each brawler was picked.",
     guidesIntro: "Tips to push trophies and understand the game. Tap a title to open it.",
+    openNewTab: "Open their profile in a new tab", myProfile: "My profile", myProfileNow: "Your saved profile is <b>{n}</b> ({t}). It's the one that opens every time.", myProfileNone: "You haven't saved your profile yet.",
+    saveMine: "Save as my profile", myProfileHelp: "Tapping another player's name opens them in a new tab; your profile stays the same.", mineSaved: "Profile saved. The site will always open your stats.",
+    rankedNow: "Ranked", bestEver: "best:", winsTotal: "total wins", winsSplit: "{s} solo · {d} duo · {t} 3v3", onStreak: "On a streak:", streakNow: "Current win streak", maxStreak: "max streak", sStreak: "Best streak",
+    cBufG: "Gadget buffie", cBufS: "Star Power buffie", cBufH: "Hypercharge buffie", buffiesS: "Buffies",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
     viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
     welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
@@ -174,6 +182,8 @@ const fmt1 = n => Number(n || 0).toLocaleString(loc(), { maximumFractionDigits: 
 const sign = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + fmt(Math.abs(n));
 const sign1 = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + fmt1(Math.abs(n));
 const modeName = m => t("modes")[m] || String(m || "Event").replace(/(\d+)V(\d+)/g, " $1v$2").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c => c.toUpperCase());
+const LEAGUES = { es: { BRONZE: "Bronce", SILVER: "Plata", GOLD: "Oro", DIAMOND: "Diamante", MYTHIC: "Mítico", LEGENDARY: "Legendario", MASTERS: "Maestros", MASTER: "Maestro", PRO: "Pro" }, en: { BRONZE: "Bronze", SILVER: "Silver", GOLD: "Gold", DIAMOND: "Diamond", MYTHIC: "Mythic", LEGENDARY: "Legendary", MASTERS: "Masters", MASTER: "Master", PRO: "Pro" } };
+const league = n => { if (!n) return "—"; const [w, ...r] = String(n).trim().split(/\s+/); return [(LEAGUES[L()][w.toUpperCase()] || pretty(w)), ...r].join(" "); };
 const when = d => d.toLocaleString(loc(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
 
 // ───────── estado ─────────
@@ -239,7 +249,13 @@ function vHoy() {
   const evs = active.map(r => ({ ...r, done: played.has(String(r.ev.id)) })).sort((a, b) => a.done - b.done);
   const done = new Set(my.done[dayKey()] || []);
   const left = my.checklist.filter(c => !done.has(c.id)).length;
-  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}</p>
+  const hot = brawlers().filter(b => (b.streak || 0) >= 3).sort((a, b) => b.streak - a.streak).slice(0, 4);
+  const prof = (P.ranked || P.soloWins != null) ? `<div class="box prof"><div class="pg">
+    ${P.ranked ? `<div><span class="muted small">${t("rankedNow")}</span><b class="big2">${esc(league(P.ranked.name))}</b><small class="muted">${P.ranked.elo != null ? fmt(P.ranked.elo) + " elo" : ""}${P.ranked.bestName ? " · " + t("bestEver") + " " + esc(league(P.ranked.bestName)) : ""}</small></div>` : ""}
+    <div><span class="muted small">${t("totalPrestige")}</span><b class="big2">${fmt(P.totalPrestige ?? brawlers().reduce((s, b) => s + prest(b.trophies), 0))}</b></div>
+    ${P.soloWins != null ? `<div><span class="muted small">${t("winsTotal")}</span><b class="big2">${fmt((P.soloWins || 0) + (P.duoWins || 0) + (P.wins3v3 || 0))}</b><small class="muted">${t("winsSplit", { s: fmt(P.soloWins || 0), d: fmt(P.duoWins || 0), t: fmt(P.wins3v3 || 0) })}</small></div>` : ""}
+    </div>${hot.length ? `<p class="hotline">🔥 ${t("onStreak")} ${hot.map(b => `<b>${esc(b.nice)}</b> ${b.streak}`).join(" · ")}</p>` : ""}</div>` : "";
+  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}</p>${prof}
   <div class="stats">
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
     <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
@@ -306,9 +322,9 @@ function vBrawlers() {
   let list = brawlers();
   if (search) list = list.filter(b => b.nice.toLowerCase().includes(search));
   list = list.filter(b => filter === "all" || (filter === "u750" && b.trophies < 750) || (filter === "u1000" && b.trophies >= 750 && b.trophies < 1000) || (filter === "p" && b.trophies >= 1000) || (filter === "goal" && goalOf(b)));
-  list.sort((x, y) => sortBy === "low" ? x.trophies - y.trophies : sortBy === "high" ? y.trophies - x.trophies : sortBy === "az" ? x.nice.localeCompare(y.nice) : sortBy === "today" ? (deltaToday(y) || 0) - (deltaToday(x) || 0) : (nextMs(x.trophies) - x.trophies) - (nextMs(y.trophies) - y.trophies));
+  list.sort((x, y) => sortBy === "low" ? x.trophies - y.trophies : sortBy === "high" ? y.trophies - x.trophies : sortBy === "az" ? x.nice.localeCompare(y.nice) : sortBy === "today" ? (deltaToday(y) || 0) - (deltaToday(x) || 0) : sortBy === "streak" ? (y.streak || 0) - (x.streak || 0) || (y.maxStreak || 0) - (x.maxStreak || 0) : (nextMs(x.trophies) - x.trophies) - (nextMs(y.trophies) - y.trophies));
   const F = [["all", "fAll"], ["u750", "fU750"], ["u1000", "fU1000"], ["p", "fP"], ["goal", "fGoal"]];
-  const S = [["close", "sClose"], ["low", "sLow"], ["high", "sHigh"], ["today", "sToday"], ["az", "sAz"]];
+  const S = [["close", "sClose"], ["low", "sLow"], ["high", "sHigh"], ["today", "sToday"], ["streak", "sStreak"], ["az", "sAz"]];
   return `<h2>${t("tabs.brawlers")}</h2>
   <div class="tools"><input type="search" id="q" placeholder="${esc(t("search"))}" value="${esc(search)}">
     <div class="chips">${F.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${t(l)}</button>`).join("")}</div>
@@ -316,9 +332,10 @@ function vBrawlers() {
   <div class="grid">${list.map(b => {
     const tg = target(b), p = prest(b.trophies), inQ = my.queue.includes(String(b.id)), d = deltaToday(b);
     return `<div class="b${inQ ? " on" : ""}">
-      <div class="r1"><h3>${esc(b.nice)}</h3>${p ? `<span class="tag p">P${p}</span>` : b.trophies >= 750 ? `<span class="tag">${t("skin")}</span>` : ""}</div>
+      <div class="r1"><h3>${esc(b.nice)}</h3><span class="tags">${(b.streak || 0) >= 3 ? `<span class="tag hot" title="${t("streakNow")}">🔥 ${b.streak}</span>` : ""}${p ? `<span class="tag p">P${p}</span>` : b.trophies >= 750 ? `<span class="tag">${t("skin")}</span>` : ""}</span></div>
       <div class="bar"><i style="width:${pct(b)}%"></i></div>
       <div class="meta"><span><b>${fmt(b.trophies)}</b> → ${fmt(tg)}${goalOf(b) ? "" : " (" + msName(tg) + ")"}</span><span>${games(tg - b.trophies)} ${t("games")}</span></div>
+      ${b.skin || b.maxStreak ? `<div class="meta"><span>${b.skin ? "🎨 " + esc(pretty(b.skin)) : ""}</span>${b.maxStreak ? `<span>${t("maxStreak")} ${b.maxStreak}</span>` : ""}</div>` : ""}
       <div class="meta"><span>${t("power")} ${esc(b.power)} · ${t("best")} ${fmt(b.highestTrophies)}</span>${d ? `<span class="${d > 0 ? "up" : "down"}">${sign(d)} ${t("today")}</span>` : ""}</div>
       <div class="r4"><label for="g-${b.id}">${t("myGoal")}</label><input id="g-${b.id}" type="number" min="0" step="25" placeholder="${t("auto")}" value="${my.goals[b.id] ?? ""}" data-g="${b.id}"><button class="${inQ ? "in" : ""}" data-q="${b.id}">${inQ ? t("inQueue") : t("goal")}</button></div>
     </div>`;
@@ -437,7 +454,8 @@ async function need(key, path, fallback, loader) {
   return D[key];
 }
 const got = (key, path, fallback, loader) => { if (!(key in D)) { need(key, path, fallback, loader); return undefined; } return D[key]; };
-const nameBtn = (tag, name) => `<button class="lnk" data-view="${esc(tag)}">${esc(clean(name))}</button>`;
+const profileUrl = tag => location.pathname + "?tag=" + encodeURIComponent(tag) + "#hoy";
+const nameBtn = (tag, name) => `<a class="lnk" href="${esc(profileUrl(tag))}" target="_blank" rel="noopener" title="${esc(t("openNewTab"))}">${esc(clean(name))} <span aria-hidden="true">↗</span></a>`;
 const loadingBox = () => `<div class="empty">${t("loading")}</div>`;
 const ROLES = { president: "rPres", vicePresident: "rVice", senior: "rSenior", member: "rMember" };
 
@@ -500,6 +518,7 @@ function vColeccion() {
     rows.push(["cStar", sum(mine, b => b.starPowers?.length), sum(cat, b => b.starPowers?.length) || null]);
     if (hcKnown) rows.push(["cHyper", sum(mine, b => b.hyperCharges?.length), sum(cat, b => b.hyperCharges?.length) || null]);
     rows.push(["cGears", sum(mine, b => b.gears?.length), null]);
+    if (mine.some(b => b.buffies)) { rows.push(["cBufG", mine.filter(b => b.buffies?.g).length, mine.length]); rows.push(["cBufS", mine.filter(b => b.buffies?.s).length, mine.length]); rows.push(["cBufH", mine.filter(b => b.buffies?.h).length, mine.length]); }
   }
   const ownedIds = new Set(mine.map(b => b.id));
   const missing = cat.filter(b => !ownedIds.has(b.id)).map(b => pretty(b.name)).sort();
@@ -525,8 +544,8 @@ function vColeccion() {
     </div>
   </div>
   ${hasItems ? `<div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("pending")}</h3><button class="chip" id="collAll" aria-pressed="${!!settings.collAll}">${t("showAll")}</button></div>
-    <table class="tbl stack"><thead><tr><th>${t("brawler")}</th><th class="n">${t("power")}</th><th class="n">${t("gadgetsS")}</th><th class="n">${t("starS")}</th>${hcKnown ? `<th class="n">${t("hyperS")}</th>` : ""}<th class="n">${t("gearsS")}</th></tr></thead><tbody>
-    ${inc.slice(0, 120).map(x => `<tr><td><b>${esc(x.b.nice)}</b></td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td></tr>`).join("") || `<tr><td colspan="6">${t("allDone")}</td></tr>`}
+    <table class="tbl stack"><thead><tr><th>${t("brawler")}</th><th class="n">${t("power")}</th><th class="n">${t("gadgetsS")}</th><th class="n">${t("starS")}</th>${hcKnown ? `<th class="n">${t("hyperS")}</th>` : ""}<th class="n">${t("gearsS")}</th>${mine.some(b => b.buffies) ? `<th class="n">${t("buffiesS")}</th>` : ""}</tr></thead><tbody>
+    ${inc.slice(0, 120).map(x => `<tr><td><b>${esc(x.b.nice)}</b></td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td>${x.b.buffies ? `<td class="n">${["g", "s", "h"].map(k => x.b.buffies[k] ? `<span class="up">${k.toUpperCase()}</span>` : `<span class="muted">·</span>`).join(" ")}</td>` : ""}</tr>`).join("") || `<tr><td colspan="6">${t("allDone")}</td></tr>`}
     </tbody></table></div>` : ""}`;
 }
 
@@ -645,7 +664,12 @@ const chartObs = new ResizeObserver(drawChart);
 // ───────── vista: ajustes ─────────
 function vAjustes() {
   const a = sdAvg();
+  const mine = settings.player, mineName = !viewTag && P ? clean(P.name) : ((meta?.players || []).find(p => p.tag === mine)?.name || "");
   return `<h2>${t("settings")}</h2><div class="form">
+    <form class="box myprof" id="myProfForm"><h3>${t("myProfile")}</h3>
+      <p class="small" style="margin:0 0 8px">${mine ? t("myProfileNow", { n: esc(clean(mineName) || mine), t: esc(mine) }) : t("myProfileNone")}</p>
+      <div class="addrow"><input id="myTagIn" value="${esc(mine || "")}" placeholder="#2VQRL22VL8" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t("tag")}"><button class="pri">${t("saveMine")}</button></div>
+      <p class="err" role="alert"></p><p class="muted small">${t("myProfileHelp")}</p></form>
     <label>${t("resetHour")}
       <select id="rh">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h == rh() ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select>
       <small>${t("resetHelp")}</small></label>
@@ -709,8 +733,8 @@ document.addEventListener("click", e => {
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
   if (d.view) { viewPlayer(d.view); return; }
-  if (b.id === "backMe") { viewTag = null; P = null; loadPlayer(); return; }
-  if (b.id === "useMe") { settings.player = viewTag; settings.ownTag = !isTracked(viewTag); viewTag = null; settings.welcomed = true; saveSettings(); toast("✓ " + t("nowMine"), "ok"); loadPlayer(); return; }
+  if (b.id === "backMe") { viewTag = null; P = null; history.replaceState(null, "", location.pathname + location.hash); loadPlayer(); return; }
+  if (b.id === "useMe") { history.replaceState(null, "", location.pathname + location.hash); settings.player = viewTag; settings.ownTag = !isTracked(viewTag); viewTag = null; settings.welcomed = true; saveSettings(); toast("✓ " + t("nowMine"), "ok"); loadPlayer(); return; }
   if (b.id === "welcomeX") { settings.welcomed = true; saveSettings(); render(); return; }
   if (b.id === "findBtn") { const f = $("findbar"); f.hidden = !f.hidden; if (!f.hidden) $("findTag2").focus(); return; }
   if (d.q) { const id = String(d.q); my.queue = my.queue.includes(id) ? my.queue.filter(x => x !== id) : [...my.queue, id]; saveMy(); render(); return; }
@@ -739,6 +763,15 @@ document.addEventListener("change", e => {
 document.addEventListener("toggle", e => { const g = e.target.closest?.("details[data-guide]"); if (g && g.open) { settings.guide = g.dataset.guide; saveSettings(); } }, true);
 document.addEventListener("input", e => { if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
+  if (e.target.id === "myProfForm") {
+    e.preventDefault();
+    const inp = $("myTagIn"), err = e.target.querySelector(".err"), id = normTag(inp.value);
+    if (!TAG_RE.test(id)) { err.textContent = t("badTag"); inp.focus(); return; }
+    settings.player = "#" + id; settings.ownTag = !isTracked("#" + id); settings.welcomed = true; viewTag = null; saveSettings();
+    history.replaceState(null, "", location.pathname + "#hoy");
+    toast("✓ " + t("mineSaved"), "ok"); location.hash = "#hoy"; P = null; loadPlayer();
+    return;
+  }
   if (e.target.id === "findForm" || e.target.id === "findbar") {
     e.preventDefault();
     const inp = e.target.querySelector("input"), err = e.target.querySelector(".err");
@@ -769,8 +802,12 @@ async function apiGet(path) {
 const itemNames = a => (a || []).map(x => x?.name).filter(Boolean);
 function slimApiPlayer(p) {
   return { tag: p.tag, name: p.name, trophies: p.trophies, highestTrophies: p.highestTrophies, expLevel: p.expLevel,
+    wins3v3: p["3vs3Victories"] ?? null, soloWins: p.soloVictories ?? null, duoWins: p.duoVictories ?? null,
     club: p.club?.name ? { tag: p.club.tag, name: p.club.name } : null,
-    brawlers: (p.brawlers || []).map(b => ({ id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies, gadgets: itemNames(b.gadgets), starPowers: itemNames(b.starPowers), gears: itemNames(b.gears), hyperCharges: b.hyperCharges ? itemNames(b.hyperCharges) : null })) };
+    ranked: p.rankedRankName ? { name: p.rankedRankName, elo: p.rankedElo ?? null, bestName: p.highestAllTimeRankedRankName || null, bestElo: p.highestAllTimeRankedElo ?? null, seasonBest: p.highestSeasonRankedRankName || null } : null,
+    totalPrestige: p.totalPrestigeLevel ?? null,
+    brawlers: (p.brawlers || []).map(b => ({ id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies, gadgets: itemNames(b.gadgets), starPowers: itemNames(b.starPowers), gears: itemNames(b.gears), hyperCharges: b.hyperCharges ? itemNames(b.hyperCharges) : null,
+      prestige: b.prestigeLevel ?? null, streak: b.currentWinStreak ?? null, maxStreak: b.maxWinStreak ?? null, skin: b.skin?.name || null, buffies: b.buffies ? { g: !!b.buffies.gadget, s: !!b.buffies.starPower, h: !!b.buffies.hyperCharge } : null })) };
 }
 function slimApiBattle(b, tag) {
   const all = [...(b.battle?.players || []), ...((b.battle?.teams || []).flat())];
@@ -852,8 +889,8 @@ async function init() {
   try { rotation = await getJSON("data/rotation.json"); } catch { rotation = []; }
   const players = meta?.players || [];
   const urlTag = new URLSearchParams(location.search).get("tag");
-  if (urlTag && !init.urlDone) { init.urlDone = true; const id = normTag(urlTag); if (TAG_RE.test(id)) { if (!settings.player) settings.player = "#" + id; else if ("#" + id !== settings.player) viewTag = "#" + id; } }
-  if (!settings.player || (!players.some(p => p.tag === settings.player) && !settings.ownTag)) settings.player = players[0]?.tag || settings.player;
+  if (!settings.player || (!players.some(p => p.tag === settings.player) && !settings.ownTag)) { settings.player = players[0]?.tag || settings.player; saveSettings(); }
+  if (urlTag && !init.urlDone) { init.urlDone = true; const id = normTag(urlTag); if (TAG_RE.test(id) && "#" + id !== settings.player) viewTag = "#" + id; }
   const sel = $("player");
   if (players.length > 1) { sel.hidden = false; sel.innerHTML = players.map(p => `<option value="${esc(p.tag)}" ${p.tag === settings.player ? "selected" : ""}>${esc(p.name)}</option>`).join(""); }
   await loadPlayer();
