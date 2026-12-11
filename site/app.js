@@ -24,11 +24,11 @@ const rh = () => settings.resetHour ?? meta?.resetHour ?? 9;
 const loc = () => L() === "es" ? "es-ES" : "en-GB";
 const I18N = {
   es: {
-    tagline: "Metas, copas y prestigios", loading: "Cargando…", noData: "Sin datos todavía", player: "Jugador",
+    appName: "Copa a Copa", tagline: "Metas, copas y prestigios", loading: "Cargando…", noData: "Sin datos todavía", player: "Jugador",
     tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", club: "Club", coleccion: "Colección", pros: "Pros", meta: "Meta", guias: "Guías", historial: "Historial", ajustes: "Ajustes" },
     metaIntro: "Calculado con {g} partidas de los {p} mejores jugadores del mundo en los últimos {d} días. Se actualiza cada ~2 h.", tierAuto: "Tier list según los datos", tierCurated: "Tier list del parche",
-    tierAutoNote: "Orden por % de victorias ajustado: un brawler con pocas partidas se acerca a la media hasta tener más datos. Solo entran los que tienen {n} partidas o más. Cada etiqueta muestra % de victorias · partidas.",
-    forEvents: "Mejores elecciones para los eventos de ahora", onMap: "en este mapa", onMode: "en este modo", noPicks: "Aún no hay partidas de pros en este evento.",
+    tierAutoNote: "Los mejores jugadores ganan casi siempre, así que fíjate en las diferencias, no en el número. Orden por % de victorias ajustado: un brawler con pocas partidas se acerca a la media hasta tener más datos. Solo entran los que tienen {n} partidas o más. Cada etiqueta muestra % de victorias · partidas.",
+    forEvents: "Mejores elecciones para los eventos de ahora", onMap: "en este mapa", onMode: "en este modo", noPicks: "Aún no hay suficientes partidas de pros en este evento (mínimo 3 por brawler).",
     mostPicked: "Los más elegidos", mostPickedNote: "Porcentaje de partidas de los pros en las que se eligió cada brawler.",
     guidesIntro: "Consejos para subir copas y entender el juego. Pulsa un título para abrirlo.",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
@@ -96,14 +96,14 @@ const I18N = {
     copy: "Copiar", import: "Importar", resetTasks: "Restaurar tareas por defecto", copied: "Copiado.", copyFail: "No se pudo copiar: selecciona el texto y cópialo a mano.",
     imported: "Importado.", badBackup: "Ese texto no es una copia válida.", tasksRestored: "Tareas restauradas.",
     install: "Para instalarla como app: en Android (Chrome) menú ⋮ → «Instalar app». En iPhone (Safari) botón Compartir → «Añadir a pantalla de inicio».",
-    modes: { gemGrab: "Atrapagemas", brawlBall: "Balón Brawl", soloShowdown: "Supervivencia individual", duoShowdown: "Supervivencia dúo", trioShowdown: "Supervivencia trío", heist: "Atraco", bounty: "Caza estelar", knockout: "Noqueo", hotZone: "Zona restringida", wipeout: "Aniquilación", duels: "Duelos", basketBrawl: "Baloncesto Brawl", volleyBrawl: "Voleibrawl", bossFight: "Jefe", bigGame: "Gran presa", roboRumble: "Robo Rumble", payload: "Carga", hunters: "Cazadores" }
+    modes: { gemGrab: "Atrapagemas", brawlBall: "Balón Brawl", soloShowdown: "Supervivencia individual", duoShowdown: "Supervivencia dúo", trioShowdown: "Supervivencia trío", heist: "Atraco", bounty: "Caza estelar", knockout: "Noqueo", hotZone: "Zona restringida", wipeout: "Aniquilación", duels: "Duelos", basketBrawl: "Baloncesto Brawl", volleyBrawl: "Voleibrawl", bossFight: "Jefe", bigGame: "Gran presa", roboRumble: "Robo Rumble", payload: "Carga", hunters: "Cazadores", brawlBall5V5: "Balón Brawl 5c5", knockout5V5: "Noqueo 5c5", gemGrab5V5: "Atrapagemas 5c5", wipeout5V5: "Aniquilación 5c5", tagTeam: "Relevos", brawlArena: "Arena Brawl", airHockey: "Hockey" }
   },
   en: {
-    tagline: "Cup by Cup", loading: "Loading…", noData: "No data yet", player: "Player",
+    appName: "Cup by Cup", tagline: "Cup by Cup", loading: "Loading…", noData: "No data yet", player: "Player",
     tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", club: "Club", coleccion: "Collection", pros: "Pros", meta: "Meta", guias: "Guides", historial: "History", ajustes: "Settings" },
     metaIntro: "Based on {g} games by the top {p} players worldwide over the last {d} days. Updates every ~2 h.", tierAuto: "Data-driven tier list", tierCurated: "Patch tier list",
-    tierAutoNote: "Ranked by adjusted win rate: a brawler with few games is pulled toward the average until there's more data. Only brawlers with {n}+ games are included. Each tag shows win rate · games.",
-    forEvents: "Best picks for the current events", onMap: "on this map", onMode: "in this mode", noPicks: "No pro games in this event yet.",
+    tierAutoNote: "Top players win almost every game, so look at the differences rather than the numbers. Ranked by adjusted win rate: a brawler with few games is pulled toward the average until there's more data. Only brawlers with {n}+ games are included. Each tag shows win rate · games.",
+    forEvents: "Best picks for the current events", onMap: "on this map", onMode: "in this mode", noPicks: "Not enough pro games in this event yet (3 per brawler minimum).",
     mostPicked: "Most picked", mostPickedNote: "Share of the pros' games in which each brawler was picked.",
     guidesIntro: "Tips to push trophies and understand the game. Tap a title to open it.",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
@@ -165,7 +165,7 @@ const I18N = {
     copy: "Copy", import: "Import", resetTasks: "Restore default tasks", copied: "Copied.", copyFail: "Couldn't copy: select the text and copy it by hand.",
     imported: "Imported.", badBackup: "That text isn't a valid backup.", tasksRestored: "Tasks restored.",
     install: "To install it as an app: on Android (Chrome) menu ⋮ → “Install app”. On iPhone (Safari) Share → “Add to Home Screen”.",
-    modes: { gemGrab: "Gem Grab", brawlBall: "Brawl Ball", soloShowdown: "Solo Showdown", duoShowdown: "Duo Showdown", trioShowdown: "Trio Showdown", heist: "Heist", bounty: "Bounty", knockout: "Knockout", hotZone: "Hot Zone", wipeout: "Wipeout", duels: "Duels", basketBrawl: "Basket Brawl", volleyBrawl: "Volley Brawl", bossFight: "Boss Fight", bigGame: "Big Game", roboRumble: "Robo Rumble", payload: "Payload", hunters: "Hunters" }
+    modes: { gemGrab: "Gem Grab", brawlBall: "Brawl Ball", soloShowdown: "Solo Showdown", duoShowdown: "Duo Showdown", trioShowdown: "Trio Showdown", heist: "Heist", bounty: "Bounty", knockout: "Knockout", hotZone: "Hot Zone", wipeout: "Wipeout", duels: "Duels", basketBrawl: "Basket Brawl", volleyBrawl: "Volley Brawl", bossFight: "Boss Fight", bigGame: "Big Game", roboRumble: "Robo Rumble", payload: "Payload", hunters: "Hunters", brawlBall5V5: "Brawl Ball 5v5", knockout5V5: "Knockout 5v5", gemGrab5V5: "Gem Grab 5v5", wipeout5V5: "Wipeout 5v5", tagTeam: "Tag Team", brawlArena: "Brawl Arena", airHockey: "Air Hockey" }
   }
 };
 const t = (k, o = {}) => { let s = k.split(".").reduce((a, p) => a?.[p], I18N[L()]) ?? k.split(".").reduce((a, p) => a?.[p], I18N.es) ?? k; for (const [a, b] of Object.entries(o)) s = String(s).replaceAll("{" + a + "}", b); return s; };
@@ -173,7 +173,7 @@ const fmt = n => Number(n || 0).toLocaleString(loc());
 const fmt1 = n => Number(n || 0).toLocaleString(loc(), { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const sign = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + fmt(Math.abs(n));
 const sign1 = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + fmt1(Math.abs(n));
-const modeName = m => t("modes")[m] || String(m || "Event").replace(/([A-Z])/g, " $1").replace(/^./, c => c.toUpperCase());
+const modeName = m => t("modes")[m] || String(m || "Event").replace(/(\d+)V(\d+)/g, " $1v$2").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c => c.toUpperCase());
 const when = d => d.toLocaleString(loc(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
 
 // ───────── estado ─────────
@@ -586,8 +586,10 @@ function vMeta() {
   const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
   const evCards = active.map(r => {
     const mp = sum.byMap?.[r.ev.map], mpN = mp ? mp.top.reduce((a, x) => a + x.n, 0) : 0;
-    const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).slice(0, 5);
-    return `<div class="b"><div class="r1"><h3>${esc(modeName(r.ev.mode))}</h3><span class="tag">${useMap ? t("onMap") : t("onMode")}</span></div><p class="muted small" style="margin:0">${esc(r.ev.map || "")}</p>
+    const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).filter(x => x.n >= 3).slice(0, 5);
+    return { r, useMap, list };
+  }).sort((a, b) => b.list.length - a.list.length).map(({ r, useMap, list }) => {
+    return `<div class="b"><div class="r1"><h3>${esc(modeName(r.ev.mode))}</h3>${list.length ? `<span class="tag">${useMap ? t("onMap") : t("onMode")}</span>` : ""}</div><p class="muted small" style="margin:0">${esc(r.ev.map || "")}</p>
       ${list.length ? list.map(x => hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n)).join("") : `<p class="muted small">${t("noPicks")}</p>`}</div>`;
   }).join("");
   return `<h2>${t("tabs.meta")}</h2>
@@ -664,6 +666,7 @@ const VIEWS = { hoy: vHoy, metas: vMetas, brawlers: vBrawlers, analisis: vAnalis
 function route() { const v = (location.hash || "#hoy").slice(1); return VIEWS[v] ? v : "hoy"; }
 function chrome() {
   document.documentElement.lang = L();
+  $("brandName").textContent = t("appName"); document.title = t("appName");
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L()));
   $("tabs").innerHTML = Object.keys(VIEWS).map(k => `<a href="#${k}" aria-current="${route() === k ? "page" : "false"}">${t("tabs." + k)}</a>`).join("");
   $("foot2").textContent = t("foot");
@@ -693,6 +696,8 @@ window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); }
 
 // ───────── acciones ─────────
 document.addEventListener("click", e => {
+  const home = e.target.closest("#home, #brandName");
+  if (home) { e.preventDefault(); $("findbar").hidden = true; if (location.hash !== "#hoy") location.hash = "#hoy"; else window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.lang) { settings.lang = d.lang; saveSettings(); render(); return; }
