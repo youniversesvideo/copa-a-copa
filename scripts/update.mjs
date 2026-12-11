@@ -62,8 +62,11 @@ function mergeBattles(old, items, tag, days) {
 }
 // Datos extra que da la API (liga, rachas, skin, buffies); se guardan si existen.
 const extras = p => ({
-  ranked: p.rankedRankName ? { name: p.rankedRankName, elo: p.rankedElo ?? null, bestName: p.highestAllTimeRankedRankName || null, bestElo: p.highestAllTimeRankedElo ?? null, seasonBest: p.highestSeasonRankedRankName || null } : null,
-  totalPrestige: p.totalPrestigeLevel ?? null
+  ranked: p.rankedRankName ? { name: p.rankedRankName, rank: p.rankedRank ?? null, elo: p.rankedElo ?? null, bestName: p.highestAllTimeRankedRankName || null, bestRank: p.highestAllTimeRankedRank ?? null, bestElo: p.highestAllTimeRankedElo ?? null, seasonBest: p.highestSeasonRankedRankName || null, seasonBestRank: p.highestSeasonRankedRank ?? null } : null,
+  totalPrestige: p.totalPrestigeLevel ?? null,
+  expPoints: p.expPoints ?? null, fame: p.fame ?? null, fameTier: p.fameTierName || null,
+  records: { robo: p.bestRoboRumbleTime ?? null, bigBrawler: p.bestTimeAsBigBrawler ?? null },
+  champ: p.isQualifiedFromChampionshipChallenge ?? null
 });
 const brawlerExtras = b => ({
   prestige: b.prestigeLevel ?? null, streak: b.currentWinStreak ?? null, maxStreak: b.maxWinStreak ?? null,
@@ -145,6 +148,38 @@ async function updateInfo() {
   await writeJSON(join(DATA, "gamemodes.json"), Object.fromEntries((gm.list || gm).map(m => [String(m.scHash || m.hash).toLowerCase(), { id: m.id, name: m.name, color: m.color || m.bgColor || null }])));
 }
 
+// Información de los mapas en rotación (BrawlAPI): entorno y enlace.
+async function updateMaps() {
+  const rot = await readJSON(join(DATA, "rotation.json"), []);
+  const fp = join(DATA, "maps.json"), maps = await readJSON(fp, {});
+  for (const r of rot) {
+    const id = r.ev?.id; if (!id || maps[id]) continue;
+    try { const res = await fetch("https://api.brawlapi.com/v1/maps/" + id); if (!res.ok) continue; const m = await res.json(); maps[id] = { id, name: m.name, env: m.environment?.name || null, mode: m.gameMode?.name || null, link: m.link || null }; } catch {}
+  }
+  await writeJSON(fp, maps);
+}
+
+// Estadísticas propias de la app: todas las partidas que recoge (pros, clubes y jugadores seguidos) de los últimos 7 días.
+async function updateStats(cfg) {
+  const { readdir } = await import("node:fs/promises");
+  const since = Date.now() - 7 * 864e5, seen = new Set(), all = [];
+  const add = (tag, list) => { for (const b of list || []) { if (!b.br || parseBT(b.t).getTime() < since) continue; const k = tag + b.t; if (seen.has(k)) continue; seen.add(k); all.push(b); } };
+  const players = new Set();
+  try { for (const f of await readdir(join(DATA, "pros"))) if (/^[0-9A-Z]+\.json$/.test(f) && f !== "summary.json") { const p = await readJSON(join(DATA, "pros", f), null); if (p) { players.add(p.tag); add(p.tag, p.battles); } } } catch {}
+  try { for (const f of await readdir(join(DATA, "clubs"))) if (f.endsWith("-battles.json")) { const o = await readJSON(join(DATA, "clubs", f), {}); for (const [tag, bs] of Object.entries(o)) { players.add(tag); add(tag, bs); } } } catch {}
+  for (const t of cfg.tags || []) { const id = normTag(t); players.add("#" + id); add("#" + id, await readJSON(join(DATA, id, "battles.json"), [])); }
+  const agg = (list) => { const m = new Map(); for (const b of list) { const k = b.br.name, x = m.get(k) || { name: k, n: 0, w: 0, tc: 0 }; x.n++; x.w += isWin(b) ? 1 : 0; x.tc += b.tc || 0; m.set(k, x); } return [...m.values()].sort((a, b) => b.n - a.n); };
+  const byMap = {}, byMode = {};
+  for (const b of all) { const mode = b.mode || b.ev?.mode || "unknown"; (byMode[mode] ??= []).push(b); if (b.ev?.map) (byMap[b.ev.map] ??= { mode, list: [] }).list.push(b); }
+  await writeJSON(join(DATA, "stats.json"), {
+    updatedAt: new Date().toISOString(), days: 7, games: all.length, players: players.size,
+    brawlers: agg(all),
+    modes: Object.fromEntries(Object.entries(byMode).map(([m, l]) => [m, { n: l.length, top: agg(l).slice(0, 15) }])),
+    maps: Object.fromEntries(Object.entries(byMap).map(([k, v]) => [k, { mode: v.mode, n: v.list.length, top: agg(v.list).slice(0, 15) }]))
+  });
+  return all.length;
+}
+
 // Seguimiento de los miembros del club: partidas de la última semana (cada ~2 h).
 async function updateClubMembers(ct, cfg) {
   const id = normTag(ct);
@@ -180,6 +215,10 @@ async function updatePros(cfg) {
   await writeJSON(join(DATA, "rankings", "global.json"), global);
   let local = [];
   if (cfg.country) { try { local = slimRank(await api(`/rankings/${encodeURIComponent(cfg.country)}/players?limit=200`)); await writeJSON(join(DATA, "rankings", cfg.country + ".json"), local); } catch (e) { console.error("✗ ranking", cfg.country, e.message); } }
+
+  const slimClubs = r => (r.items || []).map(c => ({ rank: c.rank, tag: c.tag, name: c.name, trophies: c.trophies, members: c.memberCount ?? null, badge: c.badgeId ?? null }));
+  try { await writeJSON(join(DATA, "rankings", "clubs-global.json"), slimClubs(await api("/rankings/global/clubs?limit=200"))); } catch (e) { console.error("✗ ranking clubes", e.message); }
+  if (cfg.country) { try { await writeJSON(join(DATA, "rankings", "clubs-" + cfg.country + ".json"), slimClubs(await api(`/rankings/${encodeURIComponent(cfg.country)}/clubs?limit=200`))); } catch (e) { console.error("✗ ranking clubes país", e.message); } }
 
   const wanted = new Map();
   for (const t of cfg.pros || []) wanted.set(normTag(t), null);
@@ -217,6 +256,10 @@ async function updatePros(cfg) {
     byMode: Object.fromEntries(Object.entries(byMode).map(([m, o]) => [m, top(o)])),
     byMap: Object.fromEntries(Object.entries(byMap).map(([k, v]) => [k, { mode: v.mode, top: top(v.b, 8) }]))
   });
+  const ph = await readJSON(join(DATA, "pros", "history.json"), { days: {} });
+  ph.days[dayIn(new Date(), cfg.timezone)] = Object.fromEntries([...picks.values()].map(x => [x.name, [x.n, x.w]]));
+  ph.days = Object.fromEntries(Object.keys(ph.days).sort().slice(-45).map(k => [k, ph.days[k]]));
+  await writeJSON(join(DATA, "pros", "history.json"), ph);
   await writeJSON(pm, { lastRun: new Date().toISOString() });
   return pros.length;
 }
@@ -263,6 +306,8 @@ async function main() {
     for (const ct of [...new Set(players.map(p => p.club).filter(Boolean))]) {
       try { console.log("✓ miembros del club", ct, await updateClubMembers(ct, cfg)); } catch (e) { console.error("✗ miembros", ct, e.message); }
     }
+    try { await updateMaps(); console.log("✓ mapas"); } catch (e) { console.error("✗ mapas", e.message); }
+    try { console.log("✓ estadísticas propias", await updateStats(cfg)); } catch (e) { console.error("✗ estadísticas", e.message); }
   }
 
   await writeJSON(join(DATA, "meta.json"), {
