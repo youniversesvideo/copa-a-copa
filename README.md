@@ -1,0 +1,146 @@
+# Copa a Copa
+
+Web (e instalable como app) para seguir tus copas de Brawl Stars: metas por brawler, prestigios, victorias del día, eventos sin jugar, una lista diaria de tareas y análisis de tus partidas para mejorar. En español e inglés (botón ES/EN).
+
+Funciona **solo con GitHub y gratis**:
+
+- **GitHub Pages** sirve la web.
+- **GitHub Actions** descarga tus datos de la API oficial cada ~20 minutos, los guarda en `site/data/` y vuelve a publicar la web.
+- Tu clave de la API se guarda como **secreto** del repositorio: nunca llega al navegador.
+- Como la API exige una IP fija y GitHub no la tiene, las peticiones pasan por el proxy público de RoyaleAPI (`bsproxy.royaleapi.dev`).
+
+---
+
+## Guía de instalación (unos 15 minutos)
+
+### Paso 1 · Crear tu clave de la API de Brawl Stars
+
+1. Entra en **https://developer.brawlstars.com** y pulsa **Log In** (o **Register** si es la primera vez). Esta cuenta de desarrollador es independiente de tu cuenta del juego.
+2. Arriba a la derecha, abre tu nombre → **My Account**.
+3. Pulsa **Create New Key** y rellena:
+   - **Key Name:** `copa-a-copa`
+   - **Description:** `Web personal de metas`
+   - **Allowed IP Addresses:** `45.79.218.79` ← la IP del proxy de RoyaleAPI. Escríbela exactamente así.
+4. Pulsa **Create Key**, entra en la clave recién creada y **copia el token** (un texto muy largo que empieza por `eyJ…`). Guárdalo un momento: lo usarás en el paso 4.
+
+> Tu **tag** lo ves en el juego tocando tu perfil: es el código que empieza por `#`, por ejemplo `#2PP8Y9QJ`.
+
+### Paso 2 · Crear el repositorio y subir los archivos
+
+1. En GitHub: **+** (arriba a la derecha) → **New repository**.
+2. **Repository name:** `copa-a-copa`. Evita poner «brawl» o «supercell» en el nombre, porque la política de fans de Supercell no permite usar sus marcas en dominios.
+3. Márcalo como **Public**. Es necesario para que Pages y Actions sean gratis sin límites. Los datos del juego ya son públicos de todas formas.
+4. Pulsa **Create repository**.
+5. En la página del repositorio vacío, pulsa **uploading an existing file**.
+6. Descomprime el zip y **arrastra todo el contenido de la carpeta** `copa-a-copa` (no la carpeta en sí) a la ventana de GitHub:
+   - Comprueba que se sube la carpeta oculta **`.github`**. En Mac, pulsa `Cmd + Shift + .` en el Finder para ver las carpetas ocultas. En Windows: Explorador → Vista → «Elementos ocultos».
+   - Si prefieres la terminal:
+     ```bash
+     cd copa-a-copa
+     git init && git add . && git commit -m "Primera versión"
+     git branch -M main
+     git remote add origin https://github.com/TU_USUARIO/copa-a-copa.git
+     git push -u origin main
+     ```
+7. Pulsa **Commit changes**.
+
+### Paso 3 · Poner tu tag
+
+1. En el repositorio, abre **`config.json`** y pulsa el lápiz ✏️ (Edit).
+2. Cambia `#TUTAG` por tu tag. Puedes añadir los de tus amigos para cambiar de jugador en la web:
+   ```json
+   {
+     "tags": ["#2PP8Y9QJ", "#AMIGO1", "#AMIGO2"],
+     "timezone": "Europe/Madrid",
+     "battleDays": 21,
+     "historyDays": 400
+   }
+   ```
+   - Los tags extra (amigos o pros) aparecen en el selector de jugador y en **Análisis → Comparativa**.
+   - `timezone`: tu zona horaria, la que decide qué día es «hoy» en el historial.
+   - `battleDays`: cuántos días de partidas se guardan.
+   - `historyDays`: cuántos días de historial de copas se guardan.
+3. Pulsa **Commit changes**.
+
+### Paso 4 · Guardar la clave como secreto
+
+1. En el repositorio: **Settings** → menú izquierdo **Secrets and variables** → **Actions**.
+2. Pulsa **New repository secret**.
+3. **Name:** `BS_API_KEY` (exactamente así).
+4. **Secret:** pega el token del paso 1.
+5. Pulsa **Add secret**.
+
+### Paso 5 · Activar GitHub Pages
+
+1. **Settings** → **Pages**.
+2. En **Build and deployment → Source**, elige **GitHub Actions**. No elijas «Deploy from a branch».
+
+### Paso 6 · Primera actualización
+
+1. Pestaña **Actions**. Si GitHub pregunta, pulsa **I understand my workflows, go ahead and enable them**.
+2. A la izquierda elige **Actualizar datos y publicar** → botón **Run workflow** → **Run workflow**.
+3. Espera a que salga el ✅ verde (1–2 minutos).
+4. Tu web estará en **`https://TU_USUARIO.github.io/copa-a-copa/`**. El enlace también aparece en **Settings → Pages**.
+
+A partir de aquí se actualiza sola cada ~20 minutos.
+
+### Paso 7 · Instalarla como app
+
+- **Android (Chrome):** abre la web → menú ⋮ → **Instalar app** (o «Añadir a pantalla de inicio»).
+- **iPhone (Safari):** abre la web → botón **Compartir** → **Añadir a pantalla de inicio**.
+- **Ordenador (Chrome/Edge):** icono de instalar en la barra de direcciones.
+
+### Paso 8 · Ajustes dentro de la web
+
+- **Ajustes → Hora a la que empieza tu día de juego:** pon la hora a la que se reinician las misiones diarias en tu zona. Las victorias de hoy, los eventos sin jugar y la lista de tareas usan esa hora.
+- **Copas por partida en supervivencia:** déjalo vacío para usar la media real de tus partidas.
+- **ES / EN** (arriba a la derecha): cambia el idioma de toda la app; se recuerda en cada dispositivo.
+- Las metas, la cola y la lista de tareas se guardan **en cada dispositivo**. Para pasarlas a otro móvil usa **Ajustes → Copia de seguridad** (Copiar en uno, pegar e Importar en el otro).
+
+---
+
+## Qué hace cada pestaña
+
+| Pestaña | Qué muestra |
+|---|---|
+| **Hoy** | Victorias, copas y partidas del día · tareas del día (las marcas tú) · eventos activos marcados «Jugado hoy» / «Sin jugar» · últimas partidas |
+| **Metas** | Meta actual con partidas de supervivencia que faltan · cola de metas · brawlers más cerca de su hito · meta para todos (p. ej. todos a 750 para la skin) |
+| **Análisis** | % de victorias por modo, brawler y franja horaria · puestos en supervivencia · copas ganadas o perdidas por día · consejos automáticos para mejorar · comparativa con otro jugador de tu `config.json` (amigo o pro) |
+| **Brawlers** | Todos tus brawlers con copas, siguiente hito (500 emotes, 750 skin, 1000 Prestigio 1 y +1 prestigio cada 1000), poder, récord y cuánto has subido hoy. Filtros y meta propia por brawler |
+| **Historial** | Gráfica de copas totales por día, cambios diarios y los brawlers que más has subido en la semana |
+| **Ajustes** | Hora de reinicio, media de copas, copia de seguridad |
+
+**Qué no puede saber la web:** la API oficial no da misiones, Brawl Pass, recompensas sin reclamar ni monedas. Por eso existe la lista de tareas manual.
+
+---
+
+## Problemas frecuentes
+
+| Lo que ves | Qué pasa y cómo arreglarlo |
+|---|---|
+| Aviso «Falta la clave de la API» | El secreto no se llama exactamente `BS_API_KEY`, o no lo has creado (paso 4). |
+| Aviso con `HTTP 403 accessDenied.invalidIp` | La clave no tiene la IP `45.79.218.79`. Crea otra clave con esa IP y actualiza el secreto. |
+| Aviso con `HTTP 403 accessDenied` (sin invalidIp) | El token está mal copiado. Vuelve a copiarlo entero en el secreto. |
+| Aviso con `HTTP 404 notFound` | El tag de `config.json` está mal escrito. |
+| La web sale en blanco o con 404 | Revisa que Pages use **GitHub Actions** (paso 5) y que la acción haya terminado en verde. |
+| Los datos tardan más de 20 min | Es normal: GitHub retrasa a veces las tareas programadas, sobre todo en horas punta. |
+| La acción programada dejó de ejecutarse | GitHub pausa las tareas programadas de repositorios públicos sin actividad durante 60 días. Los commits automáticos suelen contar como actividad, pero si ves el aviso, entra en Actions y pulsa **Enable workflow**. |
+| Un cambio no se ve en el móvil | Cierra y vuelve a abrir la app: la web guarda una copia para funcionar sin conexión. |
+
+## Coste
+
+0 €. Repositorio público + GitHub Pages + GitHub Actions es gratis. El proxy de RoyaleAPI también es gratuito, pero es un servicio de terceros: si algún día dejara de funcionar, la alternativa es un servidor pequeño con IP fija (te lo puedo preparar).
+
+## Estructura
+
+```
+config.json                     tus tags y opciones
+scripts/update.mjs              descarga los datos (sin dependencias, Node 20)
+.github/workflows/update.yml    se ejecuta cada 20 min y publica la web
+site/                           la web (HTML, CSS, JS, PWA)
+site/data/                      datos generados automáticamente (no lo edites)
+```
+
+---
+
+This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy.
