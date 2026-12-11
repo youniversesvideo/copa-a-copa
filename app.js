@@ -1,0 +1,500 @@
+{
+// ───────── utilidades ─────────
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const parseBT = s => new Date(String(s).replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/, "$1-$2-$3T$4:$5:$6"));
+const localKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const pretty = n => String(n || "").toLowerCase().replace(/(^|[\s\-&.])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase());
+const isShowdown = m => /showdown/i.test(m || "");
+
+// etiquetas para las tablas apiladas en móvil
+new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, q = c; while ((q = q.previousElementSibling)) i += q.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } }).observe(document.documentElement, { childList: true, subtree: true });
+
+// ───────── idiomas ─────────
+let settings = ls.get("mc:settings", { player: null, resetHour: 0, avg: null, period: 7 });
+if (!settings.lang) settings.lang = (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+const L = () => settings.lang;
+const loc = () => L() === "es" ? "es-ES" : "en-GB";
+const I18N = {
+  es: {
+    tagline: "Metas, copas y prestigios", loading: "Cargando…", noData: "Sin datos todavía", player: "Jugador",
+    tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", historial: "Historial", ajustes: "Ajustes" },
+    foot: "Web hecha por un fan, sin ánimo de lucro. Los datos se actualizan cada ~20 minutos.",
+    updNow: "Actualizado ahora", updMin: "Actualizado hace {n} min", updH: "Actualizado hace {n} h",
+    warn: "Aviso de la última actualización: ", demo: "Modo demostración: jugadores y partidas inventados. Tus metas y tareas sí se guardan en este navegador.",
+    empty: "Todavía no hay datos. Sigue la guía de instalación y lanza la acción «Actualizar datos y publicar».",
+    trophies: "copas", club: "club",
+    // hoy
+    dayStarts: "El día empieza a las {h} (cámbialo en Ajustes).", winsToday: "victorias hoy", trophiesToday: "copas hoy", gamesToday: "partidas hoy", tasksLeft: "tareas pendientes",
+    tasks: "Tareas del día", addTask: "Añadir tarea (p. ej. «Misión de Colt»)", newTask: "Nueva tarea", add: "Añadir", remove: "Quitar",
+    tasksNote: "El juego no comparte misiones ni recompensas por la API, así que esta lista la marcas tú. Se reinicia sola cada día.",
+    events: "Eventos activos", ends: "acaba", playedToday: "Jugado hoy", notPlayed: "Sin jugar", noRotation: "Aún no hay rotación descargada.",
+    lastGames: "Últimas partidas", place: "puesto", win: "Victoria", loss: "Derrota", noGames: "Sin partidas guardadas todavía.",
+    chk: { d0: "Misiones diarias", d1: "Recompensas de victorias del día", d2: "Recompensas del Brawl Pass", d3: "Regalo gratis de la tienda", d4: "Eventos especiales" },
+    // metas
+    currentGoal: "Meta actual", pickOne: "Elige un brawler", pickHint: "Pulsa «Meta» en la pestaña Brawlers o añade uno de los que tienes más cerca.",
+    trophiesLeft: "copas que faltan", sdGames: "partidas de supervivencia", games: "partidas",
+    totalTrophies: "copas totales", totalPrestige: "prestigios totales", withSkin: "con skin (750+)", allTo750: "partidas para que todos lleguen a 750",
+    queue: "Cola de metas", queueEmpty: "Cola vacía.", queueNote: "Cuando un brawler llega a su meta sale solo de la cola en la siguiente actualización.", up: "Subir",
+    closest: "Más cerca de su hito", left: "faltan {n} para {m}", toQueue: "+ Cola",
+    allGoal: "Meta para todos", allGoalLbl: "Poner meta a todos los que estén por debajo de", apply: "Aplicar", clearGoals: "Quitar todas las metas",
+    avgLine: "Media de copas por partida en supervivencia: <b>{v}</b> {src}.", avgReal: "(calculada con tus últimas {n} partidas)", avgDef: "(valor por defecto hasta tener partidas)", avgYours: " · usando la tuya: {v}",
+    ms: { 500: "emotes", 750: "skin", p: "Prestigio {n}" },
+    // brawlers
+    search: "Buscar brawler", sort: "Ordenar", fAll: "Todos", fU750: "Sin skin (<750)", fU1000: "750–999", fP: "Con prestigio", fGoal: "Con meta",
+    sClose: "Más cerca de su hito", sLow: "Menos copas", sHigh: "Más copas", sToday: "Más subidos hoy", sAz: "A–Z",
+    skin: "Skin ✓", power: "Poder", best: "récord", today: "hoy", myGoal: "Mi meta", auto: "auto", inQueue: "En cola", goal: "Meta", noMatch: "Nada coincide con el filtro.",
+    // análisis
+    analysis: "Análisis", period: "Periodo", d7: "7 días", dAll: "Todo ({n} días)",
+    winRate: "% de victorias", avgTc: "copas por partida", gamesN: "partidas", bestBrawler: "mejor brawler",
+    byMode: "Por modo", byBrawler: "Por brawler", sdPlaces: "Puestos en supervivencia", byHour: "Por franja horaria", perDay: "Copas ganadas o perdidas por día",
+    tips: "Para mejorar", noTips: "Juega unas cuantas partidas más y aquí aparecerán consejos basados en tus datos.",
+    tipBestMode: "Tu mejor modo es <b>{m}</b>: ganas el {p} % de las partidas.", tipWorstMode: "En <b>{m}</b> ganas solo el {p} %: practica ese modo o evítalo cuando subas copas.",
+    tipBadBrawler: "Con <b>{b}</b> pierdes de media {v} copas por partida. Prueba otro brawler en sus modos.", tipGoodBrawler: "<b>{b}</b> es tu brawler más rentable: {v} copas por partida.",
+    tipHour: "Juegas mejor entre las <b>{h}</b> ({p} % de victorias).", tipTop4: "En supervivencia individual quedas entre los 4 primeros el {p} % de las veces.",
+    brawler: "Brawler", wl: "V–D", net: "Copas", noBattles: "No hay partidas en este periodo.", minGames: "Solo se muestran modos y brawlers con 3 partidas o más.",
+    solo: "Individual", duo: "Dúo", times: "veces",
+    compare: "Comparar con", compareTitle: "Comparativa", compareNone: "Añade más tags en config.json para comparar con amigos o pros.", you: "Tú", metric: "Dato",
+    gamesPerDay: "partidas al día", top4: "top 4 en supervivencia", favMode: "modo favorito", mostPlayed: "brawler más usado",
+    // historial
+    history: "Historial", histEmpty: "El historial empieza a llenarse desde el primer día que funcione la web.", perDayTotal: "Copas totales por día",
+    lastDays: "Últimos días", day: "Día", change: "Cambio", weekTop: "Más subidos esta semana", notEnough: "Aún no hay suficiente historial.", comeBack: "Vuelve mañana para ver la línea",
+    // ajustes
+    settings: "Ajustes", resetHour: "Hora a la que empieza tu día de juego", resetHelp: "Pon la hora a la que se reinician las misiones diarias en tu zona. Las victorias de hoy, los eventos y la lista de tareas usan esta hora.",
+    avgSet: "Copas por partida en supervivencia", automatic: "automático", avgHelp: "Déjalo vacío para usar la media real de tus partidas guardadas.",
+    backup: "Copia de seguridad de tus metas y tareas", backupHelp: "Cópialo y pégalo en otro móvil u ordenador, luego pulsa «Importar».",
+    copy: "Copiar", import: "Importar", resetTasks: "Restaurar tareas por defecto", copied: "Copiado.", copyFail: "No se pudo copiar: selecciona el texto y cópialo a mano.",
+    imported: "Importado.", badBackup: "Ese texto no es una copia válida.", tasksRestored: "Tareas restauradas.",
+    install: "Para instalarla como app: en Android (Chrome) menú ⋮ → «Instalar app». En iPhone (Safari) botón Compartir → «Añadir a pantalla de inicio».",
+    modes: { gemGrab: "Atrapagemas", brawlBall: "Balón Brawl", soloShowdown: "Supervivencia individual", duoShowdown: "Supervivencia dúo", trioShowdown: "Supervivencia trío", heist: "Atraco", bounty: "Caza estelar", knockout: "Noqueo", hotZone: "Zona restringida", wipeout: "Aniquilación", duels: "Duelos", basketBrawl: "Baloncesto Brawl", volleyBrawl: "Voleibrawl", bossFight: "Jefe", bigGame: "Gran presa", roboRumble: "Robo Rumble", payload: "Carga", hunters: "Cazadores" }
+  },
+  en: {
+    tagline: "Cup by Cup", loading: "Loading…", noData: "No data yet", player: "Player",
+    tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", historial: "History", ajustes: "Settings" },
+    foot: "Non-commercial fan-made site. Data refreshes every ~20 minutes.",
+    updNow: "Updated just now", updMin: "Updated {n} min ago", updH: "Updated {n} h ago",
+    warn: "Last update warning: ", demo: "Demo mode: made-up players and battles. Your goals and tasks are still saved in this browser.",
+    empty: "No data yet. Follow the setup guide and run the “Actualizar datos y publicar” action.",
+    trophies: "trophies", club: "club",
+    dayStarts: "Your day starts at {h} (change it in Settings).", winsToday: "wins today", trophiesToday: "trophies today", gamesToday: "games today", tasksLeft: "tasks left",
+    tasks: "Daily tasks", addTask: "Add a task (e.g. “Colt quest”)", newTask: "New task", add: "Add", remove: "Remove",
+    tasksNote: "The game doesn't share quests or rewards through its API, so you tick this list yourself. It resets every day.",
+    events: "Live events", ends: "ends", playedToday: "Played today", notPlayed: "Not played", noRotation: "No event rotation downloaded yet.",
+    lastGames: "Recent battles", place: "rank", win: "Win", loss: "Loss", noGames: "No battles saved yet.",
+    chk: { d0: "Daily quests", d1: "Daily win rewards", d2: "Brawl Pass rewards", d3: "Free shop gift", d4: "Special events" },
+    currentGoal: "Current goal", pickOne: "Pick a brawler", pickHint: "Tap “Goal” in the Brawlers tab or add one of the closest ones.",
+    trophiesLeft: "trophies to go", sdGames: "Showdown games", games: "games",
+    totalTrophies: "total trophies", totalPrestige: "total prestige", withSkin: "with skin (750+)", allTo750: "games to get everyone to 750",
+    queue: "Goal queue", queueEmpty: "Queue is empty.", queueNote: "When a brawler reaches its goal it leaves the queue on the next update.", up: "Move up",
+    closest: "Closest to a milestone", left: "{n} to {m}", toQueue: "+ Queue",
+    allGoal: "Goal for everyone", allGoalLbl: "Set a goal for every brawler below", apply: "Apply", clearGoals: "Clear all goals",
+    avgLine: "Average trophies per Showdown game: <b>{v}</b> {src}.", avgReal: "(from your last {n} games)", avgDef: "(default until you have games)", avgYours: " · using yours: {v}",
+    ms: { 500: "emotes", 750: "skin", p: "Prestige {n}" },
+    search: "Search brawler", sort: "Sort", fAll: "All", fU750: "No skin (<750)", fU1000: "750–999", fP: "Prestige", fGoal: "With goal",
+    sClose: "Closest to milestone", sLow: "Fewest trophies", sHigh: "Most trophies", sToday: "Most gained today", sAz: "A–Z",
+    skin: "Skin ✓", power: "Power", best: "best", today: "today", myGoal: "My goal", auto: "auto", inQueue: "Queued", goal: "Goal", noMatch: "Nothing matches this filter.",
+    analysis: "Analysis", period: "Period", d7: "7 days", dAll: "All ({n} days)",
+    winRate: "win rate", avgTc: "trophies per game", gamesN: "games", bestBrawler: "best brawler",
+    byMode: "By mode", byBrawler: "By brawler", sdPlaces: "Showdown placements", byHour: "By time of day", perDay: "Trophies won or lost per day",
+    tips: "How to improve", noTips: "Play a few more games and tips based on your data will show up here.",
+    tipBestMode: "Your best mode is <b>{m}</b>: you win {p}% of games.", tipWorstMode: "You only win {p}% in <b>{m}</b>: practise it or skip it while pushing.",
+    tipBadBrawler: "With <b>{b}</b> you lose {v} trophies per game on average. Try another brawler in those modes.", tipGoodBrawler: "<b>{b}</b> is your most profitable brawler: {v} trophies per game.",
+    tipHour: "You play best between <b>{h}</b> ({p}% wins).", tipTop4: "In Solo Showdown you finish top 4 in {p}% of games.",
+    brawler: "Brawler", wl: "W–L", net: "Trophies", noBattles: "No battles in this period.", minGames: "Only modes and brawlers with 3+ games are shown.",
+    solo: "Solo", duo: "Duo", times: "times",
+    compare: "Compare with", compareTitle: "Compare", compareNone: "Add more tags to config.json to compare with friends or pros.", you: "You", metric: "Stat",
+    gamesPerDay: "games per day", top4: "Showdown top 4", favMode: "favourite mode", mostPlayed: "most played brawler",
+    history: "History", histEmpty: "History starts filling up from the first day the site runs.", perDayTotal: "Total trophies per day",
+    lastDays: "Recent days", day: "Day", change: "Change", weekTop: "Biggest gains this week", notEnough: "Not enough history yet.", comeBack: "Come back tomorrow to see the line",
+    settings: "Settings", resetHour: "Time your game day starts", resetHelp: "Set the time daily quests reset where you live. Today's wins, events and the task list use it.",
+    avgSet: "Trophies per Showdown game", automatic: "automatic", avgHelp: "Leave empty to use the real average from your saved games.",
+    backup: "Backup of your goals and tasks", backupHelp: "Copy it, paste it on another phone or computer, then tap “Import”.",
+    copy: "Copy", import: "Import", resetTasks: "Restore default tasks", copied: "Copied.", copyFail: "Couldn't copy: select the text and copy it by hand.",
+    imported: "Imported.", badBackup: "That text isn't a valid backup.", tasksRestored: "Tasks restored.",
+    install: "To install it as an app: on Android (Chrome) menu ⋮ → “Install app”. On iPhone (Safari) Share → “Add to Home Screen”.",
+    modes: { gemGrab: "Gem Grab", brawlBall: "Brawl Ball", soloShowdown: "Solo Showdown", duoShowdown: "Duo Showdown", trioShowdown: "Trio Showdown", heist: "Heist", bounty: "Bounty", knockout: "Knockout", hotZone: "Hot Zone", wipeout: "Wipeout", duels: "Duels", basketBrawl: "Basket Brawl", volleyBrawl: "Volley Brawl", bossFight: "Boss Fight", bigGame: "Big Game", roboRumble: "Robo Rumble", payload: "Payload", hunters: "Hunters" }
+  }
+};
+const t = (k, o = {}) => { let s = k.split(".").reduce((a, p) => a?.[p], I18N[L()]) ?? k.split(".").reduce((a, p) => a?.[p], I18N.es) ?? k; for (const [a, b] of Object.entries(o)) s = String(s).replaceAll("{" + a + "}", b); return s; };
+const fmt = n => Number(n || 0).toLocaleString(loc());
+const fmt1 = n => Number(n || 0).toLocaleString(loc(), { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const sign = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + fmt(Math.abs(n));
+const sign1 = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + fmt1(Math.abs(n));
+const modeName = m => t("modes")[m] || String(m || "Event").replace(/([A-Z])/g, " $1").replace(/^./, c => c.toUpperCase());
+const when = d => d.toLocaleString(loc(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
+
+// ───────── estado ─────────
+let meta = null, rotation = [], P = null, battles = [], hist = { days: {} }, my = null;
+let filter = "all", search = "", sortBy = "close", cmpTag = null;
+const others = {};
+const DEFAULT_CHECK = ["d0", "d1", "d2", "d3", "d4"].map(id => ({ id }));
+const chkText = c => c.text || t("chk." + c.id);
+const myKey = () => "mc:" + (P?.tag || "x");
+function loadMy() {
+  my = { goals: {}, queue: [], checklist: DEFAULT_CHECK, done: {}, ...ls.get(myKey(), {}) };
+  // las tareas por defecto guardadas por la versión anterior pasan a traducirse solas
+  my.checklist = my.checklist.map(c => /^d\d$/.test(c.id) ? { id: c.id } : c);
+}
+const saveMy = () => ls.set(myKey(), my);
+const saveSettings = () => ls.set("mc:settings", settings);
+async function getJSON(path) { const r = await fetch(path + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }
+
+// ───────── día de juego y victorias ─────────
+function dayStart() { const now = new Date(), d = new Date(now); d.setHours(+settings.resetHour || 0, 0, 0, 0); if (now < d) d.setDate(d.getDate() - 1); return d; }
+const dayKey = () => localKey(dayStart());
+const todayBattles = () => { const s = dayStart().getTime(); return battles.filter(b => parseBT(b.t).getTime() >= s); };
+function isWin(b) {
+  if (b.result === "victory") return true;
+  if (b.result === "defeat" || b.result === "draw") return false;
+  if (b.rank != null) { const m = b.mode || b.ev?.mode || ""; return /solo/i.test(m) ? b.rank <= 4 : b.rank <= 2; }
+  return (b.tc || 0) > 0;
+}
+const modeOf = b => b.mode || b.ev?.mode || "unknown";
+
+// ───────── metas y prestigios ─────────
+const nextMs = tr => tr < 500 ? 500 : tr < 750 ? 750 : (Math.floor(tr / 1000) + 1) * 1000;
+const prevMs = m => m === 500 ? 0 : m === 750 ? 500 : m === 1000 ? 750 : m - 1000;
+const msName = m => m === 500 ? t("ms.500") : m === 750 ? t("ms.750") : t("ms.p", { n: m / 1000 });
+const prest = tr => Math.floor(tr / 1000);
+const goalOf = b => { const g = my.goals[b.id]; return g && g > b.trophies ? g : null; };
+const target = b => goalOf(b) || nextMs(b.trophies);
+function sdAvg(list = battles) {
+  const sd = list.filter(b => isShowdown(modeOf(b)) && typeof b.tc === "number");
+  return sd.length ? { v: sd.reduce((s, b) => s + b.tc, 0) / sd.length, n: sd.length } : { v: 6, n: 0 };
+}
+const avg = () => settings.avg > 0 ? +settings.avg : sdAvg().v;
+const games = r => { const a = avg(); return a > 0 ? "~" + fmt(Math.ceil(Math.max(0, r) / a)) : "—"; };
+const brawlers = () => (P?.brawlers || []).map(b => ({ ...b, nice: pretty(b.name) }));
+const byId = id => brawlers().find(b => String(b.id) === String(id));
+function pct(b) { const tg = target(b), from = goalOf(b) ? Math.min(prevMs(nextMs(b.trophies)), b.trophies) : prevMs(tg); return Math.max(0, Math.min(100, (b.trophies - from) / Math.max(1, tg - from) * 100)); }
+function deltaToday(b) {
+  const days = Object.keys(hist.days).sort(), today = localKey(new Date());
+  const prev = days.filter(d => d < today).pop();
+  return prev && hist.days[prev].b?.[b.id] != null ? b.trophies - hist.days[prev].b[b.id] : null;
+}
+
+// ───────── vista: hoy ─────────
+function vHoy() {
+  const tb = todayBattles(), wins = tb.filter(isWin).length, tc = tb.reduce((s, b) => s + (b.tc || 0), 0);
+  const now = Date.now();
+  const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
+  const played = new Set(tb.map(b => String(b.ev?.id)));
+  const evs = active.map(r => ({ ...r, done: played.has(String(r.ev.id)) })).sort((a, b) => a.done - b.done);
+  const done = new Set(my.done[dayKey()] || []);
+  const left = my.checklist.filter(c => !done.has(c.id)).length;
+  return `<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(settings.resetHour).padStart(2, "0") + ":00" }))}</p>
+  <div class="stats">
+    <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
+    <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
+    <div class="st"><b>${tb.length}</b><span>${t("gamesToday")}</span></div>
+    <div class="st"><b>${left}</b><span>${t("tasksLeft")}</span></div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>${t("tasks")}</h3>
+      <ul class="check">${my.checklist.map(c => `<li class="${done.has(c.id) ? "done" : ""}"><input type="checkbox" id="c-${esc(c.id)}" data-chk="${esc(c.id)}" ${done.has(c.id) ? "checked" : ""}><span><label for="c-${esc(c.id)}">${esc(chkText(c))}</label></span><button data-delchk="${esc(c.id)}" aria-label="${t("remove")}">✕</button></li>`).join("")}</ul>
+      <form class="addrow" id="addchk"><input id="chktxt" placeholder="${esc(t("addTask"))}" aria-label="${esc(t("newTask"))}"><button class="pri">${t("add")}</button></form>
+      <p class="muted small">${t("tasksNote")}</p>
+    </div>
+    <div class="box"><h3>${t("events")}</h3>
+      ${evs.length ? `<ul class="ev">${evs.map(e => `<li><div><b>${esc(modeName(e.ev.mode))}</b><small>${esc(e.ev.map || "")} · ${t("ends")} ${when(parseBT(e.end))}</small></div><span class="pill ${e.done ? "si" : "no"}">${e.done ? t("playedToday") : t("notPlayed")}</span></li>`).join("")}</ul>` : `<p class="muted">${t("noRotation")}</p>`}
+      <h3 style="margin-top:18px">${t("lastGames")}</h3>
+      ${battles.length ? `<ul class="ev">${battles.slice(0, 8).map(b => `<li><div><b>${esc(pretty(b.br?.name) || "—")} · ${esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}</small></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>` : `<p class="muted">${t("noGames")}</p>`}
+    </div>
+  </div>`;
+}
+
+// ───────── vista: metas ─────────
+function vMetas() {
+  const list = brawlers();
+  const qActive = my.queue.map(byId).filter(b => b && b.trophies < target(b));
+  const cur = qActive[0], a = sdAvg();
+  let now = `<div class="now"><div class="lbl">${t("currentGoal")}</div><h2>${t("pickOne")}</h2><div class="goal">${t("pickHint")}</div></div>`;
+  if (cur) {
+    const tg = target(cur), rem = tg - cur.trophies;
+    now = `<div class="now"><div class="lbl">${t("currentGoal")}</div><h2>${esc(cur.nice)}</h2>
+    <div class="goal">${fmt(cur.trophies)} → ${fmt(tg)} ${t("trophies")}${goalOf(cur) ? "" : " · " + msName(tg)}</div>
+    <div class="bar"><i style="width:${pct(cur)}%"></i></div>
+    <div class="nums"><div><b>${fmt(rem)}</b>${t("trophiesLeft")}</div><div><b>${games(rem)}</b>${t("sdGames")}</div></div></div>`;
+  }
+  const close = list.filter(b => !my.queue.includes(String(b.id))).sort((x, y) => (nextMs(x.trophies) - x.trophies) - (nextMs(y.trophies) - y.trophies)).slice(0, 6);
+  const tot = list.reduce((s, b) => s + b.trophies, 0);
+  return `<h2>${t("tabs.metas")}</h2>${now}
+  <div class="stats">
+    <div class="st"><b>${fmt(tot)}</b><span>${t("totalTrophies")}</span></div>
+    <div class="st"><b>${list.reduce((s, b) => s + prest(b.trophies), 0)}</b><span>${t("totalPrestige")}</span></div>
+    <div class="st"><b>${list.filter(b => b.trophies >= 750).length}/${list.length}</b><span>${t("withSkin")}</span></div>
+    <div class="st"><b>${games(list.reduce((s, b) => s + Math.max(0, 750 - b.trophies), 0))}</b><span>${t("allTo750")}</span></div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>${t("queue")}</h3>
+      ${qActive.length ? `<ol class="queue">${qActive.map((b, i) => `<li><div><b>${i + 1}. ${esc(b.nice)}</b><small>${fmt(b.trophies)} → ${fmt(target(b))} · ${games(target(b) - b.trophies)} ${t("games")}</small></div><button data-up="${b.id}" aria-label="${t("up")}">↑</button><button data-q="${b.id}" aria-label="${t("remove")}">✕</button></li>`).join("")}</ol>` : `<p class="muted">${t("queueEmpty")}</p>`}
+      <p class="muted small">${t("queueNote")}</p>
+    </div>
+    <div class="box"><h3>${t("closest")}</h3>
+      <ol class="queue">${close.map(b => `<li><div><b>${esc(b.nice)}</b><small>${esc(t("left", { n: fmt(nextMs(b.trophies) - b.trophies), m: msName(nextMs(b.trophies)) }))}</small></div><span></span><button class="hot" data-q="${b.id}">${t("toQueue")}</button></li>`).join("")}</ol>
+    </div>
+  </div>
+  <div class="box" style="margin-top:20px"><h3>${t("allGoal")}</h3>
+    <div class="bulk"><label for="bulkv">${t("allGoalLbl")}</label><input id="bulkv" type="number" value="750" min="1" step="50"><button class="hot" id="bulkb">${t("apply")}</button><button id="bulkc">${t("clearGoals")}</button></div>
+    <p class="muted small">${t("avgLine", { v: fmt1(a.v), src: a.n ? t("avgReal", { n: a.n }) : t("avgDef") })}${settings.avg > 0 ? t("avgYours", { v: settings.avg }) : ""}</p>
+  </div>`;
+}
+
+// ───────── vista: brawlers ─────────
+function vBrawlers() {
+  let list = brawlers();
+  if (search) list = list.filter(b => b.nice.toLowerCase().includes(search));
+  list = list.filter(b => filter === "all" || (filter === "u750" && b.trophies < 750) || (filter === "u1000" && b.trophies >= 750 && b.trophies < 1000) || (filter === "p" && b.trophies >= 1000) || (filter === "goal" && goalOf(b)));
+  list.sort((x, y) => sortBy === "low" ? x.trophies - y.trophies : sortBy === "high" ? y.trophies - x.trophies : sortBy === "az" ? x.nice.localeCompare(y.nice) : sortBy === "today" ? (deltaToday(y) || 0) - (deltaToday(x) || 0) : (nextMs(x.trophies) - x.trophies) - (nextMs(y.trophies) - y.trophies));
+  const F = [["all", "fAll"], ["u750", "fU750"], ["u1000", "fU1000"], ["p", "fP"], ["goal", "fGoal"]];
+  const S = [["close", "sClose"], ["low", "sLow"], ["high", "sHigh"], ["today", "sToday"], ["az", "sAz"]];
+  return `<h2>${t("tabs.brawlers")}</h2>
+  <div class="tools"><input type="search" id="q" placeholder="${esc(t("search"))}" value="${esc(search)}">
+    <div class="chips">${F.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${t(l)}</button>`).join("")}</div>
+    <select id="sort" aria-label="${t("sort")}">${S.map(([v, l]) => `<option value="${v}" ${v === sortBy ? "selected" : ""}>${t(l)}</option>`).join("")}</select></div>
+  <div class="grid">${list.map(b => {
+    const tg = target(b), p = prest(b.trophies), inQ = my.queue.includes(String(b.id)), d = deltaToday(b);
+    return `<div class="b${inQ ? " on" : ""}">
+      <div class="r1"><h3>${esc(b.nice)}</h3>${p ? `<span class="tag p">P${p}</span>` : b.trophies >= 750 ? `<span class="tag">${t("skin")}</span>` : ""}</div>
+      <div class="bar"><i style="width:${pct(b)}%"></i></div>
+      <div class="meta"><span><b>${fmt(b.trophies)}</b> → ${fmt(tg)}${goalOf(b) ? "" : " (" + msName(tg) + ")"}</span><span>${games(tg - b.trophies)} ${t("games")}</span></div>
+      <div class="meta"><span>${t("power")} ${esc(b.power)} · ${t("best")} ${fmt(b.highestTrophies)}</span>${d ? `<span class="${d > 0 ? "up" : "down"}">${sign(d)} ${t("today")}</span>` : ""}</div>
+      <div class="r4"><label for="g-${b.id}">${t("myGoal")}</label><input id="g-${b.id}" type="number" min="0" step="25" placeholder="${t("auto")}" value="${my.goals[b.id] ?? ""}" data-g="${b.id}"><button class="${inQ ? "in" : ""}" data-q="${b.id}">${inQ ? t("inQueue") : t("goal")}</button></div>
+    </div>`;
+  }).join("") || `<p class="muted">${t("noMatch")}</p>`}</div>`;
+}
+
+// ───────── vista: análisis ─────────
+const winPct = arr => arr.length ? Math.round(arr.filter(isWin).length / arr.length * 100) : 0;
+const avgTc = arr => { const v = arr.filter(b => typeof b.tc === "number"); return v.length ? v.reduce((s, b) => s + b.tc, 0) / v.length : 0; };
+function group(arr, keyFn) { const m = new Map(); for (const b of arr) { const k = keyFn(b); if (k == null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(b); } return m; }
+function inPeriod(list) {
+  if (settings.period === "all") return list;
+  const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() - 6);
+  return list.filter(b => parseBT(b.t) >= from);
+}
+function summary(list) {
+  const days = new Set(list.map(b => localKey(parseBT(b.t)))).size || 1;
+  const solo = list.filter(b => /solo/i.test(modeOf(b)) && b.rank != null);
+  const modes = [...group(list, modeOf)].sort((a, b) => b[1].length - a[1].length);
+  const brs = [...group(list, b => b.br?.name)].sort((a, b) => b[1].length - a[1].length);
+  return { n: list.length, wr: winPct(list), tc: avgTc(list), perDay: list.length / days, top4: solo.length ? Math.round(solo.filter(b => b.rank <= 4).length / solo.length * 100) : null, mode: modes[0]?.[0], br: brs[0]?.[0] };
+}
+const hbar = (label, p, val, n) => `<div class="hb"><span class="l" title="${esc(label)}">${esc(label)}</span><div class="bar"><i class="${p >= 55 ? "hi" : p >= 45 ? "mid" : "lo"}" style="width:${Math.max(2, p)}%"></i></div><span class="v">${val} <small>· ${n}</small></span></div>`;
+function vAnalisis() {
+  const all = battles, sel = inPeriod(all);
+  const spanDays = all.length ? Math.max(1, Math.round((Date.now() - parseBT(all[all.length - 1].t)) / 864e5)) : 0;
+  const head = `<div class="row"><h2 style="margin:0">${t("analysis")}</h2><div class="seg" role="group" aria-label="${t("period")}"><button class="chip" data-per="7" aria-pressed="${settings.period !== "all"}">${t("d7")}</button><button class="chip" data-per="all" aria-pressed="${settings.period === "all"}">${esc(t("dAll", { n: spanDays }))}</button></div></div>`;
+  if (!sel.length) return head + `<div class="empty">${t("noBattles")}</div>`;
+  const s = summary(sel);
+  const modes = [...group(sel, modeOf)].filter(([, a]) => a.length >= 3).map(([m, a]) => ({ m, a, wr: winPct(a) })).sort((x, y) => y.a.length - x.a.length);
+  const brs = [...group(sel, b => b.br?.name)].filter(([, a]) => a.length >= 3).map(([n, a]) => ({ n, a, wr: winPct(a), tc: avgTc(a), net: a.reduce((x, b) => x + (b.tc || 0), 0) })).sort((x, y) => y.a.length - x.a.length);
+  const best = [...brs].sort((x, y) => y.tc - x.tc)[0];
+  // puestos en supervivencia
+  const soloR = sel.filter(b => /solo/i.test(modeOf(b)) && b.rank != null), duoR = sel.filter(b => /duo/i.test(modeOf(b)) && b.rank != null);
+  const places = (arr, max) => { const c = Array.from({ length: max }, (_, i) => arr.filter(b => b.rank === i + 1).length); const m = Math.max(1, ...c); return `<div class="vb">${c.map((v, i) => `<div><b style="bottom:calc(${v / m * 100}% * .8 + 22px)">${v || ""}</b><i style="height:${v / m * 80}%;background:${i < (max === 10 ? 4 : 2) ? "var(--g)" : "var(--p)"}"></i><span>${i + 1}º</span></div>`).join("")}</div>`; };
+  // franjas horarias de 4 h
+  const blocks = Array.from({ length: 6 }, (_, i) => { const a = sel.filter(b => Math.floor(parseBT(b.t).getHours() / 4) === i); return { h: `${String(i * 4).padStart(2, "0")}–${String(i * 4 + 4).padStart(2, "0")} h`, a, wr: winPct(a) }; });
+  // copas por día (últimos 14 días de todo el registro)
+  const dayMap = group(all, b => localKey(parseBT(b.t)));
+  const dl = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const k = localKey(d); return { d, v: (dayMap.get(k) || []).reduce((x, b) => x + (b.tc || 0), 0) }; });
+  const mx = Math.max(1, ...dl.map(x => Math.abs(x.v)));
+  // consejos
+  const tips = [];
+  const m5 = modes.filter(x => x.a.length >= 5).sort((a, b) => b.wr - a.wr);
+  if (m5.length) tips.push(t("tipBestMode", { m: esc(modeName(m5[0].m)), p: m5[0].wr }));
+  if (m5.length > 1 && m5[m5.length - 1].wr < 45) tips.push(t("tipWorstMode", { m: esc(modeName(m5[m5.length - 1].m)), p: m5[m5.length - 1].wr }));
+  const bad = brs.filter(x => x.a.length >= 4 && x.tc < 0).sort((a, b) => a.tc - b.tc)[0];
+  if (bad) tips.push(t("tipBadBrawler", { b: esc(pretty(bad.n)), v: fmt1(Math.abs(bad.tc)) }));
+  if (best && best.tc > 0) tips.push(t("tipGoodBrawler", { b: esc(pretty(best.n)), v: sign1(best.tc) }));
+  const hb = blocks.filter(x => x.a.length >= 5).sort((a, b) => b.wr - a.wr)[0];
+  if (hb) tips.push(t("tipHour", { h: hb.h, p: hb.wr }));
+  if (s.top4 != null) tips.push(t("tipTop4", { p: s.top4 }));
+  // comparar
+  const pool = (meta?.players || []).filter(p => p.tag !== P.tag);
+  if (cmpTag && !pool.some(p => p.tag === cmpTag)) cmpTag = null;
+  if (!cmpTag && pool.length) cmpTag = pool[0].tag;
+  let cmp = `<p class="muted">${t("compareNone")}</p>`;
+  if (cmpTag) {
+    const o = others[cmpTag];
+    if (!o) { loadOther(cmpTag); cmp = `<p class="muted">${t("loading")}</p>`; }
+    else {
+      const os = summary(inPeriod(o.battles));
+      const row = (lbl, a, b, hi = true, f = x => x) => { const nA = typeof a === "number", w = nA && typeof b === "number" ? (hi ? a > b : a < b) ? 1 : a === b ? 0 : 2 : 0; return `<tr><td>${lbl}</td><td class="n ${w === 1 ? "win" : ""}">${a == null ? "—" : f(a)}</td><td class="n ${w === 2 ? "win" : ""}">${b == null ? "—" : f(b)}</td></tr>`; };
+      cmp = `<div class="row"><label for="cmpSel" style="font-weight:800">${t("compare")}</label><select id="cmpSel">${pool.map(p => `<option value="${esc(p.tag)}" ${p.tag === cmpTag ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></div>
+      <div class="scroll"><table class="tbl cmp"><thead><tr><th>${t("metric")}</th><th class="n">${t("you")}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>
+      ${row(t("winRate"), s.wr, os.wr, true, x => x + " %")}
+      ${row(t("avgTc"), +s.tc.toFixed(1), +os.tc.toFixed(1), true, sign1)}
+      ${row(t("gamesPerDay"), +s.perDay.toFixed(1), +os.perDay.toFixed(1), true, fmt1)}
+      ${row(t("top4"), s.top4, os.top4, true, x => x + " %")}
+      <tr><td>${t("favMode")}</td><td class="n">${esc(modeName(s.mode))}</td><td class="n">${esc(os.mode ? modeName(os.mode) : "—")}</td></tr>
+      <tr><td>${t("mostPlayed")}</td><td class="n">${esc(pretty(s.br) || "—")}</td><td class="n">${esc(pretty(os.br) || "—")}</td></tr>
+      </tbody></table></div>`;
+    }
+  }
+  return head + `
+  <div class="stats">
+    <div class="st hl"><b>${s.wr} %</b><span>${t("winRate")}</span></div>
+    <div class="st"><b class="${s.tc > 0 ? "up" : s.tc < 0 ? "down" : ""}">${sign1(s.tc)}</b><span>${t("avgTc")}</span></div>
+    <div class="st"><b>${fmt(s.n)}</b><span>${t("gamesN")}</span></div>
+    <div class="st"><b style="font-size:clamp(20px,2.6vw,28px)">${esc(best ? pretty(best.n) : "—")}</b><span>${t("bestBrawler")}</span></div>
+  </div>
+  <div class="box" style="margin-bottom:20px"><h3>${t("tips")}</h3>${tips.length ? `<ul class="tips">${tips.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p class="muted">${t("noTips")}</p>`}</div>
+  <div class="cols">
+    <div class="box"><h3>${t("byMode")}</h3>${modes.map(x => hbar(modeName(x.m), x.wr, x.wr + " %", x.a.length)).join("") || `<p class="muted">—</p>`}<p class="muted small">${t("minGames")}</p></div>
+    <div class="box"><h3>${t("byHour")}</h3>${blocks.filter(x => x.a.length).map(x => hbar(x.h, x.wr, x.wr + " %", x.a.length)).join("")}</div>
+  </div>
+  <div class="box" style="margin-top:20px"><h3>${t("byBrawler")}</h3>
+    <table class="tbl stack"><thead><tr><th>${t("brawler")}</th><th class="n">${t("gamesN")}</th><th class="n">${t("wl")}</th><th class="n">${t("winRate")}</th><th class="n">${t("avgTc")}</th><th class="n">${t("net")}</th></tr></thead><tbody>
+    ${brs.map(x => { const w = x.a.filter(isWin).length; return `<tr><td>${esc(pretty(x.n))}</td><td class="n">${x.a.length}</td><td class="n">${w}–${x.a.length - w}</td><td class="n">${x.wr} %</td><td class="n ${x.tc > 0 ? "up" : x.tc < 0 ? "down" : ""}">${sign1(x.tc)}</td><td class="n ${x.net > 0 ? "up" : x.net < 0 ? "down" : ""}">${sign(x.net)}</td></tr>`; }).join("")}
+    </tbody></table></div>
+  <div class="cols" style="margin-top:20px">
+    <div class="box"><h3>${t("sdPlaces")}</h3>${soloR.length ? `<p class="muted small">${t("solo")} · ${soloR.length} ${t("gamesN")}</p>` + places(soloR, 10) : ""}${duoR.length ? `<p class="muted small" style="margin-top:14px">${t("duo")} · ${duoR.length} ${t("gamesN")}</p>` + places(duoR, 5) : ""}${!soloR.length && !duoR.length ? `<p class="muted">—</p>` : ""}</div>
+    <div class="box"><h3>${t("perDay")}</h3>
+      <div class="vbz">${["pos", "neg"].map(side => `<div class="vb" style="height:100%;padding:0;${side === "neg" ? "align-items:flex-start" : ""}">${dl.map(x => `<div style="justify-content:${side === "neg" ? "flex-start" : "flex-end"}">${side === "pos" && x.v > 0 ? `<i style="height:${x.v / mx * 100}%" title="${sign(x.v)}"></i>` : side === "neg" && x.v < 0 ? `<i class="neg" style="height:${-x.v / mx * 100}%" title="${sign(x.v)}"></i>` : ""}</div>`).join("")}</div>`).join("")}</div>
+      <div class="vb" style="height:auto;padding:0">${dl.map((x, i) => `<div><span>${i % 2 ? "" : x.d.getDate()}</span></div>`).join("")}</div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:20px"><h3>${t("compareTitle")}</h3>${cmp}</div>`;
+}
+async function loadOther(tag) {
+  const dir = "data/" + encodeURIComponent(tag.replace("#", "")) + "/";
+  try { const [p, b] = await Promise.all([getJSON(dir + "player.json"), getJSON(dir + "battles.json").catch(() => [])]); others[tag] = { name: p.name, battles: b }; }
+  catch { others[tag] = { name: tag, battles: [] }; }
+  if (route() === "analisis") render();
+}
+
+// ───────── vista: historial ─────────
+function vHistorial() {
+  const days = Object.keys(hist.days).sort();
+  if (!days.length) return `<h2>${t("history")}</h2><div class="empty">${t("histEmpty")}</div>`;
+  const dfmt = d => new Date(d + "T12:00").toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" });
+  const rows = days.slice(-14).reverse().map(d => { const prev = days[days.indexOf(d) - 1]; const dt = prev ? hist.days[d].total - hist.days[prev].total : null; return `<tr><td>${dfmt(d)}</td><td class="n">${fmt(hist.days[d].total)}</td><td class="n ${dt > 0 ? "up" : dt < 0 ? "down" : ""}">${dt == null ? "—" : sign(dt)}</td></tr>`; }).join("");
+  const ref = days[Math.max(0, days.length - 8)];
+  const top = brawlers().map(b => ({ b, d: b.trophies - (hist.days[ref]?.b?.[b.id] ?? b.trophies) })).filter(x => x.d).sort((a, b) => b.d - a.d).slice(0, 8);
+  return `<h2>${t("history")}</h2>
+  <div class="box"><h3>${t("perDayTotal")}</h3><div class="fig" id="chart"><svg id="svg"></svg></div></div>
+  <div class="cols" style="margin-top:20px">
+    <div class="box"><h3>${t("lastDays")}</h3><table class="tbl"><thead><tr><th>${t("day")}</th><th class="n">${t("totalTrophies")}</th><th class="n">${t("change")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="box"><h3>${t("weekTop")}</h3>${top.length ? `<table class="tbl"><tbody>${top.map(x => `<tr><td>${esc(x.b.nice)}</td><td class="n ${x.d > 0 ? "up" : "down"}">${sign(x.d)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${t("notEnough")}</p>`}</div>
+  </div>`;
+}
+function drawChart() {
+  const s = $("svg"); if (!s) return;
+  const days = Object.keys(hist.days).sort(), v = days.map(d => hist.days[d].total);
+  const W = s.clientWidth, H = s.clientHeight, pad = { l: 56, r: 14, t: 14, b: 28 };
+  if (!W || !H) return;
+  if (v.length < 2) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" opacity=".6">${esc(t("comeBack"))}</text>`; return; }
+  const min = Math.min(...v), max = Math.max(...v), span = Math.max(1, max - min);
+  const x = i => pad.l + i * (W - pad.l - pad.r) / (v.length - 1), y = n => pad.t + (1 - (n - min) / span) * (H - pad.t - pad.b);
+  const path = v.map((n, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(n).toFixed(1)).join(" ");
+  const ticks = [min, min + span / 2, max].map(n => `<text x="${pad.l - 8}" y="${y(n) + 4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${fmt(Math.round(n))}</text><line x1="${pad.l}" x2="${W - pad.r}" y1="${y(n)}" y2="${y(n)}" stroke="currentColor" opacity=".1"/>`).join("");
+  const lbl = W > 520 ? [0, v.length - 1].map(i => `<text x="${x(i)}" y="${H - 8}" text-anchor="${i ? "end" : "start"}" font-size="12" fill="currentColor" opacity=".6">${new Date(days[i] + "T12:00").toLocaleDateString(loc(), { day: "numeric", month: "short" })}</text>`).join("") : "";
+  s.innerHTML = `${ticks}${lbl}<path d="${path} L${x(v.length - 1)} ${H - pad.b} L${x(0)} ${H - pad.b}Z" fill="#ffc21a" opacity=".25"/><path d="${path}" fill="none" stroke="#ffc21a" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(v.length - 1)}" cy="${y(v[v.length - 1])}" r="5" fill="#ff3d7f"/>`;
+}
+const chartObs = new ResizeObserver(drawChart);
+
+// ───────── vista: ajustes ─────────
+function vAjustes() {
+  const a = sdAvg();
+  return `<h2>${t("settings")}</h2><div class="form">
+    <label>${t("resetHour")}
+      <select id="rh">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h == settings.resetHour ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select>
+      <small>${t("resetHelp")}</small></label>
+    <label>${t("avgSet")}
+      <input id="avgset" type="number" step="0.5" min="0" placeholder="${t("automatic")} (${fmt1(a.v)})" value="${settings.avg ?? ""}">
+      <small>${t("avgHelp")}</small></label>
+    <label>${t("backup")}
+      <textarea id="bk" rows="4" style="font:13px monospace;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--card)">${esc(JSON.stringify(my))}</textarea>
+      <small>${t("backupHelp")}</small></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="cpy">${t("copy")}</button><button id="imp">${t("import")}</button><button id="rstchk">${t("resetTasks")}</button></div>
+    <p class="muted small" id="amsg"></p>
+    <p class="muted small">${t("install")}</p>
+  </div>`;
+}
+
+// ───────── render y navegación ─────────
+const VIEWS = { hoy: vHoy, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, historial: vHistorial, ajustes: vAjustes };
+function route() { const v = (location.hash || "#hoy").slice(1); return VIEWS[v] ? v : "hoy"; }
+function chrome() {
+  document.documentElement.lang = L();
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L()));
+  $("tabs").innerHTML = Object.keys(VIEWS).map(k => `<a href="#${k}" aria-current="${route() === k ? "page" : "false"}">${t("tabs." + k)}</a>`).join("");
+  $("foot2").textContent = t("foot");
+  $("player").setAttribute("aria-label", t("player"));
+  if (meta?.error) { $("alert").hidden = false; $("alert").textContent = t("warn") + meta.error; }
+  else if (meta?.demo) { $("alert").hidden = false; $("alert").textContent = t("demo"); }
+  if (meta?.updatedAt) { const m = Math.round((Date.now() - new Date(meta.updatedAt)) / 60000); $("upd").textContent = m < 1 ? t("updNow") : m < 60 ? t("updMin", { n: m }) : t("updH", { n: Math.round(m / 60) }); }
+  $("who").textContent = P ? `${P.name} · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + P.club.name : ""}` : meta?.players?.length ? t("loading") : t("noData");
+}
+function render() {
+  const v = route();
+  chrome();
+  for (const k in VIEWS) { const el = $("v-" + k); el.hidden = k !== v; if (k !== v) el.innerHTML = ""; }
+  if (!P) { $("v-" + v).innerHTML = `<div class="empty">${meta?.error ? esc(meta.error) : t("empty")}</div>`; return; }
+  $("v-" + v).innerHTML = VIEWS[v]();
+  chartObs.disconnect();
+  if (v === "historial" && $("chart")) chartObs.observe($("chart"));
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+// ───────── acciones ─────────
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.lang) { settings.lang = d.lang; saveSettings(); render(); return; }
+  if (d.per) { settings.period = d.per === "all" ? "all" : 7; saveSettings(); render(); return; }
+  if (d.f) { filter = d.f; render(); return; }
+  if (d.q) { const id = String(d.q); my.queue = my.queue.includes(id) ? my.queue.filter(x => x !== id) : [...my.queue, id]; saveMy(); render(); return; }
+  if (d.up) { const i = my.queue.indexOf(String(d.up)); if (i > 0) { [my.queue[i - 1], my.queue[i]] = [my.queue[i], my.queue[i - 1]]; saveMy(); render(); } return; }
+  if (d.delchk) { my.checklist = my.checklist.filter(c => c.id !== d.delchk); saveMy(); render(); return; }
+  if (b.id === "bulkb") { const v = Math.round(+$("bulkv").value); if (v > 0) { for (const x of brawlers()) if (x.trophies < v) my.goals[x.id] = v; saveMy(); render(); } return; }
+  if (b.id === "bulkc") { my.goals = {}; saveMy(); render(); return; }
+  if (b.id === "cpy") { const ok = () => $("amsg").textContent = t("copied"), ko = () => $("amsg").textContent = t("copyFail"); try { navigator.clipboard.writeText($("bk").value).then(ok, ko); } catch { ko(); } return; }
+  if (b.id === "imp") { try { const v = JSON.parse($("bk").value); if (typeof v !== "object" || !v) throw 0; my = { ...my, ...v }; saveMy(); render(); $("amsg").textContent = t("imported"); } catch { $("amsg").textContent = t("badBackup"); } return; }
+  if (b.id === "rstchk") { my.checklist = DEFAULT_CHECK; saveMy(); $("amsg").textContent = t("tasksRestored"); return; }
+});
+document.addEventListener("change", e => {
+  const el = e.target, d = el.dataset;
+  if (d.chk) { const k = dayKey(), set = new Set(my.done[k] || []); el.checked ? set.add(d.chk) : set.delete(d.chk); my.done = { [k]: [...set] }; saveMy(); render(); }
+  else if (d.g) { const v = Math.round(+el.value); if (v > 0) my.goals[d.g] = v; else delete my.goals[d.g]; saveMy(); render(); }
+  else if (el.id === "sort") { sortBy = el.value; render(); }
+  else if (el.id === "rh") { settings.resetHour = +el.value; saveSettings(); }
+  else if (el.id === "avgset") { const v = +el.value; settings.avg = v > 0 ? v : null; saveSettings(); }
+  else if (el.id === "player") { settings.player = el.value; saveSettings(); loadPlayer(); }
+  else if (el.id === "cmpSel") { cmpTag = el.value; render(); }
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
+document.addEventListener("submit", e => {
+  if (e.target.id !== "addchk") return;
+  e.preventDefault(); const v = $("chktxt").value.trim(); if (!v) return;
+  my.checklist = [...my.checklist, { id: "u" + Date.now(), text: v }]; saveMy(); render();
+});
+
+// ───────── carga de datos ─────────
+async function loadPlayer() {
+  const dir = "data/" + encodeURIComponent(settings.player.replace("#", "")) + "/";
+  try { [P, battles, hist] = await Promise.all([getJSON(dir + "player.json"), getJSON(dir + "battles.json").catch(() => []), getJSON(dir + "history.json").catch(() => ({ days: {} }))]); }
+  catch { P = null; }
+  loadMy();
+  if (P) { my.queue = my.queue.filter(id => { const b = byId(id); return b && b.trophies < target(b); }); saveMy(); }
+  render();
+}
+async function init() {
+  chrome();
+  try { meta = await getJSON("data/meta.json"); } catch { meta = null; }
+  try { rotation = await getJSON("data/rotation.json"); } catch { rotation = []; }
+  const players = meta?.players || [];
+  if (!players.length) { render(); return; }
+  if (!players.some(p => p.tag === settings.player)) settings.player = players[0].tag;
+  const sel = $("player");
+  if (players.length > 1) { sel.hidden = false; sel.innerHTML = players.map(p => `<option value="${esc(p.tag)}" ${p.tag === settings.player ? "selected" : ""}>${esc(p.name)}</option>`).join(""); }
+  await loadPlayer();
+}
+init();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
