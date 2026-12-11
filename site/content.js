@@ -152,3 +152,28 @@ window.CONTENT = {
     ]
   }
 };
+
+// Último parche de equilibrio (curado a mano). Fuentes públicas de notas del parche.
+window.CONTENT.patch = {
+  name: { es: "Parche de equilibrio · 11 nov 2026", en: "Balance patch · Nov 11, 2026" },
+  note: { es: "Resumen propio de las notas publicadas. Los números pueden cambiar con parches rápidos.", en: "Own summary of the published notes. Numbers may change with hotfixes." },
+  changes: [
+    { br: "VINCE", k: "nerf", es: "Hipercarga: invocaciones 6 → 4 y las mascotas pierden vida un 30 % más rápido.", en: "Hypercharge: spawns 6 → 4 and pets decay 30% faster." },
+    { br: "CHESTER", k: "nerf", es: "Sorpresa del Bromista: vida 2250 → 1800; la hipercarga carga el súper un 35 % menos.", en: "Prankster's Surprise health 2250 → 1800; hypercharge super charge −35%." },
+    { br: "LOU", k: "nerf", es: "Avalancha: congelación 50 % → 40 %.", en: "Avalanche freeze 50% → 40%." },
+    { br: "GALE", k: "nerf", es: "Muro de Viento del Norte: recarga 22 → 26 s y redirección 30 % → 20 %.", en: "North Wind Wall cooldown 22 → 26 s, redirection 30% → 20%." },
+    { br: "MR. P", k: "nerf", es: "Refuerzos del Portero: recarga 22 → 26 s y ahora gasta munición.", en: "Porter Reinforcements cooldown 22 → 26 s and now uses ammo." },
+    { br: "WENDY", k: "mix", es: "Ataque principal 1000 → 800, pero el escudo sube del 30 % al 38 %.", en: "Main attack 1000 → 800, shield 30% → 38%." },
+    { br: "AMBER", k: "nerf", es: "Daño 2100 → 1800 y carga menos súper.", en: "Damage 2100 → 1800 and less Super charge." },
+    { br: "MANDY", k: "nerf", es: "Migas de Galleta: devolución del buffie 50 % → 30 %; Caramelizar rediseñado.", en: "Cookie Crumbs buffie refund 50% → 30%; Caramelize reworked." }
+  ],
+  older: { es: "Parche anterior", en: "Previous patch" },
+  olderChanges: [
+    { br: "DRACO", k: "buff", es: "Súper 1120 → 1620 de daño.", en: "Super 1120 → 1620 damage." },
+    { br: "HANK", k: "buff", es: "Vida 5500 → 6000.", en: "Health 5500 → 6000." },
+    { br: "SHELLY", k: "buff", es: "Ataque 300 → 340 y súper 320 → 360 por perdigón.", en: "Main 300 → 340, Super 320 → 360 per pellet." },
+    { br: "CHUCK", k: "buff", es: "Recarga 2000 → 1800 ms.", en: "Reload 2000 → 1800 ms." },
+    { br: "SHADE", k: "nerf", es: "Vida 3700 → 3400 y súper 6 → 4 s.", en: "Health 3700 → 3400, Super 6 → 4 s." },
+    { br: "GUS", k: "nerf", es: "Máximo de espíritus 10 → 3.", en: "Max spirits 10 → 3." }
+  ]
+};

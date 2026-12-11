@@ -52,6 +52,15 @@ const I18N = {
     bufGd: "Mejora extra del gadget de este brawler.", bufSd: "Mejora extra de su habilidad estelar.", bufHd: "Mejora extra de su hipercarga.", xNote: "Las «x» de las descripciones son valores que cambian con el nivel del brawler.",
     mapsIntro: "{n} mapas activos ahora mismo. Toca uno para ver los mejores brawlers, tus partidas y qué te conviene jugar.", hLeft: "quedan {h} h {m} min", mLeft: "quedan {m} min", mapGone: "Este mapa ya no está en la rotación.",
     mapBest: "Mejores brawlers aquí (pros)", onMapNote: "Partidas de los mejores jugadores en este mapa (7 días).", onModeNote: "Pocos datos en este mapa: se muestran los de todo el modo.", forYou: "Para ti en este mapa", yourMapGames: "Tus partidas en este mapa", noMapGames: "Aún no has jugado este mapa en los últimos 21 días.",
+    sub: { perfil: "Resumen", historial: "Historial", brawlers: "Lista", coleccion: "Colección", meta: "Meta", guias: "Guías y consejos" }, install2: "Instalar app", installed: "App instalada.", legalLink: "Legal, privacidad y fuentes",
+    installTitle: "Instalar Copa a Copa", installIOS: "En iPhone o iPad: abre esta web en Safari, pulsa el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio».", installOther: "Abre el menú del navegador (⋮ o ⋯) y elige «Instalar app» o «Añadir a pantalla de inicio». Si no aparece, puede que ya esté instalada.",
+    allMaps: "Todos los mapas", topClubs: "Top de clubes", clubsSoon: "El ranking de clubes llegará con la próxima actualización (~2 h).", myClub: "Mi club", requiredT: "copas para entrar", clubWeekOnlyOwn: "El resumen semanal solo está disponible para los clubes que sigue la web.",
+    moreData: "Más datos del jugador", fame: "Fama", recRobo: "Récord Robo Rumble", recBig: "Récord como Gran Brawler", champ: "Clasificado al Championship", yes: "sí", no: "no", nameColor: "Color del nombre", brawlersMax: "Brawlers al nivel 11", trophiesAvg: "Copas de media por brawler",
+    allOpt: "Todos", modeL: "Modo", mapL: "Mapa", clearF: "Quitar filtros", by_br: "Por brawler", by_mode: "Por modo", by_map: "Por mapa",
+    envL: "Entorno", mapBest2: "Mejores brawlers aquí", srcPros: "Pros", srcCom: "Todos (app)", comMapNote: "Calculado con {n} partidas de este mapa que ha recogido la app (pros, clubes y jugadores de la web, 7 días).", comModeNote: "Pocos datos de este mapa: se usan {n} partidas de todo el modo.", mapData: "Datos del mapa", proGamesMap: "Partidas de pros en este mapa (7 días)", comGamesMap: "Partidas recogidas por la app (7 días)", pickTop: "Brawler más fuerte aquí", mapOnBrawlify: "Ver el mapa en Brawlify", mapDataNote: "Estadísticas propias de la app, no oficiales. Mejoran cuantos más jugadores la usan.",
+    sortHint: "Toca una cabecera para ordenar (otra vez para invertir).", missingS: "Faltan",
+    favEmpty: "Aún no tienes favoritos. Pulsa la ☆ junto a cualquier jugador (rankings, tu club, su perfil… o el tuyo propio) para seguirlo aquí y compararte con él en Análisis.",
+    patchTitle: "Último parche: quién sube y quién baja", k_buff: "Mejora", k_nerf: "Nerfeo", k_mix: "Cambio", trendTitle: "Tendencia entre los pros", trendSoon: "Las tendencias aparecerán cuando la web lleve unos días guardando datos.", trendFew: "Llevamos {n} días de datos; en cuanto haya 4 se verá la tendencia.", goingUp: "▲ Se juegan más", goingDown: "▼ Se juegan menos", trendNote: "Cambio en la cuota de uso entre los pros respecto a hace 4 días (ventanas de 7 días; pp = puntos porcentuales).", comTop: "Más ganadores según la app ({n} partidas)", comTopNote: "Estadística propia con partidas de pros, clubes y jugadores de la web (7 días, mínimo 30 partidas).",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
     viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
     welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
@@ -148,6 +157,15 @@ const I18N = {
     bufGd: "Extra upgrade for this brawler's gadget.", bufSd: "Extra upgrade for their Star Power.", bufHd: "Extra upgrade for their Hypercharge.", xNote: "The “x” values in descriptions change with the brawler's level.",
     mapsIntro: "{n} maps live right now. Tap one to see the best brawlers, your games and what you should play.", hLeft: "{h} h {m} min left", mLeft: "{m} min left", mapGone: "This map is no longer in the rotation.",
     mapBest: "Best brawlers here (pros)", onMapNote: "Top players' games on this map (7 days).", onModeNote: "Little data on this map: showing the whole mode.", forYou: "For you on this map", yourMapGames: "Your games on this map", noMapGames: "You haven't played this map in the last 21 days.",
+    sub: { perfil: "Overview", historial: "History", brawlers: "List", coleccion: "Collection", meta: "Meta", guias: "Guides and tips" }, install2: "Install app", installed: "App installed.", legalLink: "Legal, privacy and sources",
+    installTitle: "Install Cup by Cup", installIOS: "On iPhone or iPad: open this site in Safari, tap Share (the square with the arrow) and choose “Add to Home Screen”.", installOther: "Open the browser menu (⋮ or ⋯) and choose “Install app” or “Add to Home Screen”. If it isn't there, it may already be installed.",
+    allMaps: "All maps", topClubs: "Top clubs", clubsSoon: "The club leaderboard arrives with the next update (~2 h).", myClub: "My club", requiredT: "trophies to join", clubWeekOnlyOwn: "The weekly summary is only available for clubs the site follows.",
+    moreData: "More player info", fame: "Fame", recRobo: "Robo Rumble record", recBig: "Big Brawler record", champ: "Championship qualified", yes: "yes", no: "no", nameColor: "Name colour", brawlersMax: "Brawlers at power 11", trophiesAvg: "Average trophies per brawler",
+    allOpt: "All", modeL: "Mode", mapL: "Map", clearF: "Clear filters", by_br: "By brawler", by_mode: "By mode", by_map: "By map",
+    envL: "Environment", mapBest2: "Best brawlers here", srcPros: "Pros", srcCom: "Everyone (app)", comMapNote: "Based on {n} games on this map collected by the app (pros, clubs and site players, 7 days).", comModeNote: "Little data on this map: using {n} games from the whole mode.", mapData: "Map data", proGamesMap: "Pro games on this map (7 days)", comGamesMap: "Games collected by the app (7 days)", pickTop: "Strongest brawler here", mapOnBrawlify: "View the map on Brawlify", mapDataNote: "The app's own stats, not official. They get better the more players use it.",
+    sortHint: "Tap a header to sort (again to reverse).", missingS: "Missing",
+    favEmpty: "No favourites yet. Tap the ☆ next to any player (rankings, your club, their profile… or your own) to follow them here and compare yourself in Analysis.",
+    patchTitle: "Latest patch: who goes up and down", k_buff: "Buff", k_nerf: "Nerf", k_mix: "Change", trendTitle: "Trend among pros", trendSoon: "Trends will show once the site has a few days of saved data.", trendFew: "{n} days of data so far; the trend shows from 4.", goingUp: "▲ Played more", goingDown: "▼ Played less", trendNote: "Change in pick share among pros vs 4 days ago (7-day windows; pp = percentage points).", comTop: "Top winners according to the app ({n} games)", comTopNote: "Own stats from pro, club and site-player games (7 days, at least 30 games).",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
     viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
     welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
@@ -226,6 +244,10 @@ const imgs = () => settings.images !== false;
 const img = (path, size, cls = "") => imgs() ? `<img class="gi ${cls}" src="${CDN}/${path}" width="${size}" height="${size}" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : "";
 let ID_BY_NAME = {};
 const brId = x => x?.id ?? ID_BY_NAME[String(x?.name || x || "").toUpperCase()];
+const ENV = { bbarena: "Estadio de Balón Brawl", airhockey: "Hockey", mine: "Mina", grassfield: "Pradera", scrapyard: "Desguace", hub: "Ciudad", rooftop: "Azotea", deathmatch5v5: "Arena 5c5" };
+const ENV_EN = { bbarena: "Brawl Ball stadium", airhockey: "Air hockey", deathmatch5v5: "5v5 arena" };
+const envName = e => { if (!e) return ""; const k = String(e).toLowerCase(); if (L() === "en" && ENV_EN[k]) return ENV_EN[k]; if (L() === "es" && ENV[k]) return ENV[k]; const x = k.replace(/showdown/g, "").replace(/hw$/, " (Halloween)").replace(/island/, " island").replace(/^windstock/, "Windstock"); return x.charAt(0).toUpperCase() + x.slice(1); };
+const leagueImg = (rk, size = 48, best = false) => { const n = best ? rk?.bestRank : rk?.rank, nm = best ? rk?.bestName : rk?.name; if (!imgs() || !nm) return ""; const word = String(nm).trim().split(/\s+/)[0].toLowerCase(); const reg = `${CDN}/ranked/regular/${word.charAt(0).toUpperCase() + word.slice(1)}.png`; return n ? `<img class="gi lgi" src="${CDN}/ranked/tiered/${58000000 + n - 1}.png" width="${size}" height="${size}" alt="" loading="lazy" onerror="this.onerror=()=>this.remove();this.src='${reg}'">` : `<img class="gi lgi" src="${reg}" width="${size}" height="${size}" alt="" loading="lazy" onerror="this.remove()">`; };
 const brImg = (x, size = 40) => { const id = brId(x); return id ? img(`brawlers/borderless/${id}.png`, size, "br") : ""; };
 const pIcon = (id, size = 36) => id ? img(`profile-icons/regular/${id}.png`, size, "pi") : "";
 const clubBadge = (id, size = 44) => id ? img(`club-badges/regular/${id}.png`, size, "cb") : "";
@@ -285,21 +307,23 @@ const findBox = (welcome = false) => `<form class="box findf" id="findForm">${we
   <div class="addrow"><input id="findTag" placeholder="#2VQRL22VL8" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t("tag")}"><button class="pri">${t("see")}</button></div><p class="err" id="findErr" role="alert"></p></form>`;
 
 // ───────── vista: hoy ─────────
+let lastN = 8;
 function vHoy() {
   const tb = todayBattles(), wins = tb.filter(isWin).length, tc = tb.reduce((s, b) => s + (b.tc || 0), 0);
   const now = Date.now();
   const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
   const played = new Set(tb.map(b => String(b.ev?.id)));
-  const evs = active.map(r => ({ ...r, done: played.has(String(r.ev.id)) })).sort((a, b) => a.done - b.done);
+  const evs = active.map(r => ({ ...r, done: played.has(String(r.ev.id)) })).sort((a, b) => a.done - b.done || parseBT(a.end) - parseBT(b.end));
   const done = new Set(my.done[dayKey()] || []);
   const left = my.checklist.filter(c => !done.has(c.id)).length;
   const hot = brawlers().filter(b => (b.streak || 0) >= 3).sort((a, b) => b.streak - a.streak).slice(0, 4);
   const play = viewTag ? "" : playCard();
   const prof = (P.ranked || P.soloWins != null) ? `<div class="box prof"><div class="pg">
-    ${P.ranked ? `<div><span class="muted small">${t("rankedNow")}</span><b class="big2">${esc(league(P.ranked.name))}</b><small class="muted">${P.ranked.elo != null ? fmt(P.ranked.elo) + " elo" : ""}${P.ranked.bestName ? " · " + t("bestEver") + " " + esc(league(P.ranked.bestName)) : ""}</small></div>` : ""}
+    ${P.ranked ? `<div class="lg">${leagueImg(P.ranked, 54)}<div><span class="muted small">${t("rankedNow")}</span><b class="big2">${esc(league(P.ranked.name))}</b><small class="muted">${P.ranked.elo != null ? fmt(P.ranked.elo) + " elo" : ""}${P.ranked.bestName ? " · " + t("bestEver") + " " + esc(league(P.ranked.bestName)) : ""}</small></div></div>` : ""}
     <div><span class="muted small">${t("totalPrestige")}</span><b class="big2">${fmt(P.totalPrestige ?? brawlers().reduce((s, b) => s + prest(b.trophies), 0))}</b></div>
     ${P.soloWins != null ? `<div><span class="muted small">${t("winsTotal")}</span><b class="big2">${fmt((P.soloWins || 0) + (P.duoWins || 0) + (P.wins3v3 || 0))}</b><small class="muted">${t("winsSplit", { s: fmt(P.soloWins || 0), d: fmt(P.duoWins || 0), t: fmt(P.wins3v3 || 0) })}</small></div>` : ""}
-    </div>${hot.length ? `<p class="hotline">🔥 ${t("onStreak")} ${hot.map(b => `<b>${esc(b.nice)}</b> ${b.streak}`).join(" · ")}</p>` : ""}</div>` : "";
+    </div>${hot.length ? `<p class="hotline">🔥 ${t("onStreak")} ${hot.map(b => `${brLink(b, `<b>${esc(b.nice)}</b>`)} ${b.streak}`).join(" · ")}</p>` : ""}</div>` : "";
+  const mapsInfo = got("maps", "data/maps.json", {}) || {};
   return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}</p>${play}${prof}
   <div class="stats">
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
@@ -308,21 +332,30 @@ function vHoy() {
     <div class="st"><b>${left}</b><span>${t("tasksLeft")}</span></div>
   </div>
   <div class="cols">
-    <div class="box"><h3>${t("tasks")}</h3>
-      <ul class="check">${my.checklist.map(c => `<li class="${done.has(c.id) ? "done" : ""}"><input type="checkbox" id="c-${esc(c.id)}" data-chk="${esc(c.id)}" ${done.has(c.id) ? "checked" : ""}><span><label for="c-${esc(c.id)}">${esc(chkText(c))}</label></span><button data-delchk="${esc(c.id)}" aria-label="${t("remove")}">✕</button></li>`).join("")}</ul>
-      <form class="addrow" id="addchk"><input id="chktxt" placeholder="${esc(t("addTask"))}" aria-label="${esc(t("newTask"))}"><button class="pri">${t("add")}</button></form>
-      <p class="muted small">${t("tasksNote")}</p>
+    <div>
+      <div class="box"><h3>${t("tasks")}</h3>
+        <ul class="check">${my.checklist.map(c => `<li class="${done.has(c.id) ? "done" : ""}"><input type="checkbox" id="c-${esc(c.id)}" data-chk="${esc(c.id)}" ${done.has(c.id) ? "checked" : ""}><span><label for="c-${esc(c.id)}">${esc(chkText(c))}</label></span><button data-delchk="${esc(c.id)}" aria-label="${t("remove")}">✕</button></li>`).join("")}</ul>
+        <form class="addrow" id="addchk"><input id="chktxt" placeholder="${esc(t("addTask"))}" aria-label="${esc(t("newTask"))}"><button class="pri">${t("add")}</button></form>
+        <p class="muted small">${t("tasksNote")}</p>
+      </div>
+      <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("events")}</h3><a class="small" href="#mapas">${t("allMaps")} →</a></div>
+        ${evs.length ? `<ul class="evl">${evs.map(e => `<li><a class="evrow" href="#map-${esc(e.ev.id)}" style="--mc:${esc(modeMeta(e.ev.mode)?.color || "#ffc21a")}">
+          <span class="evthumb">${mapImg(e.ev.id)}</span>
+          <span class="evtxt"><b class="bn">${modeIcon(e.ev.mode, 22)}<span>${esc(e.ev.map || "")}</span></b><small class="muted">${esc(modeName(e.ev.mode))}${mapsInfo[e.ev.id]?.env ? " · " + esc(envName(mapsInfo[e.ev.id].env)) : ""} · ${esc(timeLeft(e))}</small></span>
+          <span class="pill ${e.done ? "si" : "no"}">${e.done ? t("playedToday") : t("notPlayed")}</span></a></li>`).join("")}</ul>` : `<p class="muted">${t("noRotation")}</p>`}
+      </div>
     </div>
     <div class="box"><h3>${t("lastGames")}</h3>
-      ${battles.length ? `<ul class="ev">${battles.slice(0, 8).map(b => `<li><div class="li-i">${brImg(b.br, 34)}<div><b>${esc(pretty(b.br?.name) || "—")} · ${esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>` : `<p class="muted">${t("noGames")}</p>`}
-      <h3 style="margin-top:18px">${t("events")}</h3>
-      ${evs.length ? `<ul class="ev">${evs.map(e => `<li><div class="li-i">${modeIcon(e.ev.mode, 30)}<div><b>${mapLink(e, esc(modeName(e.ev.mode)))}</b><small>${esc(e.ev.map || "")} · ${t("ends")} ${when(parseBT(e.end))}</small></div></div><span class="pill ${e.done ? "si" : "no"}">${e.done ? t("playedToday") : t("notPlayed")}</span></li>`).join("")}</ul>` : `<p class="muted">${t("noRotation")}</p>`}
+      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => `<li><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.br ? brLink(b.br, esc(pretty(b.br.name))) : "—"} · ${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.ev?.map ? " · " + esc(b.ev.map) : ""}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>
+      <div class="morebar">${battles.length > lastN ? `<button id="lastMore">${t("seeMore", { n: Math.min(10, battles.length - lastN) })}</button>` : ""}${lastN > 8 ? `<button id="lastLess">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("noGames")}</p>`}
     </div>
   </div>`;
 }
 
 // ───────── vista: perfil ─────────
 function vPerfil() {
+  const mmss = v => v ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}` : "—";
+
   const list = brawlers(), cat = got("cat", "data/brawlers.json", []) || [];
   const owned = list.length, total = cat.length || null;
   const pr = { 0: 0, 1: 0, 2: 0, 3: 0 };
@@ -339,8 +372,8 @@ function vPerfil() {
   const rk = P.ranked;
   return `<div class="pcard">
     <div class="pid">${pIcon(P.icon, 72)}<div><h2>${esc(clean(P.name))}</h2>
-      <p><button class="tagchip" id="copyTag" title="${t("copyTag")}">${esc(P.tag)} <span aria-hidden="true">⧉</span></button>${P.club ? ` · ${esc(clean(P.club.name))}` : ""}${P.expLevel ? ` · ${t("level")} ${P.expLevel}` : ""}</p></div></div>
-    <div class="pact">${viewTag ? favBtn(viewTag, P.name, true) : ""}<button class="hot" id="shareCard">${t("shareCard")}</button><button id="shareProf">${t("shareProfile")}</button></div>
+      <p><button class="tagchip" id="copyTag" title="${t("copyTag")}">${esc(P.tag)} <span aria-hidden="true">⧉</span></button>${P.club ? ` · ${clubLink(P.club, esc(clean(P.club.name)))}` : ""}${P.expLevel ? ` · ${t("level")} ${P.expLevel}` : ""}</p></div></div>
+    <div class="pact">${favBtn(P.tag, P.name, true)}<button class="hot" id="shareCard">${t("shareCard")}</button><button id="shareProf">${t("shareProfile")}</button></div>
   </div>
   <div class="stats">
     <div class="st hl"><b>${fmt(P.trophies)}</b><span>${t("totalTrophies")}</span></div>
@@ -350,8 +383,8 @@ function vPerfil() {
   </div>
   <div class="cols">
     <div class="box"><h3>${t("rankedTitle")}</h3>
-      ${rk ? `<div class="league"><b class="big2">${esc(league(rk.name))}</b>${rk.elo != null ? `<span>${fmt(rk.elo)} elo</span>` : ""}</div>
-        ${row(t("seasonBest"), esc(league(rk.seasonBest)))}${row(t("allTimeBest"), esc(league(rk.bestName)) + (rk.bestElo != null ? ` · ${fmt(rk.bestElo)} elo` : ""))}` : `<p class="muted">${t("noRanked")}</p>`}
+      ${rk ? `<div class="league lg">${leagueImg(rk, 72)}<div><b class="big2">${esc(league(rk.name))}</b>${rk.elo != null ? `<span>${fmt(rk.elo)} elo</span>` : ""}</div></div>
+        ${row(t("seasonBest"), esc(league(rk.seasonBest)))}${row(`<span class="cell-i">${leagueImg(rk, 26, true)}${t("allTimeBest")}</span>`, esc(league(rk.bestName)) + (rk.bestElo != null ? ` · ${fmt(rk.bestElo)} elo` : ""))}` : `<p class="muted">${t("noRanked")}</p>`}
     </div>
     <div class="box"><h3>${t("winsTitle")}</h3>
       <div class="league"><b class="big2">${fmt(wins)}</b><span>${t("winsTotal")}</span></div>
@@ -373,7 +406,18 @@ function vPerfil() {
       <div class="vb">${pw.map((v, i) => `<div><b style="bottom:calc(${v / pwMax * 80}% + 22px)">${v || ""}</b><i style="height:${v / pwMax * 80}%;background:${i === 10 ? "var(--g)" : "var(--y)"}"></i><span>${i + 1}</span></div>`).join("")}</div>
       ${coll.length ? `<h3 style="margin-top:16px">${t("tabs.coleccion")}</h3>` + coll.map(([k, h, tt]) => hbar(t(k), tt ? Math.round(h / tt * 100) : 0, `${h}/${tt}`, tt ? Math.round(h / tt * 100) + " %" : "")).join("") : ""}
     </div>
-  </div>`;
+  </div>
+  <div class="box" style="margin-top:20px"><h3>${t("moreData")}</h3><div class="kvg">
+    ${row(t("level"), `${fmt(P.expLevel)}${P.expPoints != null ? ` <small class="muted">(${fmt(P.expPoints)} XP)</small>` : ""}`)}
+    ${P.fameTier ? row(t("fame"), esc(pretty(P.fameTier)) + (P.fame ? ` · ${fmt(P.fame)}` : "")) : ""}
+    ${P.records?.robo ? row(t("recRobo"), mmss(P.records.robo)) : ""}${P.records?.bigBrawler ? row(t("recBig"), mmss(P.records.bigBrawler)) : ""}
+    ${P.champ != null ? row(t("champ"), P.champ ? "✓ " + t("yes") : t("no")) : ""}
+    ${P.nameColor ? row(t("nameColor"), `<span class="swatch" style="background:${esc("#" + String(P.nameColor).slice(-6))}"></span>`) : ""}
+    ${row(t("brawlersMax"), `${list.filter(b => b.power >= 11).length} / ${owned}`)}
+    ${row(t("trophiesAvg"), fmt(Math.round(P.trophies / Math.max(1, owned))))}
+  </div></div>
+  <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">★ ${t("following")}</h3><a class="small" href="#pros">${t("tabs.pros")} →</a></div>
+    ${favs().length ? `<div class="chips" style="margin-top:10px">${favs().map(tag => `<span class="favchip">${nameBtn(tag, favName(tag))}${favBtn(tag, favName(tag))}</span>`).join("")}</div>` : `<p class="muted">${t("favEmpty")}</p>`}</div>`;
 }
 
 // ───────── vista: metas ─────────
@@ -502,17 +546,37 @@ function vAnalisis() {
     const o = others[cmpTag];
     if (!o) { loadOther(cmpTag); cmp = `<p class="muted">${t("loading")}</p>`; }
     else {
-      const os = summary(inPeriod(o.battles));
-      const row = (lbl, a, b, hi = true, f = x => x) => { const nA = typeof a === "number", w = nA && typeof b === "number" ? (hi ? a > b : a < b) ? 1 : a === b ? 0 : 2 : 0; return `<tr><td>${lbl}</td><td class="n ${w === 1 ? "win" : ""}">${a == null ? "—" : f(a)}</td><td class="n ${w === 2 ? "win" : ""}">${b == null ? "—" : f(b)}</td></tr>`; };
-      cmp = `<div class="row"><label for="cmpSel" style="font-weight:800">${t("compare")}</label><select id="cmpSel">${pool.map(p => `<option value="${esc(p.tag)}" ${p.tag === cmpTag ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></div>
-      <div class="scroll"><table class="tbl cmp"><thead><tr><th>${t("metric")}</th><th class="n">${t("you")}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>
-      ${row(t("winRate"), s.wr, os.wr, true, x => x + " %")}
-      ${row(t("avgTc"), +s.tc.toFixed(1), +os.tc.toFixed(1), true, sign1)}
-      ${row(t("gamesPerDay"), +s.perDay.toFixed(1), +os.perDay.toFixed(1), true, fmt1)}
-      ${row(t("top4"), s.top4, os.top4, true, x => x + " %")}
-      <tr><td>${t("favMode")}</td><td class="n">${esc(modeName(s.mode))}</td><td class="n">${esc(os.mode ? modeName(os.mode) : "—")}</td></tr>
-      <tr><td>${t("mostPlayed")}</td><td class="n">${esc(pretty(s.br) || "—")}</td><td class="n">${esc(pretty(os.br) || "—")}</td></tr>
-      </tbody></table></div>`;
+      const mineP = sel, theirP = inPeriod(o.battles), both = [...mineP, ...theirP];
+      const f = settings.cmpF || {};
+      const opts = (arr, key) => [...new Set(arr.map(key).filter(Boolean))].sort();
+      const brOpts = opts(both, x => x.br?.name), moOpts = opts(both, modeOf), mpOpts = opts(both.filter(x => !f.mode || modeOf(x) === f.mode), x => x.ev?.map);
+      const pass = x => (!f.br || x.br?.name === f.br) && (!f.mode || modeOf(x) === f.mode) && (!f.map || x.ev?.map === f.map);
+      const A = mineP.filter(pass), B = theirP.filter(pass);
+      const s1 = summary(A), s2 = summary(B);
+      const row = (lbl, a, b, hi = true, fm = x => x) => { const w = typeof a === "number" && typeof b === "number" ? (hi ? a > b : a < b) ? 1 : a === b ? 0 : 2 : 0; return `<tr><td>${lbl}</td><td class="n ${w === 1 ? "win" : ""}">${a == null ? "—" : fm(a)}</td><td class="n ${w === 2 ? "win" : ""}">${b == null ? "—" : fm(b)}</td></tr>`; };
+      const sel2 = (id, all, cur, lbl, fmtO) => `<label class="fsel"><span>${lbl}</span><select id="${id}"><option value="">${t("allOpt")}</option>${all.map(v => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(fmtO(v))}</option>`).join("")}</select></label>`;
+      const byKey = (arr, key) => { const m = new Map(); for (const x of arr) { const k = key(x); if (!k) continue; const e = m.get(k) || { n: 0, w: 0, tc: 0 }; e.n++; e.w += isWin(x) ? 1 : 0; e.tc += x.tc || 0; m.set(k, e); } return m; };
+      const dim = !f.br ? "br" : !f.mode ? "mode" : "map";
+      const keyF = dim === "br" ? x => x.br?.name : dim === "mode" ? modeOf : x => x.ev?.map;
+      const ma = byKey(A, keyF), mb = byKey(B, keyF);
+      const keys = [...new Set([...ma.keys(), ...mb.keys()])].sort((x, y) => ((mb.get(y)?.n || 0) + (ma.get(y)?.n || 0)) - ((mb.get(x)?.n || 0) + (ma.get(x)?.n || 0))).slice(0, 12);
+      const cell = e => e ? `${Math.round(e.w / e.n * 100)} % <small class="muted">· ${e.n}</small>` : "—";
+      const lab = k => dim === "br" ? brLink({ id: brId({ name: k }) }, `<span class="cell-i">${brImg({ name: k }, 22)}${esc(pretty(k))}</span>`) : dim === "mode" ? `<span class="cell-i">${modeIcon(k, 20)}${esc(modeName(k))}</span>` : esc(k);
+      cmp = `<div class="fbar"><label class="fsel"><span>${t("compare")}</span><select id="cmpSel">${pool.map(p => `<option value="${esc(p.tag)}" ${p.tag === cmpTag ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+        ${sel2("cmpBr", brOpts, f.br, t("brawler"), pretty)}${sel2("cmpMode", moOpts, f.mode, t("modeL"), modeName)}${sel2("cmpMap", mpOpts, f.map, t("mapL"), x => x)}
+        ${f.br || f.mode || f.map ? `<button id="cmpClear" class="chip">${t("clearF")}</button>` : ""}</div>
+      <div class="cols" style="margin-top:12px"><div class="scroll"><table class="tbl cmp"><thead><tr><th>${t("metric")}</th><th class="n">${t("you")}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>
+      ${row(t("gamesN"), s1.n, s2.n, true, fmt)}
+      ${row(t("winRate"), A.length ? s1.wr : null, B.length ? s2.wr : null, true, x => x + " %")}
+      ${row(t("avgTc"), A.length ? +s1.tc.toFixed(1) : null, B.length ? +s2.tc.toFixed(1) : null, true, sign1)}
+      ${row(t("gamesPerDay"), +s1.perDay.toFixed(1), +s2.perDay.toFixed(1), true, fmt1)}
+      ${row(t("top4"), s1.top4, s2.top4, true, x => x + " %")}
+      ${!f.mode ? `<tr><td>${t("favMode")}</td><td class="n">${esc(s1.mode ? modeName(s1.mode) : "—")}</td><td class="n">${esc(s2.mode ? modeName(s2.mode) : "—")}</td></tr>` : ""}
+      ${!f.br ? `<tr><td>${t("mostPlayed")}</td><td class="n">${esc(pretty(s1.br) || "—")}</td><td class="n">${esc(pretty(s2.br) || "—")}</td></tr>` : ""}
+      </tbody></table></div>
+      <div class="scroll"><table class="tbl cmp"><thead><tr><th>${t("by_" + dim)}</th><th class="n">${t("you")}</th><th class="n">${esc(o.name)}</th></tr></thead><tbody>
+      ${keys.map(k => `<tr><td>${lab(k)}</td><td class="n">${cell(ma.get(k))}</td><td class="n">${cell(mb.get(k))}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">${t("noBattles")}</td></tr>`}
+      </tbody></table></div></div>`;
     }
   }
   return head + `
@@ -529,7 +593,7 @@ function vAnalisis() {
   </div>
   <div class="box" style="margin-top:20px"><h3>${t("byBrawler")}</h3>
     <table class="tbl stack"><thead><tr><th>${t("brawler")}</th><th class="n">${t("gamesN")}</th><th class="n">${t("wl")}</th><th class="n">${t("winRate")}</th><th class="n">${t("avgTc")}</th><th class="n">${t("net")}</th></tr></thead><tbody>
-    ${brs.map(x => { const w = x.a.filter(isWin).length; return `<tr><td><span class="cell-i">${brImg({ name: x.n, id: x.a[0]?.br?.id }, 26)}${esc(pretty(x.n))}</span></td><td class="n">${x.a.length}</td><td class="n">${w}–${x.a.length - w}</td><td class="n">${x.wr} %</td><td class="n ${x.tc > 0 ? "up" : x.tc < 0 ? "down" : ""}">${sign1(x.tc)}</td><td class="n ${x.net > 0 ? "up" : x.net < 0 ? "down" : ""}">${sign(x.net)}</td></tr>`; }).join("")}
+    ${brs.map(x => { const w = x.a.filter(isWin).length; return `<tr><td>${brLink({ id: x.a[0]?.br?.id || brId({ name: x.n }) }, `<span class="cell-i">${brImg({ name: x.n, id: x.a[0]?.br?.id }, 26)}${esc(pretty(x.n))}</span>`)}</td><td class="n">${x.a.length}</td><td class="n">${w}–${x.a.length - w}</td><td class="n">${x.wr} %</td><td class="n ${x.tc > 0 ? "up" : x.tc < 0 ? "down" : ""}">${sign1(x.tc)}</td><td class="n ${x.net > 0 ? "up" : x.net < 0 ? "down" : ""}">${sign(x.net)}</td></tr>`; }).join("")}
     </tbody></table></div>
   <div class="cols" style="margin-top:20px">
     <div class="box"><h3>${t("sdPlaces")}</h3>${soloR.length ? `<p class="muted small">${t("solo")} · ${soloR.length} ${t("gamesN")}</p>` + places(soloR, 10) : ""}${duoR.length ? `<p class="muted small" style="margin-top:14px">${t("duo")} · ${duoR.length} ${t("gamesN")}</p>` + places(duoR, 5) : ""}${!soloR.length && !duoR.length ? `<p class="muted">—</p>` : ""}</div>
@@ -567,41 +631,58 @@ const loadingBox = () => `<div class="empty">${t("loading")}</div>`;
 const ROLES = { president: "rPres", vicePresident: "rVice", senior: "rSenior", member: "rMember" };
 
 // ───────── vista: club ─────────
+let selClub = null;
+function clubTop() {
+  const cc = meta?.country || "ES", scope = settings.clubScope || "local";
+  const list = scope === "global" ? got("rkCG", "data/rankings/clubs-global.json", []) : got("rkCL", "data/rankings/clubs-" + cc + ".json", []);
+  if (list === undefined) return loadingBox();
+  const n = settings.clubTopN || 10;
+  return `<div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("topClubs")}</h3>
+    <div class="seg"><button class="chip" data-cscope="local" aria-pressed="${scope !== "global"}">${esc(t("country", { c: cc }))}</button><button class="chip" data-cscope="global" aria-pressed="${scope === "global"}">${t("global")}</button></div></div>
+    ${list.length ? `<table class="tbl"><tbody>${list.slice(0, n).map(c => `<tr class="${c.tag === P.club?.tag ? "me" : ""}"><td>${c.rank}</td><td>${clubLink(c, `<span class="cell-i">${clubBadge(c.badge, 28)}<b>${esc(clean(c.name))}</b></span>`)}</td><td class="n">${fmt(c.trophies)}</td><td class="n muted">${c.members ?? ""}/30</td></tr>`).join("")}</tbody></table>
+    <div class="morebar">${list.length > n ? `<button data-ctopn="${n + 20}">${t("seeMore", { n: Math.min(20, list.length - n) })}</button>` : ""}${n > 10 ? `<button data-ctopn="10">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("clubsSoon")}</p>`}
+  </div>`;
+}
+const clubLink = (c, inner) => c?.tag ? `<a class="blink" href="#club-${esc(String(c.tag).replace("#", ""))}">${inner}</a>` : inner;
 function vClub() {
-  const ct = P.club?.tag;
-  if (!ct) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("noClub")}</div>`;
-  const id = ct.replace("#", "");
+  const ct = selClub ? "#" + selClub : P.club?.tag;
+  if (!ct) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("noClub")}</div>${clubTop()}`;
+  const id = ct.replace("#", ""), own = ct === P.club?.tag;
   const c = got("club:" + id, null, null, async () => { try { return await getJSON("data/clubs/" + encodeURIComponent(id) + ".json"); } catch { if (API()) return slimApiClub(await apiGet("clubs/" + id)); throw 0; } });
   const h = got("clubH:" + id, "data/clubs/" + encodeURIComponent(id) + "-history.json", { days: {} });
   if (c === undefined || h === undefined) return `<h2>${t("tabs.club")}</h2>` + loadingBox();
-  if (!c) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("clubSoon")}</div>`;
+  if (!c) return `${selClub ? `<a class="back" href="#club">← ${t("myClub")}</a>` : ""}<h2>${t("tabs.club")}</h2><div class="empty">${API() ? t("clubSoon") : t("clickNeedsApi")}</div>${clubTop()}`;
   const days = Object.keys(h.days || {}).sort(), today = localKey(new Date());
   const prev = days.filter(d => d < today).pop(), week = days[Math.max(0, days.length - 8)];
   const dl = (m, d) => d && h.days[d]?.m?.[m.tag] != null ? m.trophies - h.days[d].m[m.tag] : null;
   const ms = [...c.members].sort((a, b) => b.trophies - a.trophies).map((m, i) => ({ ...m, pos: i + 1, dd: dl(m, prev), dw: dl(m, week !== today ? week : null) }));
   const sortK = settings.clubSort || "tr";
-  const shown = [...ms].sort((a, b) => sortK === "today" ? (b.dd ?? -1e9) - (a.dd ?? -1e9) : sortK === "week" ? (b.dw ?? -1e9) - (a.dw ?? -1e9) : sortK === "role" ? ["president", "vicePresident", "senior", "member"].indexOf(a.role) - ["president", "vicePresident", "senior", "member"].indexOf(b.role) : a.pos - b.pos);
+  const ord = ["president", "vicePresident", "senior", "member"];
+  const shown = [...ms].sort((a, b) => sortK === "today" ? (b.dd ?? -1e9) - (a.dd ?? -1e9) : sortK === "week" ? (b.dw ?? -1e9) - (a.dw ?? -1e9) : sortK === "role" ? ord.indexOf(a.role) - ord.indexOf(b.role) || a.pos - b.pos : a.pos - b.pos);
   const me = ms.find(m => m.tag === P.tag);
-  const canOpen = !!API();
   const avgT = Math.round(ms.reduce((x, m) => x + m.trophies, 0) / Math.max(1, ms.length));
   const topToday = ms.filter(m => m.dd > 0).sort((a, b) => b.dd - a.dd)[0];
-  const dcell = v => v == null ? "—" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${sign(v)}</span>`;
-  return `<h2 class="ch">${clubBadge(c.badge, 48)}<span>${esc(clean(c.name))}</span></h2>
-  ${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}
-  <div class="stats">
-    <div class="st hl"><b>${fmt(c.trophies)}</b><span>${t("clubTrophies")}</span></div>
-    <div class="st"><b>${ms.length}/30</b><span>${t("members")}</span></div>
-    <div class="st"><b>${me ? me.pos + "º" : "—"}</b><span>${t("yourPos")}</span></div>
-    <div class="st"><b>${fmt(avgT)}</b><span>${t("avgMember")}</span></div>
-  </div>
-  ${clubWeek(c, id)}
-  ${topToday ? `<p class="okmsg">${t("clubTopToday", { n: esc(clean(topToday.name)), v: sign(topToday.dd) })}</p>` : ""}
-  <div class="box"><div class="row"><h3 style="margin:0">${t("members")}</h3>
-    <select id="clubSort" aria-label="${t("sort")}">${[["tr", "sTrophies"], ["today", "sToday"], ["week", "sWeek"], ["role", "sRole"]].map(([v, l]) => `<option value="${v}" ${v === sortK ? "selected" : ""}>${t(l)}</option>`).join("")}</select></div>
-    <table class="tbl stack"><thead><tr><th>#</th><th>${t("player")}</th><th>${t("role")}</th><th class="n">${t("trophiesCap")}</th><th class="n">${t("today")}</th><th class="n">${t("week")}</th></tr></thead><tbody>
-    ${shown.map(m => `<tr class="${m.tag === P.tag ? "me" : ""}"><td>${m.pos}</td><td><span class="cell-i">${pIcon(m.icon, 28)}${nameBtn(m.tag, m.name)}</span> ${m.tag !== settings.player ? favBtn(m.tag, m.name) : ""}</td><td>${t(ROLES[m.role] || "rMember")}</td><td class="n">${fmt(m.trophies)}</td><td class="n">${dcell(m.dd)}</td><td class="n">${dcell(m.dw)}</td></tr>`).join("")}
-    </tbody></table>
-    ${canOpen ? "" : `<p class="muted small">${t("clickNeedsApi")}</p>`}<p class="muted small">${t("clubNote")}${c.requiredTrophies ? " · " + t("required", { n: fmt(c.requiredTrophies) }) : ""}</p>
+  const dcell = v => v == null ? "" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${sign(v)}</span>`;
+  const roleShort = { president: "★", vicePresident: "VP", senior: "V" };
+  return `${selClub ? `<a class="back" href="#club">← ${t("myClub")}</a>` : ""}<h2 class="ch">${clubBadge(c.badge, 52)}<span>${esc(clean(c.name))}</span></h2>
+  ${c.description ? `<p class="sub">${esc(clean(c.description))}</p>` : ""}
+  <div class="clubgrid">
+    <div class="cg-main">
+      <div class="stats">
+        <div class="st hl"><b>${fmt(c.trophies)}</b><span>${t("clubTrophies")}</span></div>
+        <div class="st"><b>${ms.length}/30</b><span>${t("members")}</span></div>
+        <div class="st"><b>${me ? me.pos + "º" : fmt(c.requiredTrophies || 0)}</b><span>${me ? t("yourPos") : t("requiredT")}</span></div>
+        <div class="st"><b>${fmt(avgT)}</b><span>${t("avgMember")}</span></div>
+      </div>
+      ${topToday ? `<p class="okmsg">${t("clubTopToday", { n: esc(clean(topToday.name)), v: sign(topToday.dd) })}</p>` : ""}
+      ${own || (meta?.players || []).some(p => p.club === ct) ? clubWeek(c, id) : `<p class="muted small">${t("clubWeekOnlyOwn")}</p>`}
+      ${clubTop()}
+    </div>
+    <aside class="box cg-side"><div class="row"><h3 style="margin:0">${t("members")}</h3>
+      <select id="clubSort" aria-label="${t("sort")}">${[["tr", "sTrophies"], ["today", "sToday"], ["week", "sWeek"], ["role", "sRole"]].map(([v, l]) => `<option value="${v}" ${v === sortK ? "selected" : ""}>${t(l)}</option>`).join("")}</select></div>
+      <ol class="mlist">${shown.map(m => `<li class="${m.tag === P.tag ? "me" : ""}"><span class="mp">${m.pos}</span><span class="mi">${pIcon(m.icon, 30)}</span><span class="mn">${nameBtn(m.tag, m.name)}<small class="muted">${t(ROLES[m.role] || "rMember")}${roleShort[m.role] ? "" : ""}</small></span><span class="mt"><b>${fmt(m.trophies)}</b><small>${dcell(sortK === "week" ? m.dw : m.dd)}</small></span>${m.tag !== settings.player ? favBtn(m.tag, m.name) : "<span></span>"}</li>`).join("")}</ol>
+      <p class="muted small">${t("clubNote")}${c.requiredTrophies ? " · " + t("required", { n: fmt(c.requiredTrophies) }) : ""}</p>
+    </aside>
   </div>`;
 }
 
@@ -633,7 +714,11 @@ function vColeccion() {
   const pb = (have, total) => total ? Math.round(have / total * 100) : null;
   const inc = mine.map(b => { const c = byIdC.get(b.id) || {}; return { b, g: b.gadgets?.length ?? 0, gT: c.gadgets?.length ?? 2, s: b.starPowers?.length ?? 0, sT: c.starPowers?.length ?? 2, h: b.hyperCharges?.length ?? 0, hT: c.hyperCharges?.length ?? (hcKnown ? 1 : 0), gr: b.gears?.length ?? 0 }; })
     .map(x => ({ ...x, miss: Math.max(0, x.gT - x.g) + Math.max(0, x.sT - x.s) + Math.max(0, x.hT - x.h) + (x.b.power < 11 ? 1 : 0) }))
-    .filter(x => settings.collAll || x.miss > 0).sort((a, b) => b.miss - a.miss || a.b.nice.localeCompare(b.b.nice));
+    .filter(x => settings.collAll || x.miss > 0);
+  const cs = settings.collSort || { k: "miss", d: -1 };
+  const ckey = { miss: x => x.miss, name: x => x.b.nice, power: x => x.b.power, g: x => x.g - x.gT, s: x => x.s - x.sT, h: x => x.h - x.hT, gr: x => x.gr, tr: x => x.b.trophies, buf: x => ["g", "s", "h"].filter(k => x.b.buffies?.[k]).length };
+  inc.sort((a, b) => { const fa = ckey[cs.k] || ckey.miss, va = fa(a), vb = fa(b); return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * cs.d || a.b.nice.localeCompare(b.b.nice); });
+  const th = (k, lbl, n = true) => `<th class="${n ? "n " : ""}sortable" aria-sort="${cs.k === k ? (cs.d > 0 ? "ascending" : "descending") : "none"}"><button data-csort="${k}">${lbl}${cs.k === k ? (cs.d > 0 ? " ▲" : " ▼") : ""}</button></th>`;
   const coll = my.coll || DEFAULT_COLL;
   const tick = (a, b) => `<span class="${a >= b ? "up" : ""}">${a}/${b}</span>`;
   return `<h2>${t("tabs.coleccion")}</h2>
@@ -645,15 +730,15 @@ function vColeccion() {
     </div>
     <div class="box"><h3>${t("myCollect")}</h3>
       <p class="muted small" style="margin-top:-4px">${t("collectNote")}</p>
-      <div class="collg">${coll.map((c, i) => { const p = c.total > 0 ? Math.min(100, Math.round(c.have / c.total * 100)) : 0; return `<div class="coll"><b>${esc(c.text || t("col." + c.id))}</b>
-        <div class="cin"><input type="number" min="0" inputmode="numeric" value="${c.have}" data-ch="${i}" aria-label="${t("have")}"><span>/</span><input type="number" min="0" inputmode="numeric" value="${c.total || ""}" placeholder="${t("total")}" data-ct="${i}" aria-label="${t("total")}"><button data-cdel="${i}" aria-label="${t("remove")}">✕</button></div>
-        <div class="bar"><i style="width:${p}%"></i></div><small class="muted">${c.total > 0 ? p + " %" : ""}</small></div>`; }).join("")}</div>
+      <ul class="collc">${coll.map((c, i) => { const p = c.total > 0 ? Math.min(100, Math.round(c.have / c.total * 100)) : 0; const nm = esc(c.text || t("col." + c.id)); return `<li><span class="cn">${nm}</span>
+        <span class="cin"><input type="number" min="0" inputmode="numeric" value="${c.have}" data-ch="${i}" aria-label="${nm}: ${t("have")}"><span>/</span><input type="number" min="0" inputmode="numeric" value="${c.total || ""}" placeholder="${t("total")}" data-ct="${i}" aria-label="${nm}: ${t("total")}"></span>
+        <span class="cp"><span class="bar"><i style="width:${p}%"></i></span><small class="muted">${c.total > 0 ? p + "%" : ""}</small></span><button data-cdel="${i}" aria-label="${t("remove")} ${nm}">✕</button></li>`; }).join("")}</ul>
       <form class="addrow" id="addcoll"><input id="colltxt" placeholder="${esc(t("addCollect"))}" aria-label="${esc(t("addCollect"))}"><button class="pri">${t("add")}</button></form>
     </div>
   </div>
   ${hasItems ? `<div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("pending")}</h3><button class="chip" id="collAll" aria-pressed="${!!settings.collAll}">${t("showAll")}</button></div>
-    <table class="tbl stack"><thead><tr><th>${t("brawler")}</th><th class="n">${t("power")}</th><th class="n">${t("gadgetsS")}</th><th class="n">${t("starS")}</th>${hcKnown ? `<th class="n">${t("hyperS")}</th>` : ""}<th class="n">${t("gearsS")}</th>${mine.some(b => b.buffies) ? `<th class="n">${t("buffiesS")}</th>` : ""}</tr></thead><tbody>
-    ${inc.slice(0, 120).map(x => `<tr><td><span class="cell-i">${brImg(x.b, 26)}<b>${esc(x.b.nice)}</b></span></td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td>${x.b.buffies ? `<td class="n">${["g", "s", "h"].map(k => x.b.buffies[k] ? `<span class="up">${k.toUpperCase()}</span>` : `<span class="muted">·</span>`).join(" ")}</td>` : ""}</tr>`).join("") || `<tr><td colspan="6">${t("allDone")}</td></tr>`}
+    <p class="muted small">${t("sortHint")}</p><table class="tbl stack"><thead><tr>${th("name", t("brawler"), false)}${th("tr", t("trophies"))}${th("power", t("power"))}${th("g", t("gadgetsS"))}${th("s", t("starS"))}${hcKnown ? th("h", t("hyperS")) : ""}${th("gr", t("gearsS"))}${mine.some(b => b.buffies) ? th("buf", t("buffiesS")) : ""}${th("miss", t("missingS"))}</tr></thead><tbody>
+    ${inc.slice(0, 120).map(x => `<tr><td>${brLink(x.b, `<span class="cell-i">${brImg(x.b, 26)}<b>${esc(x.b.nice)}</b></span>`)}</td><td class="n">${fmt(x.b.trophies)}</td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td>${x.b.buffies ? `<td class="n">${["g", "s", "h"].map(k => x.b.buffies[k] ? `<span class="up">${k.toUpperCase()}</span>` : `<span class="muted">·</span>`).join(" ")}</td>` : ""}<td class="n"><b>${x.miss}</b></td></tr>`).join("") || `<tr><td colspan="9">${t("allDone")}</td></tr>`}
     </tbody></table></div>` : ""}`;
 }
 
@@ -673,12 +758,12 @@ function vPros() {
   const picks = sum?.picks || [];
   const mx = Math.max(1, ...picks.map(x => x.n));
   const modeSel = settings.proMode && sum?.byMode?.[settings.proMode] ? settings.proMode : "";
-  const plist = modeSel ? sum.byMode[modeSel] : picks.slice(0, 12);
+  const pn = settings.proN || 10, pall = modeSel ? sum.byMode[modeSel] : picks, plist = pall.slice(0, pn);
   return `<h2>${t("tabs.pros")}</h2>
-  ${fol.length ? `<div class="box" style="margin-bottom:20px"><h3>${t("following")}</h3><div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: favName(tag) }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3>${nameBtn(p.tag, p.name)}</h3>${star(p)}</div>
+  <div class="box" style="margin-bottom:20px"><h3>★ ${t("following")}</h3>${fol.length ? `<div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: favName(tag) }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3>${nameBtn(p.tag, p.name)}</h3>${star(p)}</div>
       <div class="meta"><span>${p.rank ? "#" + p.rank + " · " : ""}<b>${fmt(p.trophies)}</b> ${t("trophies")}</span><span>${esc(clean(p.club))}</span></div>
       ${s ? `<div class="meta"><span>${t("winRate")}: <b>${s.wr ?? "—"} %</b> · ${s.games} ${t("gamesN")}</span><span>${t("plays")}: <b>${esc(pretty(s.fav) || "—")}</b></span></div>` : `<p class="muted small">${t("noProBattles")}</p>`}
-    </div>`; }).join("")}</div></div>` : ""}
+    </div>`; }).join("")}</div>` : `<p class="muted">${t("favEmpty")}</p>`}</div>
   <div class="cols">
     <div class="box"><h3>${t("rankings")}</h3>
       <div class="tools"><input type="search" id="proq" placeholder="${esc(t("searchPro"))}" value="${esc(settings.proQ || "")}">
@@ -690,15 +775,28 @@ function vPros() {
     </div>
     <div class="box"><div class="row"><h3 style="margin:0">${t("proPicks")}</h3>
       <select id="proMode" aria-label="${t("byMode")}"><option value="">${t("allModes")}</option>${Object.keys(sum?.byMode || {}).map(m => `<option value="${esc(m)}" ${m === modeSel ? "selected" : ""}>${esc(modeName(m))}</option>`).join("")}</select></div>
-      ${plist.length ? plist.map(x => hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n, brImg(x, 22))).join("") : `<p class="muted">—</p>`}
+      ${plist.length ? plist.map(x => { const id = brId(x); return hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n, id ? brLink({ id }, brImg(x, 22)) : brImg(x, 22)); }).join("") : `<p class="muted">—</p>`}
+      <div class="morebar">${pall.length > pn ? `<button data-pron="${pn + 10}">${t("seeMore", { n: Math.min(10, pall.length - pn) })}</button>` : ""}${pn > 10 ? `<button data-pron="10">${t("seeLess")}</button>` : ""}</div>
       <p class="muted small">${t("picksNote", { n: sum?.pros?.length || 0 })}</p>
     </div>
   </div>`;
 }
 
 // ───────── vista: meta ─────────
+function trends(sum) {
+  const h = got("proHist", "data/pros/history.json", null);
+  if (!h || !h.days) return null;
+  const days = Object.keys(h.days).sort();
+  if (days.length < 4) return { few: days.length };
+  const recent = days.slice(-1), before = [days[Math.max(0, days.length - 5)]];
+  const agg = ds => { const m = new Map(); let tot = 0; for (const d of ds) for (const [name, [n, w]] of Object.entries(h.days[d] || {})) { const e = m.get(name) || { n: 0, w: 0 }; e.n += n; e.w += w; tot += n; m.set(name, e); } return { m, tot: tot || 1 }; };
+  const A = agg(before), B = agg(recent);
+  const names = new Set([...A.m.keys(), ...B.m.keys()]);
+  const rows = [...names].map(name => { const a = A.m.get(name) || { n: 0, w: 0 }, b = B.m.get(name) || { n: 0, w: 0 }; return { name, d: (b.n / B.tot - a.n / A.tot) * 100, wrB: b.n ? Math.round(b.w / b.n * 100) : null, n: a.n + b.n }; }).filter(x => x.n >= 15);
+  return { up: rows.filter(x => x.d > 0.25).sort((a, b) => b.d - a.d).slice(0, 6), down: rows.filter(x => x.d < -0.25).sort((a, b) => a.d - b.d).slice(0, 6), days: days.length };
+}
 function vMeta() {
-  const sum = got("proSum", "data/pros/summary.json", null);
+  const sum = got("proSum", "data/pros/summary.json", null), stats = got("stats", "data/stats.json", null);
   if (sum === undefined) return `<h2>${t("tabs.meta")}</h2>` + loadingBox();
   if (!sum || !(sum.picks || []).length) return `<h2>${t("tabs.meta")}</h2><div class="empty">${t("prosSoon")}</div>`;
   const all = sum.picks, games = all.reduce((a, x) => a + x.n, 0) || 1;
@@ -707,28 +805,41 @@ function vMeta() {
   const scored = all.filter(x => x.n >= minN).map(x => ({ ...x, s: (x.w + 10 * mu) / (x.n + 10), share: x.n / games })).sort((a, b) => b.s - a.s);
   const cut = [0.08, 0.28, 0.6].map(f => Math.max(1, Math.round(scored.length * f)));
   const tiers = { S: scored.slice(0, cut[0]), A: scored.slice(cut[0], cut[1]), B: scored.slice(cut[1], cut[2]), C: scored.slice(cut[2]) };
-  const chip = x => `<span class="bchip">${brImg(x, 34)}<span><b>${esc(pretty(x.name))}</b><small>${Math.round(x.w / x.n * 100)} % · ${x.n}</small></span></span>`;
+  const chip = x => brLink(x, `<span class="bchip">${brImg(x, 34)}<span><b>${esc(pretty(x.name))}</b><small>${Math.round(x.w / x.n * 100)} % · ${x.n}</small></span></span>`);
   const cur8 = window.CONTENT?.tierlist, curated = cur8 && Object.values(cur8.tiers || {}).some(a => a.length);
   const now = Date.now();
   const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
-  const evCards = active.map(r => {
+  const evRows = active.map(r => {
     const mp = sum.byMap?.[r.ev.map], mpN = mp ? mp.top.reduce((a, x) => a + x.n, 0) : 0;
-    const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).filter(x => x.n >= 3).slice(0, 5);
+    const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).filter(x => x.n >= 3).slice(0, 4);
     return { r, useMap, list };
-  }).sort((a, b) => b.list.length - a.list.length).map(({ r, useMap, list }) => {
-    return `<div class="b evc"><a href="#map-${esc(r.ev.id)}" aria-label="${esc(r.ev.map || "")}">${mapImg(r.ev.id, "evmap")}</a><div class="r1"><h3 class="bn">${modeIcon(r.ev.mode, 28)}<span>${esc(modeName(r.ev.mode))}</span></h3>${list.length ? `<span class="tag">${useMap ? t("onMap") : t("onMode")}</span>` : ""}</div><p class="muted small" style="margin:0">${esc(r.ev.map || "")}</p>
-      ${list.length ? list.map(x => hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n, brImg(x, 22))).join("") : `<p class="muted small">${t("noPicks")}</p>`}</div>`;
-  }).join("");
+  }).sort((a, b) => b.list.length - a.list.length).map(({ r, useMap, list }) => `<tr>
+    <td><a class="evmini" href="#map-${esc(r.ev.id)}"><span class="evthumb sm">${mapImg(r.ev.id)}</span><span><b class="bn">${modeIcon(r.ev.mode, 18)}<span>${esc(r.ev.map || "")}</span></b><small class="muted">${esc(modeName(r.ev.mode))} · ${useMap ? t("onMap") : t("onMode")}</small></span></a></td>
+    <td><div class="picks">${list.length ? list.map(x => brLink(x, `<span class="pk" title="${esc(pretty(x.name))} · ${Math.round(x.w / x.n * 100)} % · ${x.n}">${brImg(x, 34)}<small>${Math.round(x.w / x.n * 100)}%</small></span>`)).join("") : `<span class="muted small">${t("noPicks")}</span>`}</div></td></tr>`).join("");
+  const pt = window.CONTENT?.patch, tr = trends(sum);
+  const chg = c => `<li class="chg ${c.k}">${brLink({ name: c.br }, brImg({ name: c.br }, 34))}<div><b>${brLink({ name: c.br }, esc(pretty(c.br)))} <span class="tag ${c.k}">${t("k_" + c.k)}</span></b><small>${esc(c[L()] || c.es)}</small></div></li>`;
+  const trow = x => `<li>${brLink({ name: x.name }, `<span class="cell-i">${brImg({ name: x.name }, 26)}${esc(pretty(x.name))}</span>`)}<span class="${x.d > 0 ? "up" : "down"}">${x.d > 0 ? "▲" : "▼"} ${Math.abs(x.d).toFixed(1)} pp</span></li>`;
+  const comTop = (stats?.brawlers || []).filter(x => x.n >= 30).map(x => ({ ...x, wr: Math.round(x.w / x.n * 100) })).sort((a, b) => b.wr - a.wr).slice(0, 8);
   return `<h2>${t("tabs.meta")}</h2>
   <p class="sub">${t("metaIntro", { g: fmt(sum.games || games), p: sum.pros?.length || 0, d: sum.days || 7 })}</p>
+  <div class="box" style="margin-bottom:20px"><h3>${t("forEvents")}</h3>
+    ${evRows ? `<div class="scroll"><table class="tbl evt"><tbody>${evRows}</tbody></table></div>` : `<p class="muted">${t("noRotation")}</p>`}</div>
+  <div class="cols" style="margin-bottom:20px">
+    <div class="box"><h3>${t("patchTitle")}</h3>${pt ? `<p class="muted small">${esc(pt.name[L()])} · ${esc(pt.note[L()])}</p>
+      <ul class="chgl">${pt.changes.map(chg).join("")}</ul>
+      <details class="mt"><summary>${esc(pt.older[L()])}</summary><ul class="chgl">${pt.olderChanges.map(chg).join("")}</ul></details>` : `<p class="muted">—</p>`}</div>
+    <div class="box"><h3>${t("trendTitle")}</h3>
+      ${tr === undefined ? loadingBox() : !tr ? `<p class="muted">${t("trendSoon")}</p>` : tr.few ? `<p class="muted">${t("trendFew", { n: tr.few })}</p>` : `<div class="trg"><div><h4 class="up">${t("goingUp")}</h4><ul class="trl">${tr.up.map(trow).join("") || `<li class="muted">—</li>`}</ul></div><div><h4 class="down">${t("goingDown")}</h4><ul class="trl">${tr.down.map(trow).join("") || `<li class="muted">—</li>`}</ul></div></div>`}
+      <p class="muted small">${t("trendNote")}</p>
+      ${comTop.length ? `<h4 style="margin-top:16px">${t("comTop", { n: fmt(stats.games) })}</h4>${comTop.map(x => hbar(pretty(x.name), x.wr, x.wr + " %", x.n, brLink({ name: x.name }, brImg({ name: x.name }, 22)))).join("")}<p class="muted small">${t("comTopNote")}</p>` : ""}
+    </div>
+  </div>
   ${curated ? `<div class="box" style="margin-bottom:20px"><h3>${t("tierCurated")}${cur8.patch ? " · " + esc(cur8.patch) : ""}</h3>${cur8.note?.[L()] ? `<p class="muted small">${esc(cur8.note[L()])}</p>` : ""}
-    ${["S", "A", "B", "C"].map(k => (cur8.tiers[k] || []).length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${cur8.tiers[k].map(n => `<span class="bchip">${brImg({ name: n }, 34)}<span><b>${esc(pretty(n))}</b></span></span>`).join("")}</div></div>` : "").join("")}</div>` : ""}
+    ${["S", "A", "B", "C"].map(k => (cur8.tiers[k] || []).length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${cur8.tiers[k].map(n => brLink({ name: n }, `<span class="bchip">${brImg({ name: n }, 34)}<span><b>${esc(pretty(n))}</b></span></span>`)).join("")}</div></div>` : "").join("")}</div>` : ""}
   <div class="box" style="margin-bottom:20px"><h3>${t("tierAuto")}</h3>
     ${["S", "A", "B", "C"].map(k => tiers[k].length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${tiers[k].map(chip).join("")}</div></div>` : "").join("")}
     <p class="muted small">${t("tierAutoNote", { n: minN })}</p></div>
-  <h3 style="font-size:24px;margin:24px 0 12px">${t("forEvents")}</h3>
-  ${evCards ? `<div class="grid">${evCards}</div>` : `<p class="muted">${t("noRotation")}</p>`}
-  <div class="box" style="margin-top:20px"><h3>${t("mostPicked")}</h3>${all.slice(0, 12).map(x => hbar(pretty(x.name), Math.round(x.n / all[0].n * 100), Math.round(x.n / games * 1000) / 10 + " %", x.n, brImg(x, 22))).join("")}<p class="muted small">${t("mostPickedNote")}</p></div>`;
+  <div class="box"><h3>${t("mostPicked")}</h3>${all.slice(0, 12).map(x => hbar(pretty(x.name), Math.round(x.n / all[0].n * 100), Math.round(x.n / games * 1000) / 10 + " %", x.n, brLink(x, brImg(x, 22)))).join("")}<p class="muted small">${t("mostPickedNote")}</p></div>`;
 }
 
 // ───────── vista: guías ─────────
@@ -805,7 +916,7 @@ const infoOf = id => (D.info || []).find(x => String(x.id) === String(id));
 const modeMeta = m => D.modes?.[String(m || "").toLowerCase()] || null;
 const modeIcon = (m, size = 24) => { const x = modeMeta(m); return x ? img(`game-modes/regular/${x.id}.png`, size, "mi") : ""; };
 const mapImg = (id, cls = "mapimg") => id && imgs() ? `<img class="${cls}" src="${CDN}/maps/regular/${id}.png" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : "";
-const brLink = (b, inner) => `<a class="blink" href="#brawler-${esc(b.id)}">${inner}</a>`;
+const brLink = (b, inner) => { const id = b?.id ?? brId(b); return id != null ? `<a class="blink" href="#brawler-${esc(id)}">${inner}</a>` : inner; };
 
 // ───────── gráficas de línea genéricas ─────────
 const CHARTS = {};
@@ -965,27 +1076,47 @@ function vMapas() {
 let selMap = null;
 function vMap() {
   if (!("proSum" in D)) need("proSum", "data/pros/summary.json", null);
+  const stats = got("stats", "data/stats.json", null), mapsInfo = got("maps", "data/maps.json", {}) || {};
   const r = rotation.find(x => String(x.ev.id) === String(selMap));
   if (!r) return `<a class="back" href="#mapas">← ${t("tabs.mapas")}</a><div class="empty">${t("mapGone")}</div>`;
-  const pk = mapPicks(r), mm = modeMeta(r.ev.mode);
+  const pk = mapPicks(r), mm = modeMeta(r.ev.mode), info = mapsInfo[r.ev.id] || {};
   const mine = battles.filter(b => String(b.ev?.id) === String(r.ev.id) || b.ev?.map === r.ev.map);
-  const byB = [...group(mine, b => b.br?.name)].map(([n, a]) => ({ n, a, wr: winPct(a), id: a[0]?.br?.id })).sort((x, y) => y.a.length - x.a.length);
-  const sug = suggestions(30).filter(c => String(c.e.ev.id) === String(r.ev.id)).slice(0, 3);
-  const ownedNames = new Set(brawlers().map(b => String(b.name).toUpperCase()));
+  const byB = [...group(mine, b => b.br?.name)].map(([n, a]) => ({ n, a, wr: winPct(a), id: a[0]?.br?.id, tc: a.reduce((x, b) => x + (b.tc || 0), 0) })).sort((x, y) => y.a.length - x.a.length);
+  const sug = suggestions(40).filter(c => String(c.e.ev.id) === String(r.ev.id)).slice(0, 3);
+  const owned = new Set(brawlers().map(b => String(b.name).toUpperCase()));
+  const com = stats?.maps?.[r.ev.map], comMode = stats?.modes?.[r.ev.mode];
+  const src = settings.mapSrc || "pros", n = settings.mapN || 8;
+  const list = src === "com" ? (com?.n >= 20 ? com.top : comMode?.top || []).filter(x => x.n >= 3) : pk.list;
+  const sumTc = mine.reduce((x, b) => x + (b.tc || 0), 0);
   return `<a class="back" href="#mapas">← ${t("tabs.mapas")}</a>
   <div class="maphead" style="--mc:${esc(mm?.color || "#ffc21a")}">
     <div class="maphead-img">${mapImg(r.ev.id, "mapbig")}</div>
-    <div class="maphead-txt"><span class="bn">${modeIcon(r.ev.mode, 40)}<span class="muted">${esc(modeName(r.ev.mode))}</span></span><h2>${esc(r.ev.map || "")}</h2>
-      <p class="small"><b>${esc(timeLeft(r))}</b> · ${t("ends")} ${when(parseBT(r.end))}</p></div>
-  </div>
-  <div class="cols">
-    <div class="box"><h3>${t("mapBest")}</h3><p class="muted small" style="margin-top:-4px">${pk.useMap ? t("onMapNote") : t("onModeNote")}</p>
-      ${pk.list.length ? pk.list.slice(0, 8).map(x => hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n, brImg(x, 22)) + (ownedNames.has(String(x.name).toUpperCase()) ? "" : `<p class="muted small" style="margin:-4px 0 4px">${t("notUnlocked")}</p>`)).join("") : `<p class="muted">${t("noPicks")}</p>`}
-    </div>
-    <div class="box"><h3>${t("forYou")}</h3>
+    <div class="maphead-txt">
+      <span class="bn">${modeIcon(r.ev.mode, 40)}<span class="muted">${esc(modeName(r.ev.mode))}</span></span>
+      <h2>${esc(r.ev.map || "")}</h2>
+      <div class="chips">${info.env ? `<span class="tag">${t("envL")}: ${esc(envName(info.env))}</span>` : ""}<span class="tag hot">${esc(timeLeft(r))}</span><span class="tag">${t("ends")} ${when(parseBT(r.end))}</span></div>
+      <h3 style="margin-top:16px">${t("forYou")}</h3>
       ${sug.length ? sug.map(c => `<a class="sugrow" href="#brawler-${c.b.id}">${brImg(c.b, 40)}<div><b>${esc(c.b.nice)}</b><small class="muted">${c.why.slice(0, 2).map(esc).join(" · ")}</small></div></a>`).join("") : `<p class="muted">—</p>`}
       <h3 style="margin-top:16px">${t("yourMapGames")}</h3>
-      ${mine.length ? `<p class="muted small">${t("yourGamesLine", { n: mine.length, p: winPct(mine) })}</p>` + byB.slice(0, 6).map(z => hbar(pretty(z.n), z.wr, z.wr + " %", z.a.length, brImg({ name: z.n, id: z.id }, 22))).join("") : `<p class="muted">${t("noMapGames")}</p>`}
+      ${mine.length ? `<div class="chips"><span class="tag">${mine.length} ${t("gamesN")}</span><span class="tag">${winPct(mine)} % ${t("winRate")}</span><span class="tag ${sumTc > 0 ? "p" : ""}">${sign(sumTc)} ${t("trophies")}</span></div>
+        <div style="margin-top:8px">${byB.slice(0, 5).map(z => hbar(pretty(z.n), z.wr, z.wr + " %", z.a.length, brLink({ id: z.id || brId({ name: z.n }) }, brImg({ name: z.n, id: z.id }, 22)))).join("")}</div>` : `<p class="muted">${t("noMapGames")}</p>`}
+    </div>
+  </div>
+  <div class="cols">
+    <div class="box"><div class="row"><h3 style="margin:0">${t("mapBest2")}</h3>
+      <div class="seg"><button class="chip" data-msrc="pros" aria-pressed="${src !== "com"}">${t("srcPros")}</button><button class="chip" data-msrc="com" aria-pressed="${src === "com"}">${t("srcCom")}</button></div></div>
+      <p class="muted small">${src === "com" ? (com?.n >= 20 ? t("comMapNote", { n: fmt(com.n) }) : t("comModeNote", { n: fmt(comMode?.n || 0) })) : pk.useMap ? t("onMapNote") : t("onModeNote")}</p>
+      ${list.length ? list.slice(0, n).map(x => { const id = brId(x); return `<div class="hbw">${hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n, id ? brLink({ id }, brImg(x, 24)) : brImg(x, 24))}${owned.has(String(x.name).toUpperCase()) ? "" : `<span class="nl">${t("notUnlocked")}</span>`}</div>`; }).join("") : `<p class="muted">${t("noPicks")}</p>`}
+      <div class="morebar">${list.length > n ? `<button data-mapn="${n + 8}">${t("seeMore", { n: Math.min(8, list.length - n) })}</button>` : ""}${n > 8 ? `<button data-mapn="8">${t("seeLess")}</button>` : ""}</div>
+    </div>
+    <div class="box"><h3>${t("mapData")}</h3>
+      <div class="kv"><span>${t("modeL")}</span><b class="cell-i">${modeIcon(r.ev.mode, 20)}${esc(modeName(r.ev.mode))}</b></div>
+      ${info.env ? `<div class="kv"><span>${t("envL")}</span><b>${esc(envName(info.env))}</b></div>` : ""}
+      <div class="kv"><span>${t("proGamesMap")}</span><b>${fmt((D.proSum?.byMap?.[r.ev.map]?.top || []).reduce((a, x) => a + x.n, 0))}</b></div>
+      <div class="kv"><span>${t("comGamesMap")}</span><b>${fmt(com?.n || 0)}</b></div>
+      <div class="kv"><span>${t("pickTop")}</span><b>${list[0] ? `<span class="cell-i">${brImg(list[0], 22)}${esc(pretty(list[0].name))}</span>` : "—"}</b></div>
+      ${info.link ? `<p class="small" style="margin-top:12px"><a href="${esc(info.link)}" target="_blank" rel="noopener">${t("mapOnBrawlify")} ↗</a></p>` : ""}
+      <p class="muted small">${t("mapDataNote")}</p>
     </div>
   </div>`;
 }
@@ -1037,9 +1168,9 @@ function clubWeek(c, id) {
   const card = (lbl, x, val) => x ? `<div class="mvp"><span class="muted small">${lbl}</span><div class="cell-i">${pIcon(x.m.icon, 36)}<b>${nameBtn(x.m.tag, x.m.name)}</b></div><span class="big2">${val}</span></div>` : "";
   return `<div class="box" style="margin-bottom:20px"><h3>${t("clubWeek")}</h3>
     <div class="mvpg">${card("🏆 " + t("mvp"), mvp, sign(mvp.s.tc7))}${card("⚔️ " + t("mostActive"), active, active.s.g7 + " " + t("gamesN"))}${wr ? card("🎯 " + t("bestWr"), wr, Math.round(wr.s.w7 / wr.s.g7 * 100) + " %") : ""}</div>
-    <table class="tbl stack" style="margin-top:12px"><thead><tr><th>#</th><th>${t("player")}</th><th class="n">${t("week")}: ${t("trophiesCap")}</th><th class="n">${t("gamesN")}</th><th class="n">${t("winRate")}</th><th class="n">${t("today")}</th><th>${t("plays")}</th></tr></thead><tbody>
+    <div class="scroll" style="margin-top:12px"><table class="tbl cwk"><thead><tr><th>#</th><th>${t("player")}</th><th class="n">${t("week")}: ${t("trophiesCap")}</th><th class="n">${t("gamesN")}</th><th class="n">${t("winRate")}</th><th class="n">${t("today")}</th><th>${t("plays")}</th></tr></thead><tbody>
     ${byTc.map((x, i) => `<tr class="${x.m.tag === P.tag ? "me" : ""}"><td>${i + 1}</td><td><span class="cell-i">${pIcon(x.m.icon, 26)}${nameBtn(x.m.tag, x.m.name)}</span></td><td class="n ${x.s.tc7 > 0 ? "up" : x.s.tc7 < 0 ? "down" : ""}">${sign(x.s.tc7)}</td><td class="n">${x.s.g7}</td><td class="n">${x.s.g7 ? Math.round(x.s.w7 / x.s.g7 * 100) + " %" : "—"}</td><td class="n">${x.s.g1 ? sign(x.s.tc1) : "—"}</td><td>${x.s.fav ? `<span class="cell-i">${brImg({ name: x.s.fav }, 22)}${esc(pretty(x.s.fav))}</span>` : "—"}</td></tr>`).join("")}
-    </tbody></table><p class="muted small">${t("clubWeekNote")}</p></div>`;
+    </tbody></table></div><p class="muted small">${t("clubWeekNote")}</p></div>`;
 }
 
 // ───────── tarjeta para compartir ─────────
@@ -1078,16 +1209,76 @@ async function shareCard() {
   shareCard.file = file;
 }
 
+// ───────── legal, privacidad y fuentes ─────────
+const LEGAL = {
+  es: `<h2>Legal, privacidad y fuentes</h2>
+  <div class="box legal"><h3>Aviso</h3><p>Copa a Copa es una web hecha por un fan, gratuita y sin ánimo de lucro. <b>No está afiliada, respaldada, patrocinada ni aprobada por Supercell</b>, y Supercell no es responsable de ella. Brawl Stars, sus nombres, personajes, imágenes y demás material son propiedad de Supercell y se usan según su <a href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">Política de contenido de fans</a>, sin modificarlos.</p></div>
+  <div class="box legal"><h3>De dónde salen los datos</h3><ul>
+    <li><b>API oficial de Brawl Stars</b> (Supercell): perfiles, brawlers, partidas, clubes, rankings y rotación de eventos. Son datos públicos del juego.</li>
+    <li><b>Proxy de RoyaleAPI</b>: intermediario con IP fija para poder usar la API oficial.</li>
+    <li><b>BrawlAPI y CDN de Brawlify</b>: descripciones de brawlers, gadgets y habilidades, información de mapas y modos, e imágenes del juego.</li>
+    <li><b>Estadísticas propias</b>: la tier list, el meta y los porcentajes se calculan con las partidas que recoge la web (mejores jugadores del ranking, miembros de clubes seguidos y jugadores de la web). No son cifras oficiales.</li>
+    <li>La tier list del parche resume tier lists públicas de terceros, citadas en la pestaña Meta. El resumen de mejoras y nerfeos es de elaboración propia a partir de las notas del parche publicadas.</li></ul></div>
+  <div class="box legal"><h3>Privacidad</h3><ul>
+    <li>No hay registro, cuentas, cookies de seguimiento, publicidad ni analítica.</li>
+    <li>Tus metas, tareas, favoritos, coleccionables, idioma y ajustes se guardan <b>solo en tu dispositivo</b> (almacenamiento local del navegador). Puedes borrarlos limpiando los datos del sitio.</li>
+    <li>Al buscar un tag, la web pide sus datos públicos a la API a través del servidor de la app (Cloudflare), que guarda la respuesta 1 minuto en memoria para ahorrar peticiones. No guarda quién la pidió.</li>
+    <li>Los tags configurados en el proyecto se descargan automáticamente y sus datos públicos se publican en esta web (perfil, partidas e historial de copas).</li>
+    <li>GitHub (alojamiento), Cloudflare (servidor) y Brawlify (imágenes) pueden registrar datos técnicos como tu IP según sus propias políticas de privacidad.</li></ul></div>
+  <div class="box legal"><h3>Condiciones de uso</h3><ul>
+    <li>La web se ofrece tal cual, gratis y sin garantías: los datos pueden tener retrasos o errores y las estimaciones (partidas que faltan, sugerencias, tier list) son orientativas.</li>
+    <li>No se cobra nada ni se venden ventajas. Úsala para consultar y mejorar tu juego, no para acosar o suplantar a otros jugadores.</li>
+    <li>El código es abierto en GitHub. Si eres titular de algún contenido y quieres que se retire, abre un aviso en el repositorio.</li></ul>
+    <p class="muted small">Contacto: <a href="https://github.com/youniversesvideo/copa-a-copa/issues" target="_blank" rel="noopener">github.com/youniversesvideo/copa-a-copa/issues</a> · Última actualización: 11 de diciembre de 2026.</p></div>`,
+  en: `<h2>Legal, privacy and sources</h2>
+  <div class="box legal"><h3>Notice</h3><p>Cup by Cup is a free, non-commercial fan-made site. <b>It is not affiliated with, endorsed, sponsored or approved by Supercell</b>, and Supercell is not responsible for it. Brawl Stars and its names, characters, images and other material belong to Supercell and are used, unmodified, under its <a href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">Fan Content Policy</a>.</p></div>
+  <div class="box legal"><h3>Where the data comes from</h3><ul>
+    <li><b>Official Brawl Stars API</b> (Supercell): profiles, brawlers, battles, clubs, rankings and event rotation. Public game data.</li>
+    <li><b>RoyaleAPI proxy</b>: fixed-IP relay needed to use the official API.</li>
+    <li><b>BrawlAPI and the Brawlify CDN</b>: brawler, gadget and Star Power descriptions, map and mode info, and game images.</li>
+    <li><b>Our own stats</b>: tier list, meta and percentages are calculated from the battles this site collects (top-ranked players, members of followed clubs and the site's players). They are not official figures.</li>
+    <li>The patch tier list summarises third-party public tier lists, credited in the Meta tab. The buffs and nerfs summary is our own, based on the published patch notes.</li></ul></div>
+  <div class="box legal"><h3>Privacy</h3><ul>
+    <li>No sign-up, accounts, tracking cookies, ads or analytics.</li>
+    <li>Your goals, tasks, favourites, collectibles, language and settings are stored <b>only on your device</b> (browser local storage). Clearing the site's data removes them.</li>
+    <li>When you look up a tag, the site requests its public data through the app's server (Cloudflare), which keeps the response in memory for 1 minute. It doesn't store who asked.</li>
+    <li>Tags configured in the project are downloaded automatically and their public data is published on this site (profile, battles and trophy history).</li>
+    <li>GitHub (hosting), Cloudflare (server) and Brawlify (images) may log technical data such as your IP under their own privacy policies.</li></ul></div>
+  <div class="box legal"><h3>Terms of use</h3><ul>
+    <li>The site is provided as is, for free and without warranty: data can be delayed or wrong, and estimates (games left, suggestions, tier list) are guidance only.</li>
+    <li>Nothing is charged and no advantages are sold. Use it to check and improve your play, not to harass or impersonate other players.</li>
+    <li>The code is open on GitHub. If you own any content and want it removed, open an issue in the repository.</li></ul>
+    <p class="muted small">Contact: <a href="https://github.com/youniversesvideo/copa-a-copa/issues" target="_blank" rel="noopener">github.com/youniversesvideo/copa-a-copa/issues</a> · Last updated: 11 December 2026.</p></div>`
+};
+const vLegal = () => LEGAL[L()] || LEGAL.es;
+
+// ───────── instalar como app ─────────
+let installEvt = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; chrome(); });
+window.addEventListener("appinstalled", () => { installEvt = null; toast("✓ " + t("installed"), "ok"); chrome(); });
+async function doInstall() {
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; chrome(); return; }
+  const box = $("sharebox"); box.hidden = false;
+  box.innerHTML = `<div class="sharein"><h3>${t("installTitle")}</h3><p>${isIOS() ? t("installIOS") : t("installOther")}</p><div class="row" style="justify-content:flex-end"><button id="closeShare">${t("close")}</button></div></div>`;
+}
+
+// ───────── subpestañas ─────────
+const GROUPS = { perfil: ["perfil", "historial"], historial: ["perfil", "historial"], brawlers: ["brawlers", "coleccion"], coleccion: ["brawlers", "coleccion"], meta: ["meta", "guias"], guias: ["meta", "guias"] };
+const subnav = v => GROUPS[v] ? `<nav class="subnav">${GROUPS[v].map(k => `<a href="#${k}" aria-current="${k === v ? "page" : "false"}">${t("sub." + k)}</a>`).join("")}</nav>` : "";
+
 // ───────── render y navegación ─────────
-const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap };
-const TABS = ["hoy", "perfil", "metas", "brawlers", "analisis", "mapas", "club", "coleccion", "pros", "meta", "guias", "historial", "ajustes"];
+const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal };
+const TABS = ["hoy", "perfil", "metas", "brawlers", "analisis", "meta", "mapas", "club", "pros"];
+const PARENT = { historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas" };
 const BNAV = ["hoy", "metas", "brawlers", "analisis"];
-function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } return VIEWS[v] ? v : "hoy"; }
+function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); return "club"; } if (v === "club") selClub = null; return VIEWS[v] ? v : "hoy"; }
 function chrome() {
   document.documentElement.lang = L();
   $("brandName").textContent = t("appName"); document.title = t("appName");
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L()));
-  const rt = route(), rtab = rt === "brawler" ? "brawlers" : rt === "map" ? "mapas" : rt;
+  const rt = route(), rtab = PARENT[rt] || rt;
   $("tabs").innerHTML = TABS.map(k => `<a href="#${k}" aria-current="${rtab === k ? "page" : "false"}">${t("tabs." + k)}</a>`).join("");
   const NI = { hoy: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', metas: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>', brawlers: '<circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M14 15c2.6-.4 5.4.9 6.5 4"/>', analisis: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', mas: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>' };
   const ico = k => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NI[k]}</svg>`;
@@ -1099,10 +1290,13 @@ function chrome() {
   if (meta?.error) { $("alert").hidden = false; $("alert").textContent = t("warn") + meta.error; }
   else if (meta?.demo) { $("alert").hidden = false; $("alert").textContent = t("demo"); }
   if (!refreshing) { if (liveBusy) $("upd").textContent = t("checking"); else if (liveAt) $("upd").textContent = "● " + t("live"); else if (meta?.updatedAt) { const m = Math.round((Date.now() - new Date(meta.updatedAt)) / 60000); $("upd").textContent = m < 1 ? t("updNow") : m < 60 ? t("updMin", { n: m }) : t("updH", { n: Math.round(m / 60) }); } }
+  $("setBtn").setAttribute("aria-current", rt === "ajustes"); $("setBtn").title = t("settings"); $("setBtn").setAttribute("aria-label", t("settings"));
+  $("installBtn").hidden = isStandalone(); $("installBtn").querySelector("span").textContent = t("install2");
+  $("legalLink").textContent = t("legalLink");
   const vb = $("viewing");
   if (viewTag) { vb.hidden = false; vb.innerHTML = `<span>${t("viewing", { n: esc(P ? clean(P.name) : viewTag) })}</span><span class="vbtn">${favBtn(viewTag, P ? P.name : viewTag, true)}<button id="useMe" class="hot">${t("useAsMine")}</button><button id="backMe">${t("backToMine")}</button></span>`; } else vb.hidden = true;
   $("who").textContent = P ? clean(P.name) : cur() ? t("loading") : t("noData");
-  $("whoRest").textContent = P ? ` · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + clean(P.club.name) : ""}` : "";
+  $("whoRest").innerHTML = P ? ` · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + clubLink(P.club, esc(clean(P.club.name))) : ""}` : "";
   $("player").hidden = !!viewTag || (meta?.players || []).length < 2;
 }
 function render() {
@@ -1114,7 +1308,7 @@ function render() {
     $("v-" + v).innerHTML = (v === "ajustes" ? VIEWS.ajustes() : "") + `<div class="empty">${msg}</div>` + (!viewTag && !cur() ? findBox() : "");
     return;
   }
-  $("v-" + v).innerHTML = VIEWS[v]();
+  $("v-" + v).innerHTML = subnav(v) + VIEWS[v]();
   chartObs.disconnect();
   document.querySelectorAll(".fig[data-chart]").forEach(f => chartObs.observe(f));
 }
@@ -1135,6 +1329,16 @@ document.addEventListener("click", e => {
   if (d.cdel) { const c = [...(my.coll || DEFAULT_COLL)]; c.splice(+d.cdel, 1); my.coll = c; saveMy(); render(); return; }
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
+  if (b.id === "lastMore") { lastN += 10; render(); return; }
+  if (d.pron) { settings.proN = +d.pron; saveSettings(); render(); return; }
+  if (d.csort) { const cs = settings.collSort || { k: "miss", d: -1 }; settings.collSort = cs.k === d.csort ? { k: cs.k, d: -cs.d } : { k: d.csort, d: d.csort === "name" ? 1 : -1 }; saveSettings(); render(); return; }
+  if (d.msrc) { settings.mapSrc = d.msrc; saveSettings(); render(); return; }
+  if (d.mapn) { settings.mapN = +d.mapn; saveSettings(); render(); return; }
+  if (b.id === "cmpClear") { settings.cmpF = {}; saveSettings(); render(); return; }
+  if (b.id === "lastLess") { lastN = 8; render(); return; }
+  if (d.cscope) { settings.clubScope = d.cscope; saveSettings(); render(); return; }
+  if (d.ctopn) { settings.clubTopN = +d.ctopn; saveSettings(); render(); return; }
+  if (b.id === "installBtn") { doInstall(); return; }
   if (b.id === "moreBtn") { const m = $("moreSheet"); m.hidden = !m.hidden; b.setAttribute("aria-expanded", !m.hidden); return; }
   if (b.id === "shareCard") { b.disabled = true; shareCard().finally(() => b.disabled = false); return; }
   if (b.id === "closeShare") { $("sharebox").hidden = true; return; }
@@ -1168,6 +1372,7 @@ document.addEventListener("change", e => {
   else if (el.id === "avgset") { const v = +el.value; settings.avg = v > 0 ? v : null; saveSettings(); }
   else if (el.id === "player") { settings.player = el.value; settings.ownTag = false; viewTag = null; saveSettings(); loadPlayer(); }
   else if (el.id === "cmpSel") { cmpTag = el.value; render(); }
+  else if (el.id === "cmpBr" || el.id === "cmpMode" || el.id === "cmpMap") { const f = { ...(settings.cmpF || {}) }; f[{ cmpBr: "br", cmpMode: "mode", cmpMap: "map" }[el.id]] = el.value || null; if (el.id === "cmpMode") f.map = null; settings.cmpF = f; saveSettings(); render(); }
   else if (el.id === "clubSort") { settings.clubSort = el.value; saveSettings(); render(); }
   else if (el.id === "proMode") { settings.proMode = el.value; saveSettings(); render(); }
   else if (d.ch != null || d.ct != null) { const c = (my.coll || DEFAULT_COLL).map(x => ({ ...x })), i = +(d.ch ?? d.ct), v = Math.max(0, Math.round(+el.value || 0)); if (d.ch != null) c[i].have = v; else c[i].total = v; my.coll = c; saveMy(); render(); }
@@ -1216,8 +1421,9 @@ function slimApiPlayer(p) {
   return { tag: p.tag, name: p.name, icon: p.icon?.id ?? null, trophies: p.trophies, highestTrophies: p.highestTrophies, expLevel: p.expLevel,
     wins3v3: p["3vs3Victories"] ?? null, soloWins: p.soloVictories ?? null, duoWins: p.duoVictories ?? null,
     club: p.club?.name ? { tag: p.club.tag, name: p.club.name } : null,
-    ranked: p.rankedRankName ? { name: p.rankedRankName, elo: p.rankedElo ?? null, bestName: p.highestAllTimeRankedRankName || null, bestElo: p.highestAllTimeRankedElo ?? null, seasonBest: p.highestSeasonRankedRankName || null } : null,
-    totalPrestige: p.totalPrestigeLevel ?? null,
+    ranked: p.rankedRankName ? { name: p.rankedRankName, rank: p.rankedRank ?? null, elo: p.rankedElo ?? null, bestName: p.highestAllTimeRankedRankName || null, bestRank: p.highestAllTimeRankedRank ?? null, bestElo: p.highestAllTimeRankedElo ?? null, seasonBest: p.highestSeasonRankedRankName || null, seasonBestRank: p.highestSeasonRankedRank ?? null } : null,
+    totalPrestige: p.totalPrestigeLevel ?? null, nameColor: p.nameColor || null, expPoints: p.expPoints ?? null, fame: p.fame ?? null, fameTier: p.fameTierName || null,
+    records: { robo: p.bestRoboRumbleTime ?? null, bigBrawler: p.bestTimeAsBigBrawler ?? null }, champ: p.isQualifiedFromChampionshipChallenge ?? null,
     brawlers: (p.brawlers || []).map(b => ({ id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies, gadgets: itemNames(b.gadgets), starPowers: itemNames(b.starPowers), gears: itemNames(b.gears), hyperCharges: b.hyperCharges ? itemNames(b.hyperCharges) : null, gearIds: (b.gears || []).map(g => g.id), hcIds: (b.hyperCharges || []).map(h => h.id),
       prestige: b.prestigeLevel ?? null, streak: b.currentWinStreak ?? null, maxStreak: b.maxWinStreak ?? null, skin: b.skin?.name || null, buffies: b.buffies ? { g: !!b.buffies.gadget, s: !!b.buffies.starPower, h: !!b.buffies.hyperCharge } : null })) };
 }
