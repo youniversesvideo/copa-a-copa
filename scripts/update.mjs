@@ -708,6 +708,23 @@ async function verifyBots(cfg, extra) {
   return { checked: list.length, bots, real, pending: cand.size - list.length };
 }
 
+// Auditoría puntual (config.botAudit2): jugadores SIN el nombre "Brawler" en lobbies de menos de 800 copas.
+async function botAudit2() {
+  const pick = new Map();
+  for (const [, items] of SEEDS) for (const it of items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) {
+    const br = p?.brawler || p?.brawlers?.[0]; if (!p?.tag || p.name === "Brawler" || (br?.trophies ?? 9999) >= 800 || it.battle?.type !== "ranked") continue;
+    if (pick.size < 400 && !pick.has(p.tag)) pick.set(p.tag, { tag: p.tag, name: p.name, brTr: br?.trophies, brPw: br?.power, mode: it.battle?.mode });
+  }
+  const out = [], all = [...pick.values()]; let i = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (i < all.length) { const r = all[i++];
+    try { const pr = await api(`/players/${enc(normTag(r.tag))}`); let log; try { log = (await api(`/players/${enc(normTag(r.tag))}/battlelog`)).items?.length ?? 0; } catch (e) { log = /404/.test(e.message) ? "404" : "err"; }
+      out.push({ ...r, exp: pr.expLevel, tr: pr.trophies, nb: pr.brawlers?.length, log }); }
+    catch (e) { out.push({ ...r, perr: /404/.test(e.message) ? "404" : e.message.slice(0, 30) }); }
+  } }));
+  await writeJSON(join(DATA, "debug", "botaudit2.json"), out);
+  return out.length;
+}
+
 async function main() {
   BOTC = await readJSON(join(DATA, "bots", "cache.json"), {});
   await (await import("node:fs/promises")).rm(join(DATA, "debug"), { recursive: true, force: true }).catch(() => {});
@@ -757,6 +774,7 @@ async function main() {
     try { console.log("✓ catálogo de mapas", await updateMapsAll()); mark("brawlapi", true); } catch (e) { console.error("✗ catálogo de mapas", e.message); mark("brawlapi", false, e.message); }
     try { const w = await updateWiki(); console.log("✓ wiki", w); if (w !== "skip") mark("wiki", true); } catch (e) { console.error("✗ wiki", e.message); mark("wiki", false, e.message); }
     try { console.log("✓ ranking por brawler", await updateBrawlerRanks()); } catch (e) { console.error("✗ ranking por brawler", e.message); }
+    if (cfg.botAudit2) { try { console.log("✓ auditoría 2", await botAudit2()); } catch (e) { console.error("✗ auditoría 2", e.message); } }
     try { console.log("✓ bots verificados", JSON.stringify(await verifyBots(cfg))); } catch (e) { console.error("✗ bots", e.message); }
     try { const c = await crawl(cfg, SEEDS); console.log("✓ rastreo", JSON.stringify(c)); mark("crawl", true); STATUS.crawl.info = c; } catch (e) { console.error("✗ rastreo", e.message); mark("crawl", false, e.message); }
     try { console.log("✓ bots verificados (rastreo)", JSON.stringify(await verifyBots(cfg, CRAWL_NAMED))); } catch (e) { console.error("✗ bots", e.message); }
