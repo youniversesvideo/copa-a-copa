@@ -5,7 +5,7 @@
   "timezone": "Europe/Madrid",
   "resetHour": 9,
   "country": "ES",
-  "topPros": 15,
+  "topPros": 25,
   "pros": [],
   "battleDays": 21,
   "historyDays": 400,

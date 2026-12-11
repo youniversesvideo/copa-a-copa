@@ -33,6 +33,7 @@ jobs:
         run: node scripts/update.mjs
         env:
           BS_API_KEY: ${{ secrets.BS_API_KEY }}
+          FORCE_PROS: ${{ github.event_name != 'schedule' && '1' || '' }}
 
       - name: Guardar datos en el repositorio
         run: |

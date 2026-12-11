@@ -147,20 +147,25 @@ async function updatePros(cfg) {
       pros.push({ tag: "#" + tag, ...info, battles });
     } catch (e) { console.error("✗ pro", tag, e.message); }
   }
-  // Lo que juegan los pros (últimos 3 días): elecciones y % de victorias por brawler.
-  const since = Date.now() - 3 * 864e5, picks = new Map(), byMode = {};
+  // Lo que juegan los pros (últimos 7 días): elecciones y % de victorias por brawler, modo y mapa.
+  const since = Date.now() - 7 * 864e5, picks = new Map(), byMode = {}, byMap = {};
+  let total = 0;
   for (const p of pros) for (const b of p.battles) {
     if (!b.br || parseBT(b.t).getTime() < since) continue;
+    total++;
     const k = b.br.name, w = isWin(b) ? 1 : 0;
     const x = picks.get(k) || { name: k, n: 0, w: 0 }; x.n++; x.w += w; picks.set(k, x);
     const m = b.mode || b.ev?.mode || "unknown"; byMode[m] ??= {}; const y = byMode[m][k] || { name: k, n: 0, w: 0 }; y.n++; y.w += w; byMode[m][k] = y;
+    if (b.ev?.map) { const mk = b.ev.map; byMap[mk] ??= { mode: m, b: {} }; const z = byMap[mk].b[k] || { name: k, n: 0, w: 0 }; z.n++; z.w += w; byMap[mk].b[k] = z; }
   }
-  const top = o => Object.values(o).sort((a, b) => b.n - a.n).slice(0, 8);
+  const top = (o, n = 10) => Object.values(o).sort((a, b) => b.n - a.n).slice(0, n);
   await writeJSON(join(DATA, "pros", "summary.json"), {
     updatedAt: new Date().toISOString(),
     pros: pros.map(p => ({ tag: p.tag, name: p.name, trophies: p.trophies, club: p.club, rank: p.rank, games: p.battles.length, wr: p.battles.length ? Math.round(p.battles.filter(isWin).length / p.battles.length * 100) : null, fav: Object.entries(p.battles.reduce((a, b) => (b.br && (a[b.br.name] = (a[b.br.name] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1])[0]?.[0] || null })),
-    picks: [...picks.values()].sort((a, b) => b.n - a.n).slice(0, 30),
-    byMode: Object.fromEntries(Object.entries(byMode).map(([m, o]) => [m, top(o)]))
+    games: total, days: 7,
+    picks: [...picks.values()].sort((a, b) => b.n - a.n),
+    byMode: Object.fromEntries(Object.entries(byMode).map(([m, o]) => [m, top(o)])),
+    byMap: Object.fromEntries(Object.entries(byMap).map(([k, v]) => [k, { mode: v.mode, top: top(v.b, 8) }]))
   });
   await writeJSON(pm, { lastRun: new Date().toISOString() });
   return pros.length;

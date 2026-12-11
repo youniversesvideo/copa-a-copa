@@ -1,0 +1,132 @@
+// Contenido editable de Copa a Copa: guías (ES/EN) y tier list manual.
+// Las guías son texto propio. Para añadir una, copia un bloque y cambia id, título y cuerpo.
+window.CONTENT = {
+  // Tier list manual (opcional). Déjala vacía para usar solo la calculada con datos de los pros.
+  // Ejemplo: tiers: { S: ["MELODIE", "KENJI"], A: ["LOU"], B: [], C: [] }
+  tierlist: { patch: "", updated: "", note: { es: "", en: "" }, tiers: { S: [], A: [], B: [], C: [] } },
+
+  guides: {
+    es: [
+      {
+        id: "prestigio", icon: "🏆", title: "Copas y prestigios: cómo funcionan",
+        body: `
+<p>Cada brawler tiene sus propias copas. Desde febrero de 2026 ya no hay reinicio de temporada: en su lugar existen los <b>prestigios</b>.</p>
+<ul>
+<li><b>Prestigio 1</b> al llegar a <b>1000 copas</b> con un brawler; después, un nivel más cada 1000 (2000 = Prestigio 2, 3000 = Prestigio 3…). No hay tope.</li>
+<li>Un nivel de prestigio <b>no se pierde</b> aunque luego bajes de copas.</li>
+<li>Los hitos intermedios de cada brawler (como 500 y 750) siguen dando recompensas, así que conviene pasar por ellos con todos.</li>
+</ul>
+<p><b>Estrategia:</b> en vez de subir uno solo muy alto, lleva a varios brawlers cerca de 1000 y remátalos de uno en uno. En la pestaña <b>Metas</b>, «Meta para todos» con 1000 te dice cuántas partidas te faltan para cada uno.</p>`
+      },
+      {
+        id: "supervivencia", icon: "🌵", title: "Subir copas en supervivencia",
+        body: `
+<ul>
+<li><b>Empieza por los bordes.</b> Las cajas de los extremos suelen estar menos disputadas. Coge cubos de poder sin meterte en peleas al principio.</li>
+<li><b>No seas el tercero en llegar… salvo para rematar.</b> Si dos jugadores pelean, espera a que uno quede débil y entra a terminar el combate.</li>
+<li><b>Controla el gas.</b> Muévete hacia el centro antes de que el gas te obligue; llegar tarde te deja sin arbustos ni salida.</li>
+<li><b>Guarda una huida.</b> Si tu brawler tiene un gadget o súper de movimiento, no lo gastes atacando cuando estés a poca vida.</li>
+<li><b>No solo el 1.º suma copas</b> en individual: los primeros puestos también dan, y los últimos restan. Si vas mal de vida, sobrevivir unos segundos más puede valer más que arriesgarlo todo por ganar. En <b>Análisis → Puestos en supervivencia</b> ves cómo te va.</li>
+<li><b>Elige brawlers que te funcionan.</b> En <b>Análisis → Por brawler</b> ves con cuáles ganas copas de verdad y con cuáles las pierdes.</li>
+</ul>`
+      },
+      {
+        id: "modos", icon: "🎯", title: "Consejos rápidos por modo",
+        body: `
+<ul>
+<li><b>Atrapagemas:</b> quien lleva las gemas no debe ir delante. Si tu equipo tiene ventaja, retroceded juntos y cuidad la cuenta atrás.</li>
+<li><b>Balón Brawl:</b> pasa el balón antes de que te eliminen. Romper paredes cerca de la portería rival abre goles fáciles; cuidado con abrir la vuestra.</li>
+<li><b>Atraco:</b> alterna entre atacar la caja fuerte y defender. Brawlers de mucho daño a estructuras deciden partidas.</li>
+<li><b>Noqueo:</b> cada vida cuenta. Juega con tus compañeros, no te adelantes solo y aprovecha cuando el rival tenga a alguien caído.</li>
+<li><b>Zona restringida:</b> no basta con matar; hay que estar dentro de la zona. Controla los arbustos cercanos.</li>
+<li><b>Caza estelar:</b> no regales estrellas. Si vas ganando, juega a distancia y protege al que más estrellas tiene.</li>
+</ul>
+<p>Mira en <b>Meta</b> qué brawlers usan los mejores jugadores en cada modo y en el mapa de hoy.</p>`
+      },
+      {
+        id: "nuevos", icon: "🌱", title: "Primeros pasos para jugadores nuevos",
+        body: `
+<ul>
+<li><b>Céntrate en pocos brawlers.</b> Repartir recursos entre todos te deja con muchos brawlers flojos. Elige 3 o 4 que te gusten y súbelos primero.</li>
+<li><b>Prioriza mejoras que cambian la partida.</b> Gadgets, habilidades estelares e hipercargas aportan más que unos pocos puntos de vida; revisa en el juego a qué nivel se desbloquean.</li>
+<li><b>Haz las misiones diarias.</b> Son la fuente más constante de recompensas. Apúntalas en <b>Hoy → Tareas del día</b>.</li>
+<li><b>Aprende un brawler de cada tipo:</b> uno de largo alcance, uno de cerca y uno de apoyo. Así tendrás respuesta para casi cualquier mapa.</li>
+<li><b>Juega con amigos o con tu club.</b> Hablar y coordinarse gana más partidas que jugar con desconocidos.</li>
+</ul>`
+      },
+      {
+        id: "app", icon: "📱", title: "Cómo sacarle partido a Copa a Copa",
+        body: `
+<ul>
+<li><b>Hoy:</b> victorias del día, eventos que aún no has jugado y tu lista de tareas (se reinicia a la hora que elijas en Ajustes).</li>
+<li><b>Metas:</b> pon una meta con «Meta para todos» o en cada brawler, añádelos a la cola y sigue la «Meta actual».</li>
+<li><b>Análisis:</b> descubre tu mejor modo, tu mejor franja horaria y los brawlers con los que pierdes copas.</li>
+<li><b>Club y Pros:</b> pulsa el nombre de cualquier jugador para ver sus datos; con ★ sigues a un pro y te comparas con él.</li>
+<li><b>🔍 Lupa:</b> escribe cualquier tag para ver a ese jugador. «Usar como mi perfil» lo deja como tuyo en este dispositivo.</li>
+<li><b>Instálala:</b> en Android, menú ⋮ → «Instalar app»; en iPhone, Compartir → «Añadir a pantalla de inicio».</li>
+</ul>`
+      }
+    ],
+    en: [
+      {
+        id: "prestigio", icon: "🏆", title: "Trophies and prestige: how they work",
+        body: `
+<p>Every brawler has its own trophies. Since February 2026 there are no more season resets: <b>prestige</b> replaced them.</p>
+<ul>
+<li><b>Prestige 1</b> when a brawler reaches <b>1000 trophies</b>, then one more level every 1000 (2000 = Prestige 2, 3000 = Prestige 3…). There's no cap.</li>
+<li>A prestige level <b>is never lost</b>, even if you drop trophies afterwards.</li>
+<li>Each brawler's in-between milestones (like 500 and 750) still give rewards, so it's worth passing them with everyone.</li>
+</ul>
+<p><b>Strategy:</b> instead of pushing one brawler very high, get several close to 1000 and finish them one by one. In <b>Goals</b>, “Goal for everyone” set to 1000 shows how many games each one needs.</p>`
+      },
+      {
+        id: "supervivencia", icon: "🌵", title: "Pushing trophies in Showdown",
+        body: `
+<ul>
+<li><b>Start on the edges.</b> Boxes at the sides are usually less contested. Grab power cubes without early fights.</li>
+<li><b>Don't be third to arrive… unless it's to finish.</b> When two players fight, wait for one to get low and step in to close it out.</li>
+<li><b>Watch the gas.</b> Move toward the middle before the gas forces you; arriving late leaves you with no bushes and no escape.</li>
+<li><b>Keep an escape.</b> If your brawler has a movement gadget or super, don't spend it attacking while low on health.</li>
+<li><b>It's not only 1st place that earns trophies</b> in Solo: the top places pay too, and the bottom ones cost you. When low, surviving a few seconds longer can be worth more than risking everything for the win. <b>Analysis → Showdown placements</b> shows how you do.</li>
+<li><b>Pick brawlers that work for you.</b> <b>Analysis → By brawler</b> shows which ones actually win you trophies and which lose them.</li>
+</ul>`
+      },
+      {
+        id: "modos", icon: "🎯", title: "Quick tips by mode",
+        body: `
+<ul>
+<li><b>Gem Grab:</b> the gem carrier shouldn't lead. When your team is ahead, fall back together and protect the countdown.</li>
+<li><b>Brawl Ball:</b> pass before you get knocked out. Breaking walls near the enemy goal opens easy shots; be careful about opening your own.</li>
+<li><b>Heist:</b> switch between attacking the safe and defending. High structure-damage brawlers decide games.</li>
+<li><b>Knockout:</b> every life matters. Stay with your team, don't push alone, and strike when an enemy is down.</li>
+<li><b>Hot Zone:</b> kills aren't enough; you need to stand in the zone. Control the nearby bushes.</li>
+<li><b>Bounty:</b> don't feed stars. When ahead, play at range and protect whoever carries the most stars.</li>
+</ul>
+<p>Check <b>Meta</b> to see what the top players pick in each mode and on today's maps.</p>`
+      },
+      {
+        id: "nuevos", icon: "🌱", title: "First steps for new players",
+        body: `
+<ul>
+<li><b>Focus on a few brawlers.</b> Spreading resources across everyone leaves you with many weak brawlers. Pick 3 or 4 you enjoy and level them first.</li>
+<li><b>Prioritise game-changing upgrades.</b> Gadgets, Star Powers and Hypercharges matter more than a bit of extra health; check in game which level unlocks each one.</li>
+<li><b>Do your daily quests.</b> They're the steadiest source of rewards. Track them in <b>Today → Daily tasks</b>.</li>
+<li><b>Learn one brawler of each type:</b> long range, close range and support. That covers almost any map.</li>
+<li><b>Play with friends or your club.</b> Talking and coordinating wins more games than random teammates.</li>
+</ul>`
+      },
+      {
+        id: "app", icon: "📱", title: "Getting the most out of Cup by Cup",
+        body: `
+<ul>
+<li><b>Today:</b> wins of the day, events you haven't played yet and your task list (it resets at the time you choose in Settings).</li>
+<li><b>Goals:</b> set goals with “Goal for everyone” or per brawler, queue them and follow the “Current goal”.</li>
+<li><b>Analysis:</b> find your best mode, best time of day and the brawlers that lose you trophies.</li>
+<li><b>Club and Pros:</b> tap any player's name to see their stats; tap ★ to follow a pro and compare with them.</li>
+<li><b>🔍 Search:</b> type any tag to view that player. “Use as my profile” keeps it as yours on this device.</li>
+<li><b>Install it:</b> on Android, menu ⋮ → “Install app”; on iPhone, Share → “Add to Home Screen”.</li>
+</ul>`
+      }
+    ]
+  }
+};

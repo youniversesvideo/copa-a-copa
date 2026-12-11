@@ -168,3 +168,15 @@ h3 .lnk{font:inherit}
 .rf:disabled{opacity:.8;cursor:progress}
 body.loading main{opacity:.55;transition:opacity .2s}
 [hidden]{display:none!important}
+.tier{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.tier:last-of-type{border-bottom:0}
+.tl{font-family:"Lilita One",Impact,sans-serif;font-size:26px;display:grid;place-items:center;height:44px;border-radius:12px;color:var(--n)}
+.tS{background:#ff5a5f;color:#fff}.tA{background:#ff9f1a}.tB{background:var(--y)}.tC{background:#9be7b9}
+.bchip{display:inline-flex;flex-direction:column;background:var(--track);border-radius:10px;padding:5px 10px;line-height:1.2}
+.bchip small{color:var(--mute);font-weight:700;font-size:12px}
+.guides{display:grid;gap:12px}
+.guide summary{cursor:pointer;font-family:"Lilita One",Impact,sans-serif;font-size:22px;list-style:none;display:flex;gap:10px;align-items:center;min-height:44px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";margin-left:auto;font-size:26px;color:var(--p)}
+.guide[open] summary::after{content:"−"}
+.gbody{max-width:72ch}.gbody li{margin:6px 0}

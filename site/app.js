@@ -25,7 +25,12 @@ const loc = () => L() === "es" ? "es-ES" : "en-GB";
 const I18N = {
   es: {
     tagline: "Metas, copas y prestigios", loading: "Cargando…", noData: "Sin datos todavía", player: "Jugador",
-    tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", club: "Club", coleccion: "Colección", pros: "Pros", historial: "Historial", ajustes: "Ajustes" },
+    tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", club: "Club", coleccion: "Colección", pros: "Pros", meta: "Meta", guias: "Guías", historial: "Historial", ajustes: "Ajustes" },
+    metaIntro: "Calculado con {g} partidas de los {p} mejores jugadores del mundo en los últimos {d} días. Se actualiza cada ~2 h.", tierAuto: "Tier list según los datos", tierCurated: "Tier list del parche",
+    tierAutoNote: "Orden por % de victorias ajustado: un brawler con pocas partidas se acerca a la media hasta tener más datos. Solo entran los que tienen {n} partidas o más. Cada etiqueta muestra % de victorias · partidas.",
+    forEvents: "Mejores elecciones para los eventos de ahora", onMap: "en este mapa", onMode: "en este modo", noPicks: "Aún no hay partidas de pros en este evento.",
+    mostPicked: "Los más elegidos", mostPickedNote: "Porcentaje de partidas de los pros en las que se eligió cada brawler.",
+    guidesIntro: "Consejos para subir copas y entender el juego. Pulsa un título para abrirlo.",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
     viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
     welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
@@ -95,7 +100,12 @@ const I18N = {
   },
   en: {
     tagline: "Cup by Cup", loading: "Loading…", noData: "No data yet", player: "Player",
-    tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", club: "Club", coleccion: "Collection", pros: "Pros", historial: "History", ajustes: "Settings" },
+    tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", club: "Club", coleccion: "Collection", pros: "Pros", meta: "Meta", guias: "Guides", historial: "History", ajustes: "Settings" },
+    metaIntro: "Based on {g} games by the top {p} players worldwide over the last {d} days. Updates every ~2 h.", tierAuto: "Data-driven tier list", tierCurated: "Patch tier list",
+    tierAutoNote: "Ranked by adjusted win rate: a brawler with few games is pulled toward the average until there's more data. Only brawlers with {n}+ games are included. Each tag shows win rate · games.",
+    forEvents: "Best picks for the current events", onMap: "on this map", onMode: "in this mode", noPicks: "No pro games in this event yet.",
+    mostPicked: "Most picked", mostPickedNote: "Share of the pros' games in which each brawler was picked.",
+    guidesIntro: "Tips to push trophies and understand the game. Tap a title to open it.",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
     viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
     welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
@@ -559,6 +569,47 @@ function vPros() {
   </div>`;
 }
 
+// ───────── vista: meta ─────────
+function vMeta() {
+  const sum = got("proSum", "data/pros/summary.json", null);
+  if (sum === undefined) return `<h2>${t("tabs.meta")}</h2>` + loadingBox();
+  if (!sum || !(sum.picks || []).length) return `<h2>${t("tabs.meta")}</h2><div class="empty">${t("prosSoon")}</div>`;
+  const all = sum.picks, games = all.reduce((a, x) => a + x.n, 0) || 1;
+  const mu = all.reduce((a, x) => a + x.w, 0) / games;
+  const minN = Math.max(4, Math.round(games * 0.006));
+  const scored = all.filter(x => x.n >= minN).map(x => ({ ...x, s: (x.w + 10 * mu) / (x.n + 10), share: x.n / games })).sort((a, b) => b.s - a.s);
+  const cut = [0.08, 0.28, 0.6].map(f => Math.max(1, Math.round(scored.length * f)));
+  const tiers = { S: scored.slice(0, cut[0]), A: scored.slice(cut[0], cut[1]), B: scored.slice(cut[1], cut[2]), C: scored.slice(cut[2]) };
+  const chip = x => `<span class="bchip"><b>${esc(pretty(x.name))}</b><small>${Math.round(x.w / x.n * 100)} % · ${x.n}</small></span>`;
+  const cur8 = window.CONTENT?.tierlist, curated = cur8 && Object.values(cur8.tiers || {}).some(a => a.length);
+  const now = Date.now();
+  const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
+  const evCards = active.map(r => {
+    const mp = sum.byMap?.[r.ev.map], mpN = mp ? mp.top.reduce((a, x) => a + x.n, 0) : 0;
+    const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).slice(0, 5);
+    return `<div class="b"><div class="r1"><h3>${esc(modeName(r.ev.mode))}</h3><span class="tag">${useMap ? t("onMap") : t("onMode")}</span></div><p class="muted small" style="margin:0">${esc(r.ev.map || "")}</p>
+      ${list.length ? list.map(x => hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n)).join("") : `<p class="muted small">${t("noPicks")}</p>`}</div>`;
+  }).join("");
+  return `<h2>${t("tabs.meta")}</h2>
+  <p class="sub">${t("metaIntro", { g: fmt(sum.games || games), p: sum.pros?.length || 0, d: sum.days || 7 })}</p>
+  ${curated ? `<div class="box" style="margin-bottom:20px"><h3>${t("tierCurated")}${cur8.patch ? " · " + esc(cur8.patch) : ""}</h3>${cur8.note?.[L()] ? `<p class="muted small">${esc(cur8.note[L()])}</p>` : ""}
+    ${["S", "A", "B", "C"].map(k => (cur8.tiers[k] || []).length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${cur8.tiers[k].map(n => `<span class="bchip"><b>${esc(pretty(n))}</b></span>`).join("")}</div></div>` : "").join("")}</div>` : ""}
+  <div class="box" style="margin-bottom:20px"><h3>${t("tierAuto")}</h3>
+    ${["S", "A", "B", "C"].map(k => tiers[k].length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${tiers[k].map(chip).join("")}</div></div>` : "").join("")}
+    <p class="muted small">${t("tierAutoNote", { n: minN })}</p></div>
+  <h3 style="font-size:24px;margin:24px 0 12px">${t("forEvents")}</h3>
+  ${evCards ? `<div class="grid">${evCards}</div>` : `<p class="muted">${t("noRotation")}</p>`}
+  <div class="box" style="margin-top:20px"><h3>${t("mostPicked")}</h3>${all.slice(0, 12).map(x => hbar(pretty(x.name), Math.round(x.n / all[0].n * 100), Math.round(x.n / games * 1000) / 10 + " %", x.n)).join("")}<p class="muted small">${t("mostPickedNote")}</p></div>`;
+}
+
+// ───────── vista: guías ─────────
+function vGuias() {
+  const g = window.CONTENT?.guides?.[L()] || window.CONTENT?.guides?.es || [];
+  const open = settings.guide || g[0]?.id;
+  return `<h2>${t("tabs.guias")}</h2><p class="sub">${t("guidesIntro")}</p>
+  <div class="guides">${g.map(x => `<details class="box guide" ${x.id === open ? "open" : ""} data-guide="${esc(x.id)}"><summary><span aria-hidden="true">${x.icon || "📘"}</span> ${esc(x.title)}</summary><div class="gbody">${x.body}</div></details>`).join("")}</div>`;
+}
+
 // ───────── vista: historial ─────────
 function vHistorial() {
   const days = Object.keys(hist.days).sort();
@@ -609,7 +660,7 @@ function vAjustes() {
 }
 
 // ───────── render y navegación ─────────
-const VIEWS = { hoy: vHoy, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, historial: vHistorial, ajustes: vAjustes };
+const VIEWS = { hoy: vHoy, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial, ajustes: vAjustes };
 function route() { const v = (location.hash || "#hoy").slice(1); return VIEWS[v] ? v : "hoy"; }
 function chrome() {
   document.documentElement.lang = L();
@@ -680,6 +731,7 @@ document.addEventListener("change", e => {
   else if (el.id === "proMode") { settings.proMode = el.value; saveSettings(); render(); }
   else if (d.ch != null || d.ct != null) { const c = (my.coll || DEFAULT_COLL).map(x => ({ ...x })), i = +(d.ch ?? d.ct), v = Math.max(0, Math.round(+el.value || 0)); if (d.ch != null) c[i].have = v; else c[i].total = v; my.coll = c; saveMy(); render(); }
 });
+document.addEventListener("toggle", e => { const g = e.target.closest?.("details[data-guide]"); if (g && g.open) { settings.guide = g.dataset.guide; saveSettings(); } }, true);
 document.addEventListener("input", e => { if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
   if (e.target.id === "findForm" || e.target.id === "findbar") {
