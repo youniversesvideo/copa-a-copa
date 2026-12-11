@@ -64,7 +64,7 @@ jobs:
 
       - name: Minificar JS y CSS (carga más rápida en móviles)
         run: |
-          npx --yes esbuild@0.24.0 site/app.js --minify --target=es2020 --outfile=site/app.js --allow-overwrite
+          for f in site/js/*.js; do npx --yes esbuild@0.24.0 "$f" --minify-whitespace --minify-syntax --target=es2020 --outfile="$f" --allow-overwrite; done
           npx --yes esbuild@0.24.0 site/content.js --minify --target=es2020 --outfile=site/content.js --allow-overwrite
           npx --yes esbuild@0.24.0 site/style.css --minify --loader:.css=css --outfile=site/style.css --allow-overwrite
 

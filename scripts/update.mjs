@@ -33,16 +33,21 @@ const dayIn = (date, tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, yea
 const names = arr => (arr || []).map(x => x?.name).filter(Boolean);
 
 // Rivales y compañeros de una partida: [brawler, copas (o rango en clasificatoria), nivel de poder].
+// Los bots de Brawl Stars aparecen con el nombre por defecto "Brawler" (su perfil real tiene nivel 1, 0 copas y ningún historial):
+// se cuentan aparte y no entran en las medias ni en los counters.
+const isBotP = p => !p?.tag || p.name === "Brawler";
 function lobbyOf(b, me) {
   const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
   const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
-  let mine = null, opp = [], mates = [];
+  let mine = null, opp = [], mates = [], bots = 0, botsMates = 0;
+  const add = (p, own) => { if (isBotP(p)) { own ? botsMates++ : bots++; return; } (own ? mates : opp).push(p); };
   if (bt.teams) {
     const ti = bt.teams.findIndex(t => t.some(p => p.tag === me));
-    bt.teams.forEach((t, i) => t.forEach(p => { if (p.tag === me) mine = p; else (i === ti ? mates : opp).push(p); }));
-  } else if (bt.players) { for (const p of bt.players) { if (p.tag === me) mine = p; else opp.push(p); } }
+    bt.teams.forEach((t, i) => t.forEach(p => { if (p.tag === me) mine = p; else add(p, i === ti); }));
+  } else if (bt.players) { for (const p of bt.players) { if (p.tag === me) mine = p; else add(p, false); } }
   const avg = (list, k) => { const v = list.map(pb).map(x => x?.[k]).filter(x => typeof x === "number"); return v.length ? Math.round(v.reduce((a, c) => a + c, 0) / v.length * 10) / 10 : null; };
   const out = { pw: pb(mine || {})?.power ?? null, lo: [avg(opp, "trophies"), avg(opp, "power"), opp.length], la: mates.length ? [avg(mates, "trophies"), avg(mates, "power")] : null };
+  if (bots || botsMates) out.bot = [bots, botsMates];
   if (bt.teams && bt.teams.length === 2) { out.op = opp.map(row).filter(Boolean); out.mt = mates.map(row).filter(Boolean); }
   return out;
 }
@@ -109,20 +114,6 @@ async function updatePlayer(rawTag, cfg) {
   const tag = normTag(rawTag);
   const dir = join(DATA, tag);
   const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
-  await writeJSON(join(DATA, "debug", "raw-" + tag + ".json"), (log.items || []).slice(0, 25)).catch(() => {});
-  try { // comprobación puntual: ¿los jugadores llamados "Brawler" existen de verdad?
-    const seen = new Set(), out = [];
-    for (const it of log.items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) {
-      if (out.length >= 14 || seen.has(p.tag) || p.tag === "#" + tag) continue; seen.add(p.tag);
-      const named = p.name === "Brawler"; if (!named && out.filter(x => !x.named).length >= 4) continue; if (named && out.filter(x => x.named).length >= 10) continue;
-      let r;
-      try { const pp = await api(`/players/${enc(normTag(p.tag))}`); const bl = await api(`/players/${enc(normTag(p.tag))}/battlelog`).catch(e => ({ err: e.message }));
-        r = { tag: p.tag, named, exists: true, exp: pp.expLevel, trophies: pp.trophies, highest: pp.highestTrophies, brawlers: pp.brawlers?.length, club: !!pp.club?.tag, icon: pp.icon?.id, wins3: pp["3vs3Victories"], solo: pp.soloVictories, log: bl.items ? bl.items.length : bl.err, last: bl.items?.[0]?.battleTime };
-      } catch (e) { r = { tag: p.tag, named, exists: false, err: e.message }; }
-      out.push(r);
-    }
-    await writeJSON(join(DATA, "debug", "botcheck.json"), out);
-  } catch {}
   const sp = slimPlayer(player);
   await writeJSON(join(dir, "player.json"), sp);
 
@@ -434,7 +425,7 @@ function teamMatch(raw) {
   return { ty, b };
 }
 // Bots: la API los devuelve sin tag real; se filtran para no ensuciar las estadísticas.
-const isBot = p => !p?.tag || !/^#[0289PYLQGRJCUV]{3,}$/.test(p.tag) || /^bot\b/i.test(p.name || "");
+const isBot = p => !p?.tag || p.name === "Brawler";
 function harvest(items, ownTag, ctx) {
   for (const raw of items || []) {
     const tm = teamMatch(raw); if (!tm) continue;
@@ -463,7 +454,7 @@ function harvest(items, ownTag, ctx) {
     b.teams.forEach((team, i) => {
       const w = (i === myTeam) === win ? 1 : 0;
       for (const p of team) {
-        const name = p.brawler?.name; if (!name) continue;
+        const name = p.brawler?.name; if (!name || isBot(p)) continue;
         const inc = (o, k) => { const x = o[k] ||= [0, 0]; x[0]++; x[1] += w; };
         inc(A.b ||= {}, name);
         inc((A.m ||= {})[mode] ||= {}, name);
@@ -671,6 +662,7 @@ async function mirrorImages() {
 }
 
 async function main() {
+  await (await import("node:fs/promises")).rm(join(DATA, "debug"), { recursive: true, force: true }).catch(() => {});
   const cfg = { timezone: "Europe/Madrid", resetHour: 9, country: "ES", topPros: 15, pros: [], battleDays: 21, historyDays: 400, ...(await readJSON(join(ROOT, "config.json"), {})) };
   const meta = await readJSON(join(DATA, "meta.json"), { players: [] });
   if (!KEY && !process.env.BS_MOCK) {
