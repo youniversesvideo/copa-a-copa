@@ -1,5 +1,5 @@
 // Permite instalar la web como app y abrirla sin conexión (con los últimos datos vistos).
-const CACHE = "copa-a-copa-v9";
+const CACHE = "copa-a-copa-v10";
 const SHELL = ["./", "index.html", "style.css", "app.js", "content.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -10,7 +10,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   // Red primero (datos y código siempre frescos); si no hay conexión, lo guardado.
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(res => {
       const copy = res.clone();
       const key = url.pathname.includes("/data/") ? url.origin + url.pathname : e.request;
       caches.open(CACHE).then(c => c.put(key, copy));

@@ -48,6 +48,9 @@ jobs:
             git push
           fi
 
+      - name: Versionar archivos (para que el navegador cargue siempre lo último)
+        run: sed -i "s/__V__/${GITHUB_SHA::7}-$(date +%s)/g" site/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
