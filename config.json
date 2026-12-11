@@ -1,13 +1,1 @@
-{
-  "tags": [
-    "#2VQRL22VL8"
-  ],
-  "timezone": "Europe/Madrid",
-  "resetHour": 9,
-  "country": "ES",
-  "topPros": 25,
-  "pros": [],
-  "battleDays": 21,
-  "historyDays": 400,
-  "api": "https://copa-a-copa-api.youniverses-info.workers.dev"
-}
+{"tags": ["#2VQRL22VL8"], "timezone": "Europe/Madrid", "resetHour": 9, "country": "ES", "topPros": 25, "pros": [], "battleDays": 60, "historyDays": 400, "api": "https://copa-a-copa-api.youniverses-info.workers.dev"}

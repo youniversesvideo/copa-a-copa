@@ -149,14 +149,114 @@ async function updateInfo() {
 }
 
 // Información de los mapas en rotación (BrawlAPI): entorno y enlace.
+// Mapas de la rotación: datos de BrawlAPI (con el modo real para el icono) + historial de cuándo salen.
 async function updateMaps() {
   const rot = await readJSON(join(DATA, "rotation.json"), []);
   const fp = join(DATA, "maps.json"), maps = await readJSON(fp, {});
   for (const r of rot) {
-    const id = r.ev?.id; if (!id || maps[id]) continue;
-    try { const res = await fetch("https://api.brawlapi.com/v1/maps/" + id); if (!res.ok) continue; const m = await res.json(); maps[id] = { id, name: m.name, env: m.environment?.name || null, mode: m.gameMode?.name || null, link: m.link || null }; } catch {}
+    const id = r.ev?.id; if (!id || (maps[id] && maps[id].gm)) continue;
+    try { const res = await fetch("https://api.brawlapi.com/v1/maps/" + id); if (!res.ok) continue; const m = await res.json(); maps[id] = { id, name: m.name, env: m.environment?.name || null, mode: m.gameMode?.name || null, gm: m.gameMode?.id ?? null, color: m.gameMode?.color || null, link: m.link || null }; } catch {}
   }
   await writeJSON(fp, maps);
+  const hp = join(DATA, "rotation-history.json"), h = await readJSON(hp, {});
+  const today = new Date().toISOString().slice(0, 10);
+  for (const r of rot) {
+    const id = r.ev?.id; if (!id) continue;
+    const e = h[id] || { name: r.ev.map, mode: r.ev.mode, first: today, last: today, days: 0 };
+    if (e.last !== today) e.days++;
+    if (!e.days) e.days = 1;
+    e.last = today; e.mode = r.ev.mode; e.name = r.ev.map;
+    h[id] = e;
+  }
+  await writeJSON(hp, h);
+}
+
+// Catálogo completo de mapas (para la "wiki" de mapas). Una vez al día.
+async function updateMapsAll() {
+  const fp = join(DATA, "maps-all.json"), old = await readJSON(fp, { at: null, list: [] });
+  if (old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
+  const res = await fetch("https://api.brawlapi.com/v1/maps"); if (!res.ok) throw new Error("BrawlAPI " + res.status);
+  const d = await res.json();
+  const list = (d.list || []).map(m => ({ id: m.id, name: m.name, mode: m.gameMode?.name || null, gm: m.gameMode?.id ?? null, color: m.gameMode?.color || null, env: m.environment?.name || null, off: !!m.disabled, last: m.lastActive ? new Date(m.lastActive * 1000).toISOString().slice(0, 10) : null, isNew: !!m.new }));
+  await writeJSON(fp, { at: new Date().toISOString(), list });
+  return list.length;
+}
+
+// Estadísticas y textos de habilidades desde la Brawl Stars Wiki (Fandom, CC BY-SA). Una vez al día.
+const WIKI = "https://brawlstars.fandom.com/api.php";
+const wclean = s => String(s || "").replace(/<br\s*\/?>/gi, " · ").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/'''?/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+function infobox(w) {
+  const i = w.indexOf("{{Brawler Infobox"); if (i < 0) return {};
+  let depth = 0, j = i;
+  for (; j < w.length; j++) { if (w.startsWith("{{", j)) { depth++; j++; } else if (w.startsWith("}}", j)) { depth--; j++; if (!depth) break; } }
+  const body = w.slice(i + 2, j - 1);
+  const out = {}; let d = 0, cur = "";
+  const parts = [];
+  for (let k = 0; k < body.length; k++) { const c = body[k]; if (body.startsWith("{{", k) || body.startsWith("[[", k)) d++; if (body.startsWith("}}", k) || body.startsWith("]]", k)) d--; if (c === "|" && d <= 0) { parts.push(cur); cur = ""; } else cur += c; }
+  parts.push(cur);
+  for (const p of parts.slice(1)) { const e = p.indexOf("="); if (e < 0) continue; const k = p.slice(0, e).trim(), v = wclean(p.slice(e + 1)); if (v) out[k] = v; }
+  return out;
+}
+function sections(w) {
+  const res = { attack: null, super: null, hyper: null, abil: {} };
+  const a = w.match(/^==\s*Attack:\s*(.+?)\s*==\s*$/m); if (a) res.attack = wclean(a[1]);
+  const s = w.match(/^==\s*Super:\s*(.+?)\s*==\s*$/m); if (s) res.super = wclean(s[1]);
+  const h = w.match(/^==\s*Hypercharge:\s*(.+?)\s*==\s*$/m); if (h) res.hyper = wclean(h[1]);
+  const quote = txt => { const m = txt.match(/\{\{Quote\|([^{}]*(?:\{\{[^{}]*\}\}[^{}]*)*)\}\}/); return m ? wclean(m[1]) : null; };
+  // Cada ===Nombre=== de gadgets / poderes estelares, y el {{Quote}} que acompaña a {{Buffie|...}}
+  const re = /^===\s*(.+?)\s*===\s*$/gm; let m; const heads = [];
+  while ((m = re.exec(w))) heads.push({ name: wclean(m[1]), i: m.index, end: re.lastIndex });
+  for (let k = 0; k < heads.length; k++) {
+    const seg = w.slice(heads[k].end, k + 1 < heads.length ? heads[k + 1].i : w.indexOf("\n==", heads[k].end) > 0 ? w.indexOf("\n==", heads[k].end) : undefined);
+    const bi = seg.search(/\{\{Buffie\|/);
+    const buff = bi > 0 ? (seg.slice(0, bi).match(/\{\{Quote\|([^{}]*)\}\}\s*$/) || [])[1] : null;
+    res.abil[heads[k].name.toLowerCase()] = { buff: buff ? wclean(buff) : null };
+  }
+  const hs = h ? w.slice(h.index) : "";
+  if (hs) { const nx = hs.indexOf("\n==", 5); const seg = hs.slice(0, nx > 0 ? nx : undefined); res.hyperDesc = quote(seg); const bi = seg.search(/\{\{Buffie\|/); res.hyperBuff = bi > 0 ? wclean((seg.slice(0, bi).match(/\{\{Quote\|([^{}]*)\}\}\s*$/) || [])[1] || "") || null : null; }
+  return res;
+}
+const KEEP = ["Health", "HealthLabel", "Attack", "AttackLabel", "AttackBullets", "AttackRange", "Reload", "Super", "SuperLabel", "SuperBullets", "SuperRange", "MovementSpeed", "HyperchargeMultiplier", "Gadget1Name", "Gadget1Cooldown", "Gadget2Name", "Gadget2Cooldown", "StarPower1Name", "StarPower1", "StarPower1Label", "StarPower2Name", "StarPower2", "StarPower2Label", "AttackSuperCharge", "Class", "Rarity", "Title"];
+async function updateWiki() {
+  const fp = join(DATA, "wiki.json"), old = await readJSON(fp, { at: null, b: {} });
+  if (old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
+  const info = await readJSON(join(DATA, "brawlers-info.json"), []);
+  const names = info.map(b => b.name);
+  const out = {};
+  for (let i = 0; i < names.length; i += 40) {
+    const chunk = names.slice(i, i + 40);
+    const u = `${WIKI}?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&titles=${encodeURIComponent(chunk.join("|"))}`;
+    const res = await fetch(u, { headers: { "User-Agent": "CopaACopa/1.0 (fan site; github.com/youniversesvideo/copa-a-copa)" } });
+    if (!res.ok) throw new Error("wiki " + res.status);
+    const d = await res.json();
+    const redir = new Map([...(d.query.normalized || []), ...(d.query.redirects || [])].map(r => [r.to, r.from]));
+    for (const p of d.query.pages || []) {
+      const w = p.revisions?.[0]?.slots?.main?.content; if (!w) continue;
+      let src = p.title; while (redir.has(src)) src = redir.get(src);
+      const key = (names.find(n => n.toLowerCase() === src.toLowerCase()) || names.find(n => n.toLowerCase() === p.title.toLowerCase()) || p.title).toUpperCase();
+      const ib = infobox(w), sec = sections(w), stats = {};
+      for (const k of KEEP) if (ib[k]) stats[k] = ib[k];
+      out[key] = { page: p.title, stats, attack: sec.attack, super: sec.super, hyper: sec.hyper, hyperDesc: sec.hyperDesc || null, hyperBuff: sec.hyperBuff || null, abil: sec.abil };
+    }
+    await sleep(500);
+  }
+  if (Object.keys(out).length < 20) throw new Error("wiki: muy pocos brawlers (" + Object.keys(out).length + ")");
+  await writeJSON(fp, { at: new Date().toISOString(), src: "https://brawlstars.fandom.com", b: out });
+  return Object.keys(out).length;
+}
+
+// Mejores jugadores del mundo con cada brawler (ranking oficial). Cada ~6 h.
+async function updateBrawlerRanks() {
+  const fp = join(DATA, "rankings", "brawlers.json"), old = await readJSON(fp, { at: null, b: {} });
+  if (!process.env.FORCE_PROS && old.at && Date.now() - new Date(old.at) < 6 * 3600e3) return "skip";
+  const cat = await readJSON(join(DATA, "brawlers.json"), []);
+  const b = { ...old.b };
+  for (const x of cat) {
+    try { const r = await api(`/rankings/global/brawlers/${x.id}?limit=10`); b[x.id] = (r.items || []).map(p => ({ rank: p.rank, tag: p.tag, name: p.name, trophies: p.trophies, club: p.club?.name || null, icon: p.icon?.id ?? null })); }
+    catch (e) { console.error("✗ ranking brawler", x.id, e.message); }
+  }
+  await writeJSON(fp, { at: new Date().toISOString(), b });
+  return Object.keys(b).length;
 }
 
 // Estadísticas propias de la app: todas las partidas que recoge (pros, clubes y jugadores seguidos) de los últimos 7 días.
@@ -232,17 +332,23 @@ async function updatePros(cfg) {
       if (!info) { const p = await api(`/players/${enc(tag)}`); info = { name: p.name, trophies: p.trophies, club: p.club?.name || null, rank: global.find(g => normTag(g.tag) === tag)?.rank ?? null }; }
       const log = await api(`/players/${enc(tag)}/battlelog`);
       const battles = mergeBattles(old.battles || [], log.items, tag, 7);
-      await writeJSON(f, { tag: "#" + tag, ...info, battles });
+      let profile = old.profile || null;
+      if (!profile || !old.profAt || Date.now() - new Date(old.profAt) > 12 * 3600e3) {
+        try { const p = await api(`/players/${enc(tag)}`); profile = { clubTag: p.club?.tag || null, icon: p.icon?.id ?? null, exp: p.expLevel ?? null, ranked: p.rankedRankName || null, rankedRank: p.rankedRank ?? null, top: (p.brawlers || []).sort((a, b) => b.trophies - a.trophies).slice(0, 12).map(b => ({ id: b.id, name: b.name, trophies: b.trophies, power: b.power })) }; old.profAt = new Date().toISOString(); } catch (e) { console.error("✗ perfil pro", tag, e.message); }
+      }
+      if (profile?.clubTag) info.clubTag = profile.clubTag;
+      await writeJSON(f, { tag: "#" + tag, ...info, profile, profAt: old.profAt || null, battles });
       pros.push({ tag: "#" + tag, ...info, battles });
     } catch (e) { console.error("✗ pro", tag, e.message); }
   }
   // Lo que juegan los pros (últimos 7 días): elecciones y % de victorias por brawler, modo y mapa.
-  const since = Date.now() - 7 * 864e5, picks = new Map(), byMode = {}, byMap = {};
+  const since = Date.now() - 7 * 864e5, picks = new Map(), byMode = {}, byMap = {}, byBr = {};
   let total = 0;
   for (const p of pros) for (const b of p.battles) {
     if (!b.br || parseBT(b.t).getTime() < since) continue;
     total++;
     const k = b.br.name, w = isWin(b) ? 1 : 0;
+    byBr[k] ??= {}; const pb = byBr[k][p.tag] || { tag: p.tag, name: p.name, n: 0, w: 0 }; pb.n++; pb.w += w; byBr[k][p.tag] = pb;
     const x = picks.get(k) || { name: k, n: 0, w: 0 }; x.n++; x.w += w; picks.set(k, x);
     const m = b.mode || b.ev?.mode || "unknown"; byMode[m] ??= {}; const y = byMode[m][k] || { name: k, n: 0, w: 0 }; y.n++; y.w += w; byMode[m][k] = y;
     if (b.ev?.map) { const mk = b.ev.map; byMap[mk] ??= { mode: m, b: {} }; const z = byMap[mk].b[k] || { name: k, n: 0, w: 0 }; z.n++; z.w += w; byMap[mk].b[k] = z; }
@@ -250,11 +356,12 @@ async function updatePros(cfg) {
   const top = (o, n = 10) => Object.values(o).sort((a, b) => b.n - a.n).slice(0, n);
   await writeJSON(join(DATA, "pros", "summary.json"), {
     updatedAt: new Date().toISOString(),
-    pros: pros.map(p => ({ tag: p.tag, name: p.name, trophies: p.trophies, club: p.club, rank: p.rank, games: p.battles.length, wr: p.battles.length ? Math.round(p.battles.filter(isWin).length / p.battles.length * 100) : null, fav: Object.entries(p.battles.reduce((a, b) => (b.br && (a[b.br.name] = (a[b.br.name] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1])[0]?.[0] || null })),
+    pros: pros.map(p => ({ tag: p.tag, name: p.name, trophies: p.trophies, club: p.club, clubTag: p.clubTag || null, rank: p.rank, games: p.battles.length, wr: p.battles.length ? Math.round(p.battles.filter(isWin).length / p.battles.length * 100) : null, fav: Object.entries(p.battles.reduce((a, b) => (b.br && (a[b.br.name] = (a[b.br.name] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1])[0]?.[0] || null })),
     games: total, days: 7,
     picks: [...picks.values()].sort((a, b) => b.n - a.n),
     byMode: Object.fromEntries(Object.entries(byMode).map(([m, o]) => [m, top(o)])),
-    byMap: Object.fromEntries(Object.entries(byMap).map(([k, v]) => [k, { mode: v.mode, top: top(v.b, 8) }]))
+    byMap: Object.fromEntries(Object.entries(byMap).map(([k, v]) => [k, { mode: v.mode, top: top(v.b, 8) }])),
+    byBrawler: Object.fromEntries(Object.entries(byBr).map(([k, v]) => [k, Object.values(v).sort((a, b) => b.n - a.n).slice(0, 8)]))
   });
   const ph = await readJSON(join(DATA, "pros", "history.json"), { days: {} });
   ph.days[dayIn(new Date(), cfg.timezone)] = Object.fromEntries([...picks.values()].map(x => [x.name, [x.n, x.w]]));
@@ -299,6 +406,7 @@ async function main() {
     await writeJSON(join(DATA, "rotation.json"), list);
   } catch (e) { console.error("✗ rotación", e.message); errors.push("rotación: " + e.message); }
   try { await updateCatalogue(); } catch (e) { console.error("✗ catálogo", e.message); }
+  try { await updateMaps(); console.log("✓ mapas"); } catch (e) { console.error("✗ mapas", e.message); }
   const pr = await updatePros(cfg).catch(e => { console.error("✗ pros", e.message); return "error"; });
   console.log("✓ pros", pr);
   if (pr !== "skip") {
@@ -306,7 +414,9 @@ async function main() {
     for (const ct of [...new Set(players.map(p => p.club).filter(Boolean))]) {
       try { console.log("✓ miembros del club", ct, await updateClubMembers(ct, cfg)); } catch (e) { console.error("✗ miembros", ct, e.message); }
     }
-    try { await updateMaps(); console.log("✓ mapas"); } catch (e) { console.error("✗ mapas", e.message); }
+    try { console.log("✓ catálogo de mapas", await updateMapsAll()); } catch (e) { console.error("✗ catálogo de mapas", e.message); }
+    try { console.log("✓ wiki", await updateWiki()); } catch (e) { console.error("✗ wiki", e.message); }
+    try { console.log("✓ ranking por brawler", await updateBrawlerRanks()); } catch (e) { console.error("✗ ranking por brawler", e.message); }
     try { console.log("✓ estadísticas propias", await updateStats(cfg)); } catch (e) { console.error("✗ estadísticas", e.message); }
   }
 
