@@ -46,7 +46,19 @@ function autoTiers(sum) {
   const out = {}; scored.forEach((x, i) => out[x.name] = i < cut[0] ? "S" : i < cut[1] ? "A" : i < cut[2] ? "B" : "C");
   return out;
 }
-const curatedTier = name => { const tl = window.CONTENT?.tierlist?.tiers || {}; for (const k of ["S", "A", "B", "C"]) if ((tl[k] || []).some(n => n.toUpperCase() === String(name).toUpperCase())) return k; return null; };
+// Tier del brawler según la comunidad (se recalcula solo con cada pasada del rastreo).
+let TIERC = null;
+const curatedTier = name => {
+  const st = D.stats; if (!st?.brawlers?.length) return null;
+  if (!TIERC || TIERC.k !== st.updatedAt + ptype()) {
+    const base = st.brawlers, games = base.reduce((a, x) => a + x.n, 0) || 1, mu = base.reduce((a, x) => a + x.w, 0) / games, minN = Math.max(30, Math.round(games * 0.002));
+    const sc = base.filter(x => x.n >= minN).map(x => ({ name: String(x.name).toUpperCase(), s: (x.w + 10 * mu) / (x.n + 10) })).sort((a, b) => b.s - a.s);
+    const cut = [0.08, 0.28, 0.6].map(f => Math.max(1, Math.round(sc.length * f))), map = {};
+    sc.forEach((x, i) => { map[x.name] = i < cut[0] ? "S" : i < cut[1] ? "A" : i < cut[2] ? "B" : "C"; });
+    TIERC = { k: st.updatedAt + ptype(), map };
+  }
+  return TIERC.map[String(name).toUpperCase()] || null;
+};
 
 // ───────── ¿qué juego ahora? ─────────
 function suggestions(limit = 3) {
@@ -388,7 +400,7 @@ const LEGAL = {
     <li><b>Estadísticas propias</b>: la tier list, el meta, los counters y los porcentajes se calculan con las partidas que recoge la web (mejores jugadores del ranking, miembros de clubes seguidos, jugadores de la web y el rastreo de partidas de la comunidad). Se descartan los bots. No son cifras oficiales.</li>
     <li><b>Brawl Stars Wiki</b> (Fandom, en inglés y en español): estadísticas de los brawlers y nombres y textos oficiales en español. Su contenido tiene licencia CC BY-SA.</li>
     <li><b>decapi.me</b>: comprueba si un canal de Twitch está en directo.</li>
-    <li>La tier list del parche resume tier lists públicas de terceros, citadas en la pestaña Meta. El resumen de mejoras y nerfeos es de elaboración propia a partir de las notas del parche publicadas.</li></ul></div>
+    <li>El <b>último parche</b> se lee automáticamente de la Brawl Stars Wiki (en español si ya lo ha publicado; si no, el texto oficial en inglés). La clasificación en mejora, debilitación o cambio y el efecto medido son cálculos propios.</li></ul></div>
   <div class="box legal"><h3>Privacidad</h3><ul>
     <li>No hay registro, cuentas, cookies de seguimiento, publicidad ni analítica.</li>
     <li>Tus metas, tareas, favoritos, coleccionables, idioma y ajustes se guardan <b>solo en tu dispositivo</b> (almacenamiento local del navegador). Puedes borrarlos limpiando los datos del sitio.</li>
@@ -413,7 +425,7 @@ const LEGAL = {
     <li><b>Our own stats</b>: tier list, meta, counters and percentages are calculated from the battles this site collects (top-ranked players, members of followed clubs, the site's players and the community match crawl). Bots are excluded. They are not official figures.</li>
     <li><b>Brawl Stars Wiki</b> (Fandom, English and Spanish): brawler stats and official Spanish names and texts. Its content is licensed CC BY-SA.</li>
     <li><b>decapi.me</b>: checks whether a Twitch channel is live.</li>
-    <li>The patch tier list summarises third-party public tier lists, credited in the Meta tab. The buffs and nerfs summary is our own, based on the published patch notes.</li></ul></div>
+    <li>The <b>latest patch</b> is read automatically from the Brawl Stars Wiki. The buff/nerf/change labels and the measured effect are our own calculations.</li></ul></div>
   <div class="box legal"><h3>Privacy</h3><ul>
     <li>No sign-up, accounts, tracking cookies, ads or analytics.</li>
     <li>Your goals, tasks, favourites, collectibles, language and settings are stored <b>only on your device</b> (browser local storage). Clearing the site's data removes them.</li>

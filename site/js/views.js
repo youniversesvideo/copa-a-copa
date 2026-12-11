@@ -625,6 +625,30 @@ function vPros() {
 }
 
 // ───────── vista: meta ─────────
+
+// ───────── último parche (automático desde la wiki) y su efecto medido ─────────
+function patchBox() {
+  const pa = got("patch", "data/patch.json", null), hist = got("stHist", "data/stats-history.json", {});
+  const fb = window.CONTENT?.patch;
+  if (pa === undefined) return `<div class="box">${loadingBox()}</div>`;
+  if (!pa && !fb) return `<div class="box"><h3>${t("patchTitle")}</h3><p class="muted">—</p></div>`;
+  const P2 = pa || { date: fb.date, title: fb.name[L()], lang: L(), changes: fb.changes.map(c => ({ br: c.br, k: c.k, items: [c[L()] || c.es] })) };
+  const age = P2.date ? Math.round((Date.now() - new Date(P2.date)) / 864e5) : null;
+  // efecto: % de victorias en la comunidad antes del parche frente a ahora (ventanas de 7 días)
+  const days = Object.keys(hist || {}).sort(), before = P2.date ? days.filter(d => d <= P2.date).pop() : null, after = days[days.length - 1];
+  const fullAfter = P2.date && after && (new Date(after) - new Date(P2.date)) / 864e5 >= 7;
+  const ty = ptype() === "ranked" ? "r" : ptype() === "trophy" ? "t" : "all";
+  const eff = br => { if (!after) return ""; const A = hist[after]?.[ty]?.[br]; if (!A || A[0] < 40) return ""; const nowW = Math.round(A[1] / A[0] * 1000) / 10; const B = before ? hist[before]?.[ty]?.[br] : null; if (B && B[0] >= 40 && fullAfter) { const was = Math.round(B[1] / B[0] * 1000) / 10, d = Math.round((nowW - was) * 10) / 10; return `<span class="eff ${d > 0 ? "up" : d < 0 ? "down" : ""}">${t("effMeasured", { a: was, b: nowW, d: (d > 0 ? "+" : "") + d })}</span>`; } return `<span class="eff">${t("effNow", { b: nowW })}</span>`; };
+  const n = settings.patchN || 6;
+  const chg = c => `<li class="chg ${c.k}">${brLink({ name: c.br }, brImg({ name: c.br }, 34))}<div><b>${brLink({ name: c.br }, esc(pretty(c.br)))} <span class="tag ${c.k}">${t("k_" + c.k)}</span></b>${eff(c.br)}<ul class="chgi">${c.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${c.why ? `<small class="muted">${esc(c.why)}</small>` : ""}</div></li>`;
+  return `<div class="box"><h3>${t("patchTitle")}</h3>
+    <p class="muted small">${esc(P2.title || "")}${P2.date ? ` · ${fmtDate(P2.date)}` : ""}${age != null ? " · " + t("patchDays", { n: age }) : ""}${pa ? ` · <a href="${esc(pa.url)}" target="_blank" rel="noopener">${t("patchSrc")} ↗</a>` : ""}</p>
+    ${pa && L() === "es" && pa.lang === "en" ? `<p class="note small" style="margin:6px 0">${t("patchEnNote")}</p>` : ""}
+    <ul class="chgl">${P2.changes.slice(0, n).map(chg).join("")}</ul>
+    <div class="morebar">${P2.changes.length > n ? `<button data-patchn="${P2.changes.length}">${t("seeMore", { n: P2.changes.length - n })}</button>` : ""}${n > 6 ? `<button data-patchn="6">${t("seeLess")}</button>` : ""}</div>
+    <p class="muted small">${pa ? t("patchAuto") : ""} ${fullAfter ? t("effNote") : t("effWait")}</p></div>`;
+}
+
 function trends(sum) {
   const h = got("proHist", "data/pros/history.json", null);
   if (!h || !h.days) return null;
@@ -652,8 +676,6 @@ function vMeta() {
   const cut = [0.08, 0.28, 0.6].map(f => Math.max(1, Math.round(scored.length * f)));
   const tiers = { S: scored.slice(0, cut[0]), A: scored.slice(cut[0], cut[1]), B: scored.slice(cut[1], cut[2]), C: scored.slice(cut[2]) };
   const chip = x => brLink(x, `<span class="bchip">${brImg(x, 34)}<span><b>${esc(pretty(x.name))}</b><small>${Math.round(x.w / x.n * 100)} % · ${x.n}</small></span></span>`);
-  const cur8 = window.CONTENT?.tierlist, curated = cur8 && Object.values(cur8.tiers || {}).some(a => a.length);
-  const curAge = cur8?.updated ? (Date.now() - new Date(cur8.updated)) / 864e5 : 99;
   const now = Date.now();
   const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
   const evRows = active.map(r => {
@@ -663,7 +685,7 @@ function vMeta() {
   }).sort((a, b) => b.list.length - a.list.length).map(({ r, useMap, list }) => `<tr>
     <td><a class="evmini" href="#map-${esc(r.ev.id)}"><span class="evthumb sm">${mapImg(r.ev.id)}</span><span><b class="bn">${modeIcon(r.ev.mode, 18)}<span>${esc(mapNm(r.ev.map || ""))}</span></b><small class="muted">${esc(modeName(r.ev.mode))} · ${useMap ? t("onMap") : t("onMode")}</small></span></a></td>
     <td><div class="picks">${list.length ? list.map(x => brLink(x, `<span class="pk" title="${esc(pretty(x.name))} · ${Math.round(x.w / x.n * 100)} % · ${x.n}">${brImg(x, 34)}<small>${Math.round(x.w / x.n * 100)}%</small></span>`)).join("") : `<span class="muted small">${t("noPicks")}</span>`}</div></td></tr>`).join("");
-  const pt = window.CONTENT?.patch, tr = trends(sum);
+  const tr = trends(sum);
   const chg = c => `<li class="chg ${c.k}">${brLink({ name: c.br }, brImg({ name: c.br }, 34))}<div><b>${brLink({ name: c.br }, esc(pretty(c.br)))} <span class="tag ${c.k}">${t("k_" + c.k)}</span></b><small>${esc(c[L()] || c.es)}</small></div></li>`;
   const trow = x => `<li>${brLink({ name: x.name }, `<span class="cell-i">${brImg({ name: x.name }, 26)}${esc(pretty(x.name))}</span>`)}<span class="${x.d > 0 ? "up" : "down"}">${x.d > 0 ? "▲" : "▼"} ${Math.abs(x.d).toFixed(1)} pp</span></li>`;
   const comTop = (stats?.brawlers || []).filter(x => x.n >= Math.max(30, Math.round((stats.games || 0) * 0.01))).map(x => ({ ...x, wr: Math.round(x.w / x.n * 100) })).sort((a, b) => b.wr - a.wr).slice(0, 8);
@@ -673,9 +695,7 @@ function vMeta() {
   <div class="box" style="margin-bottom:20px"><h3>${t("forEvents")}</h3>
     ${evRows ? `<div class="scroll"><table class="tbl evt"><tbody>${evRows}</tbody></table></div>` : `<p class="muted">${t("noRotation")}</p>`}</div>
   <div class="cols" style="margin-bottom:20px">
-    <div class="box"><h3>${t("patchTitle")}</h3>${pt ? `<p class="muted small">${esc(pt.name[L()])} · ${esc(pt.note[L()])}${pt.date ? " " + t("patchAge", { n: Math.round((Date.now() - new Date(pt.date)) / 864e5) }) : ""}</p>
-      <ul class="chgl">${pt.changes.map(chg).join("")}</ul>
-      <details class="mt"><summary>${esc(pt.older[L()])}</summary><ul class="chgl">${pt.olderChanges.map(chg).join("")}</ul></details>` : `<p class="muted">—</p>`}</div>
+    ${patchBox()}
     <div class="box"><h3>${t("trendTitle")}</h3>
       ${tr === undefined ? loadingBox() : !tr ? `<p class="muted">${t("trendSoon")}</p>` : tr.few ? `<p class="muted">${t("trendFew", { n: tr.few })}</p>` : `<div class="trg"><div><h4 class="up">${t("goingUp")}</h4><ul class="trl">${tr.up.map(trow).join("") || `<li class="muted">—</li>`}</ul></div><div><h4 class="down">${t("goingDown")}</h4><ul class="trl">${tr.down.map(trow).join("") || `<li class="muted">—</li>`}</ul></div></div>`}
       <p class="muted small">${t("trendNote")}</p>
@@ -685,8 +705,6 @@ function vMeta() {
   <div class="box" style="margin-bottom:20px"><div class="row"><h3 style="margin:0">${t("tierAuto")}</h3><div class="seg"><button class="chip" data-tsrc="com" aria-pressed="${!!useCom}">${t("srcCom2")}</button><button class="chip" data-tsrc="pros" aria-pressed="${!useCom}">${t("srcPros")}</button></div></div>
     ${["S", "A", "B", "C"].map(k => tiers[k].length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${tiers[k].map(chip).join("")}</div></div>` : "").join("")}
     <p class="muted small">${useCom ? t("tierComNote", { g: fmt(stats.games), p: fmt(stats.players || 0), n: minN }) : t("tierAutoNote", { n: minN })}</p></div>
-  ${curated ? `<details class="box" style="margin-bottom:20px" ${curAge < 21 ? "open" : ""}><summary><h3 style="display:inline">${t("tierCurated")}</h3> <span class="tag">${t("updatedOn", { d: fmtDate(cur8.updated) })}</span>${curAge >= 21 ? ` <span class="tag hot">${t("mayBeOld")}</span>` : ""}</summary>${cur8.note?.[L()] ? `<p class="muted small">${esc(cur8.note[L()])}</p>` : ""}
-    ${["S", "A", "B", "C"].map(k => (cur8.tiers[k] || []).length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${cur8.tiers[k].map(n => brLink({ name: n }, `<span class="bchip">${brImg({ name: n }, 34)}<span><b>${esc(pretty(n))}</b></span></span>`)).join("")}</div></div>` : "").join("")}</details>` : ""}
   <div class="box"><h3>${t("mostPicked")}</h3>${all.slice(0, 12).map(x => hbar(pretty(x.name), Math.round(x.n / all[0].n * 100), Math.round(x.n / games * 1000) / 10 + " %", x.n, brLink(x, brImg(x, 22)))).join("")}<p class="muted small">${t("mostPickedNote")}</p></div>`;
 }
 

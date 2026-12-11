@@ -69,6 +69,7 @@ document.addEventListener("click", e => {
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
   if (b.id === "lastMore") { lastN += 10; render(); return; }
+  if (d.patchn) { settings.patchN = +d.patchn; saveSettings(); render(); return; }
   if (b.id === "noBots") { settings.noBots = !settings.noBots; saveSettings(); render(); return; }
   if (d.gtoggle) { const g = window.CONTENT?.guides?.[L()] || []; const o = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]); o.has(d.gtoggle) ? o.delete(d.gtoggle) : o.add(d.gtoggle); settings.guidesOpen = [...o]; saveSettings(); const y = b.getBoundingClientRect().top; render(); const nb = document.querySelector(`[data-gtoggle="${CSS.escape(d.gtoggle)}"]`); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - y); nb.focus({ preventScroll: true }); } return; }
   if (b.id === "howBtn" || b.id === "howBtn2") { howTo(); return; }
@@ -181,7 +182,7 @@ function slimApiPlayer(p) {
 // Rivales y compañeros de una partida: [brawler, copas (o rango en clasificatoria), nivel de poder].
 // Los bots de Brawl Stars aparecen con el nombre por defecto "Brawler" (su perfil real tiene nivel 1, 0 copas y ningún historial):
 // se cuentan aparte y no entran en las medias ni en los counters.
-const isBotP = p => !p?.tag || (p.name === "Brawler" && !(window.REALB && window.REALB.has(p.tag)));
+const isBotP = p => !p?.tag || (window.BOTK && window.BOTK.has(p.tag)) || (p.name === "Brawler" && !(window.REALB && window.REALB.has(p.tag)));
 function lobbyOf(b, me) {
   const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
   const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
@@ -280,6 +281,7 @@ async function init() {
   try { if (!D.modes) D.modes = await getJSON("data/gamemodes.json"); } catch { D.modes = {}; }
   await loadEs();
   try { window.REALB = new Set(await getJSON("data/bots-real.json")); } catch { window.REALB = new Set(); }
+  try { window.BOTK = new Set(await getJSON("data/bots-known.json")); } catch { window.BOTK = new Set(); }
   try { if (!D.namesEs) D.namesEs = await getJSON("data/names-es.json"); } catch { D.namesEs = null; }
   const players = meta?.players || [];
   const urlTag = new URLSearchParams(location.search).get("tag");

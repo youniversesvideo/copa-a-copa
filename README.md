@@ -163,6 +163,28 @@ Comprobación rápida: abre `https://copa-a-copa-api.TU-NOMBRE.workers.dev/playe
 
 **Límites:** el plan gratuito de Cloudflare permite 100.000 peticiones al día, y el servidor guarda cada respuesta 1 minuto para ahorrar. Si usas otro dominio para la web, añádelo a `ALLOWED` al principio de `worker/worker.js`.
 
+## Mantenimiento (para que no dependa de una sola persona)
+
+La web se mantiene casi sola. Esto es lo que conviene saber si un día algo falla:
+
+**Avisos automáticos.** Si una fuente lleva más de 6 horas fallando, la propia actualización abre una *issue* con la etiqueta `alerta` en este repositorio (GitHub te avisa por correo y en la app) y la cierra sola cuando se arregla. El estado de cada fuente también se ve en la web: **Ajustes → Estado de las fuentes de datos**.
+
+**Qué falla y cómo se arregla:**
+
+| Síntoma | Causa probable | Arreglo |
+|---|---|---|
+| Alerta de «API oficial» | La clave de Supercell ya no vale (se borró o cambió la IP del proxy) | Crea una clave nueva en developer.brawlstars.com con la IP `45.79.218.79` y pégala en *Settings → Secrets → Actions → BS_API_KEY* |
+| La web no muestra a otros jugadores en directo | El servidor de Cloudflare no tiene la clave o la cuenta cambió | En Cloudflare → Workers → tu worker → *Settings → Variables*, vuelve a poner `BS_API_KEY` |
+| Alerta de «Brawl Stars Wiki» o «BrawlAPI» | Cambió el formato de esas webs | No es urgente: la web sigue con los últimos datos guardados. Hay que adaptar `scripts/update.mjs` |
+| El rastreo baja mucho | La API está limitando peticiones | Se ajusta solo (baja a la mitad); si persiste, baja `crawlMax` en `config.json` |
+| Un jugador pide no ser rastreado | Privacidad | Añade su tag a `crawlExclude` en `config.json` |
+
+**Para que otra persona pueda ayudarte:** en *Settings → Collaborators* del repositorio puedes invitar a alguien de confianza. Podrá arreglar código y lanzar actualizaciones, pero **no verá tus secretos** (la clave de la API). Si un día lo deja otra persona, solo tiene que crear su propia clave y guardarla como secreto (Paso 1 y Paso 4).
+
+**Copia de seguridad:** todo el código está en la rama `main` y todos los datos en la rama `data`. Con «Use this template» o un *fork* cualquiera puede levantar su propia copia siguiendo esta guía.
+
+**Contenido que ya no hay que actualizar a mano:** el último parche se lee solo de la Brawl Stars Wiki, y las tier lists, counters y estadísticas se calculan con los datos que recoge la web. Lo único escrito a mano son las guías (`site/content.js`).
+
 ## Coste
 
 0 €. Repositorio público + GitHub Pages + GitHub Actions es gratis. El proxy de RoyaleAPI también es gratuito, pero es un servicio de terceros: si algún día dejara de funcionar, la alternativa es un servidor pequeño con IP fija (te lo puedo preparar).

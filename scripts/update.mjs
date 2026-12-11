@@ -37,8 +37,11 @@ const names = arr => (arr || []).map(x => x?.name).filter(Boolean);
 // se cuentan aparte y no entran en las medias ni en los counters.
 // Verificación: cada "Brawler" nuevo se comprueba una vez (perfil inexistente, o nivel 1 con 0 copas = bot).
 // Los que resultan ser jugadores reales se guardan aparte y ya no cuentan como bots.
+// También hay bots con otros nombres (anuncios de Telegram, nombres normales…) en lobbies de menos de ~800 copas:
+// en las partidas de los jugadores seguidos se comprueba el perfil de todos los jugadores de lobbies bajos.
 let BOTC = {};
-const isBotP = p => !p?.tag || (p.name === "Brawler" && BOTC[p.tag] !== 0);
+const NAMED = new Set(); // tags vistos con el nombre "Brawler"
+const isBotP = p => !p?.tag || BOTC[p.tag] === 1 || (p.name === "Brawler" && BOTC[p.tag] !== 0);
 function lobbyOf(b, me) {
   const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
   const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
@@ -117,7 +120,7 @@ async function updatePlayer(rawTag, cfg) {
   const tag = normTag(rawTag);
   const dir = join(DATA, tag);
   const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
-  SEEDS.push([tag, log.items]);
+  SEEDS.push([tag, log.items, true]);
   const sp = slimPlayer(player);
   await writeJSON(join(dir, "player.json"), sp);
 
@@ -315,6 +318,73 @@ async function wikiTexts(api, titles) {
   return out;
 }
 
+// ───────── último parche de equilibrio (automático, desde la Brawl Stars Wiki) ─────────
+const MONTHS_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function dateFrom(title, year, months) {
+  const t = title.toLowerCase().replace("novemeber", "november");
+  for (let m = 0; m < 12; m++) { const re = new RegExp(`(\\d{1,2})\\s*(?:de\\s*)?${months[m]}|${months[m]}\\s*(\\d{1,2})`); const x = t.match(re); if (x) return `${year}-${String(m + 1).padStart(2, "0")}-${String(x[1] || x[2]).padStart(2, "0")}`; }
+  return null;
+}
+// ¿El cambio mejora o empeora al brawler? Sube un valor "bueno" = mejora; sube un valor "malo" (recarga, tiempo, coste...) = empeora.
+const NEG_STAT = /cooldown|reload|decay|delay|wind-?up|charge time|cast time|recarga|retraso|tiempo de carga|self[- ]damage|cost/i;
+function verdict(line) {
+  const l = line.replace(/,/g, "");
+  const m = l.match(/(-?\d+(?:\.\d+)?)\s*%?\s*(?:s|seconds?|segundos?)?\s*(?:→|->|to)\s*(-?\d+(?:\.\d+)?)/i);
+  let dir = 0;
+  if (m) dir = Math.sign(parseFloat(m[2]) - parseFloat(m[1]));
+  else if (/\b(increased|increase|more|aumentad[oa]|aumenta)\b/i.test(l)) dir = 1;
+  else if (/\b(reduced|decreased|reduce|less|fewer|reducid[oa]|disminuid[oa])\b/i.test(l)) dir = -1;
+  if (!dir) return 0;
+  return NEG_STAT.test(l) && !/refund|reduction|reembolso|devoluci/i.test(l) ? -dir : dir;
+}
+function parseBalance(text, names) {
+  const lines = text.split("\n").map(x => x.trim()).filter(Boolean);
+  const out = []; let cur = null, mode = null;
+  const isName = l => { const u = wclean(l).replace(/[*'"]/g, "").trim().toUpperCase(); return names.has(u) ? u : null; };
+  for (const raw of lines) {
+    const l = wclean(raw.replace(/^'''|'''$/g, ""));
+    if (/bug fix|correcci[oó]n(es)? de errores|errores corregidos/i.test(l)) break;
+    if (/^(mejoras|buffs)$/i.test(l)) { mode = "buff"; continue; }
+    if (/^(debilitaciones|nerfs)$/i.test(l)) { mode = "nerf"; continue; }
+    if (/^(cambios|changes|reworks?)$/i.test(l)) { mode = "mix"; continue; }
+    const n = isName(l);
+    if (n) { cur = { br: n, why: null, items: [], k: mode }; out.push(cur); continue; }
+    if (!cur) continue;
+    if (/^[*•-]/.test(raw) || /→|->/.test(l)) cur.items.push(l.replace(/^[*•-]\s*/, ""));
+    else if (!cur.items.length && !cur.why) cur.why = l;
+    else cur.items.push(l);
+  }
+  for (const c of out) {
+    if (!c.k) { const v = c.items.map(verdict); const up = v.filter(x => x > 0).length, dn = v.filter(x => x < 0).length; c.k = up && dn ? "mix" : up ? "buff" : dn ? "nerf" : "mix"; }
+  }
+  return out.filter(c => c.items.length);
+}
+async function latestPatch(cfg) {
+  const year = new Date().getFullYear();
+  const cat = await readJSON(join(DATA, "brawlers.json"), []);
+  const names = new Set(cat.map(b => String(b.name).toUpperCase()));
+  const get = async (api, page) => { const d = await (await fetch(`${api}?action=parse&prop=wikitext&format=json&formatversion=2&page=${encodeURIComponent(page)}`, UA)).json(); return d.parse?.wikitext || ""; };
+  const sections = w => { const re = /^(={2,3})\s*([^=].*?)\s*\1\s*$/gm; const hs = []; let m; while ((m = re.exec(w))) hs.push({ lvl: m[1].length, t: m[2], i: m.index, end: re.lastIndex }); return hs.map((h, k) => { const nx = hs.slice(k + 1).find(x => x.lvl <= h.lvl); return { ...h, body: w.slice(h.end, nx ? nx.i : undefined) }; }); };
+  // inglés: primera sección con cambios de equilibrio
+  let en = null;
+  for (const y of [year, year - 1]) {
+    const w = await get(WIKI, `Version History/${y}`); if (!w) continue;
+    for (const s of sections(w)) { if (!/balance/i.test(s.body.slice(0, 600)) && !/balance/i.test(s.t)) continue; const ch = parseBalance(s.body, names); if (ch.length >= 2) { en = { title: wclean(s.t), date: dateFrom(s.t, y, MONTHS_EN), changes: ch, url: `https://brawlstars.fandom.com/wiki/Version_History/${y}` }; break; } }
+    if (en) break;
+  }
+  // español: si la wiki en español ya tiene ese mismo parche, se usa su texto oficial
+  let es = null;
+  try {
+    const w = await get(WIKI_ES, `Historial de versiones del juego/${year}`);
+    for (const s of sections(w)) { if (!/equilibrio/i.test(s.body.slice(0, 800)) && !/equilibrio/i.test(s.t)) continue; const ch = parseBalance(s.body, names); if (ch.length >= 2) { es = { title: wclean(s.t), date: dateFrom(s.t, year, MONTHS_ES), changes: ch, url: `https://brawlstars.fandom.com/es/wiki/${encodeURIComponent(`Historial de versiones del juego/${year}`)}` }; break; } }
+  } catch {}
+  if (!en && !es) throw new Error("sin parche reconocible");
+  const best = es && (!en || (es.date && en.date && es.date >= en.date)) ? { ...es, lang: "es" } : { ...en, lang: "en" };
+  await writeJSON(join(DATA, "patch.json"), { updatedAt: new Date().toISOString(), ...best, other: best.lang === "es" ? null : (es ? { title: es.title, date: es.date } : null) });
+  return `${best.lang} ${best.date} ${best.changes.length}`;
+}
+
 const KEEP = ["Health", "HealthLabel", "Attack", "AttackLabel", "AttackBullets", "AttackRange", "Reload", "Super", "SuperLabel", "SuperBullets", "SuperRange", "MovementSpeed", "HyperchargeMultiplier", "Gadget1Name", "Gadget1Cooldown", "Gadget2Name", "Gadget2Cooldown", "StarPower1Name", "StarPower1", "StarPower1Label", "StarPower2Name", "StarPower2", "StarPower2Label", "AttackSuperCharge", "Class", "Rarity", "Title"];
 async function updateWiki() {
   const fp = join(DATA, "wiki.json"), old = await readJSON(fp, { at: null, b: {} });
@@ -408,6 +478,10 @@ async function updateStats(cfg) {
   const pool = Object.keys(await readJSON(join(CRAWL, "pool.json"), {})).length;
   if (cs && cs.all.games >= 500) {
     await writeJSON(join(DATA, "stats.json"), { updatedAt: new Date().toISOString(), days: cs.days, source: "crawl", players: pool, ...cs.all, split: { trophy: cs.trophy, ranked: cs.ranked }, formats });
+    const hf = join(DATA, "stats-history.json"), hist = await readJSON(hf, {}), day = new Date().toISOString().slice(0, 10);
+    const snap = x => Object.fromEntries((x.brawlers || []).map(b => [b.name, [b.n, b.w]]));
+    hist[day] = { all: snap(cs.all), t: snap(cs.trophy), r: snap(cs.ranked) };
+    await writeJSON(hf, Object.fromEntries(Object.keys(hist).sort().slice(-60).map(d => [d, hist[d]])));
     return cs.all.games;
   }
   await writeJSON(join(DATA, "stats.json"), {
@@ -436,6 +510,7 @@ function harvest(items, ownTag, ctx) {
     const { ty, b } = tm;
     for (const p of b.teams.flat()) if (p.name === "Brawler" && p.tag && !(p.tag in BOTC)) (ctx.named ||= new Set()).add(p.tag);
     if (b.teams.flat().some(isBot)) { ctx.botMatches = (ctx.botMatches || 0) + 1; continue; }
+    if (ty === "t") { const trs = b.teams.flat().map(p => p.brawler?.trophies).filter(x => typeof x === "number"); if (trs.length && trs.reduce((a, c) => a + c, 0) / trs.length < 800) { ctx.lowMatches = (ctx.lowMatches || 0) + 1; continue; } }
     const t = parseBT(raw.battleTime); if (Date.now() - t.getTime() > 7 * 864e5) continue;
     const tags = b.teams.flat().map(p => p.tag).sort();
     const key = h32(raw.battleTime + tags.join(""));
@@ -526,7 +601,7 @@ async function crawl(cfg, seedLogs) {
   const { readdir, unlink } = await import("node:fs/promises");
   for (const f of await readdir(CRAWL)) { const m = f.match(/^agg-(\d{4}-\d{2}-\d{2})\.json$/); if (m && Date.now() - new Date(m[1]) > 8 * 864e5) await unlink(join(CRAWL, f)); }
   CRAWL_NAMED = ctx.named || new Set();
-  return { ok, fail, limited, per, next: st.per, pool: Object.keys(pool).length, matches: ctx.newSeen.length - (ctx.botMatches || 0), botMatches: ctx.botMatches || 0 };
+  return { ok, fail, limited, per, next: st.per, pool: Object.keys(pool).length, matches: ctx.newSeen.length - (ctx.botMatches || 0) - (ctx.lowMatches || 0), botMatches: ctx.botMatches || 0, lowMatches: ctx.lowMatches || 0 };
 }
 // Junta los últimos 7 días del rastreo en stats.json (mismo formato que usa la web).
 async function crawlStats() {
@@ -695,8 +770,16 @@ async function mirrorImages() {
 
 async function verifyBots(cfg, extra) {
   const cand = new Set(extra || []);
-  for (const [, items] of SEEDS) for (const it of items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) if (p?.tag && p.name === "Brawler" && !(p.tag in BOTC)) cand.add(p.tag);
-  const list = [...cand].filter(t => !(t in BOTC)).slice(0, cfg.botChecks ?? 300);
+  for (const t of extra || []) NAMED.add(t);
+  for (const [, items] of SEEDS) for (const it of items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) if (p?.name === "Brawler" && p.tag) NAMED.add(p.tag);
+  const lowFirst = [];
+  for (const [, items, own] of SEEDS) for (const it of items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) {
+    if (!p?.tag || p.tag in BOTC) continue;
+    const tr = (p.brawler || p.brawlers?.[0])?.trophies ?? 9999;
+    if (own && it.battle?.type === "ranked" && tr < 1000) lowFirst.push(p.tag); else if (p.name === "Brawler") cand.add(p.tag);
+  }
+  for (const t of lowFirst.reverse()) { cand.delete(t); cand.add(t); }
+  const list = [...cand].reverse().filter(t => !(t in BOTC)).slice(0, cfg.botChecks ?? 300);
   let bots = 0, real = 0, i = 0;
   await Promise.all(Array.from({ length: 6 }, async () => { while (i < list.length) { const tag = list[i++];
     try { const pr = await api(`/players/${enc(normTag(tag))}`); const isB = pr.expLevel <= 1 && (pr.trophies ?? 0) === 0; BOTC[tag] = isB ? 1 : 0; isB ? bots++ : real++; }
@@ -704,26 +787,11 @@ async function verifyBots(cfg, extra) {
   } }));
   const ent = Object.entries(BOTC); if (ent.length > 60000) BOTC = Object.fromEntries(ent.slice(-60000));
   await writeJSON(join(DATA, "bots", "cache.json"), BOTC);
-  await writeJSON(join(DATA, "bots-real.json"), Object.keys(BOTC).filter(t => BOTC[t] === 0));
+  await writeJSON(join(DATA, "bots-real.json"), Object.keys(BOTC).filter(t => BOTC[t] === 0 && NAMED.has(t)));
+  await writeJSON(join(DATA, "bots-known.json"), Object.keys(BOTC).filter(t => BOTC[t] === 1 && !NAMED.has(t)));
   return { checked: list.length, bots, real, pending: cand.size - list.length };
 }
 
-// Auditoría puntual (config.botAudit2): jugadores SIN el nombre "Brawler" en lobbies de menos de 800 copas.
-async function botAudit2() {
-  const pick = new Map();
-  for (const [, items] of SEEDS) for (const it of items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) {
-    const br = p?.brawler || p?.brawlers?.[0]; if (!p?.tag || p.name === "Brawler" || (br?.trophies ?? 9999) >= 800 || it.battle?.type !== "ranked") continue;
-    if (pick.size < 400 && !pick.has(p.tag)) pick.set(p.tag, { tag: p.tag, name: p.name, brTr: br?.trophies, brPw: br?.power, mode: it.battle?.mode });
-  }
-  const out = [], all = [...pick.values()]; let i = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => { while (i < all.length) { const r = all[i++];
-    try { const pr = await api(`/players/${enc(normTag(r.tag))}`); let log; try { log = (await api(`/players/${enc(normTag(r.tag))}/battlelog`)).items?.length ?? 0; } catch (e) { log = /404/.test(e.message) ? "404" : "err"; }
-      out.push({ ...r, exp: pr.expLevel, tr: pr.trophies, nb: pr.brawlers?.length, log }); }
-    catch (e) { out.push({ ...r, perr: /404/.test(e.message) ? "404" : e.message.slice(0, 30) }); }
-  } }));
-  await writeJSON(join(DATA, "debug", "botaudit2.json"), out);
-  return out.length;
-}
 
 async function main() {
   BOTC = await readJSON(join(DATA, "bots", "cache.json"), {});
@@ -772,9 +840,9 @@ async function main() {
       try { console.log("✓ miembros del club", ct, await updateClubMembers(ct, cfg)); } catch (e) { console.error("✗ miembros", ct, e.message); }
     }
     try { console.log("✓ catálogo de mapas", await updateMapsAll()); mark("brawlapi", true); } catch (e) { console.error("✗ catálogo de mapas", e.message); mark("brawlapi", false, e.message); }
+    try { console.log("✓ parche", await latestPatch(cfg)); mark("patch", true); } catch (e) { console.error("✗ parche", e.message); mark("patch", false, e.message); }
     try { const w = await updateWiki(); console.log("✓ wiki", w); if (w !== "skip") mark("wiki", true); } catch (e) { console.error("✗ wiki", e.message); mark("wiki", false, e.message); }
     try { console.log("✓ ranking por brawler", await updateBrawlerRanks()); } catch (e) { console.error("✗ ranking por brawler", e.message); }
-    if (cfg.botAudit2) { try { console.log("✓ auditoría 2", await botAudit2()); } catch (e) { console.error("✗ auditoría 2", e.message); } }
     try { console.log("✓ bots verificados", JSON.stringify(await verifyBots(cfg))); } catch (e) { console.error("✗ bots", e.message); }
     try { const c = await crawl(cfg, SEEDS); console.log("✓ rastreo", JSON.stringify(c)); mark("crawl", true); STATUS.crawl.info = c; } catch (e) { console.error("✗ rastreo", e.message); mark("crawl", false, e.message); }
     try { console.log("✓ bots verificados (rastreo)", JSON.stringify(await verifyBots(cfg, CRAWL_NAMED))); } catch (e) { console.error("✗ bots", e.message); }

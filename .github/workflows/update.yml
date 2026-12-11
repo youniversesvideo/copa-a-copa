@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -41,6 +42,13 @@ jobs:
         env:
           BS_API_KEY: ${{ secrets.BS_API_KEY }}
           FORCE_PROS: ${{ github.event_name != 'schedule' && '1' || '' }}
+
+      - name: Avisar si una fuente lleva horas fallando
+        if: always()
+        continue-on-error: true
+        run: node scripts/alert.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Guardar datos (rama "data", un solo commit que se sobrescribe)
         env:

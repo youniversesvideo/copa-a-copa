@@ -16,20 +16,6 @@ const ICONS = {
 window.CONTENT = {
   // Tier list manual (opcional). Déjala vacía para usar solo la calculada con datos de los pros.
   // Ejemplo: tiers: { S: ["MELODIE", "KENJI"], A: ["LOU"], B: [], C: [] }
-  tierlist: {
-    patch: "Diciembre 2026 · December 2026", updated: "2026-12-11",
-    note: {
-      es: "Resumen de varias tier lists públicas con datos de partidas reales (Brawl Time Ninja, Gamercraft, Brawl Planet, Brawl-Up, Voxel Updates, DraftMeta) a 11 de diciembre de 2026. Cambia con cada parche y cada balance.",
-      en: "Summary of several public tier lists built from real match data (Brawl Time Ninja, Gamercraft, Brawl Planet, Brawl-Up, Voxel Updates, DraftMeta) as of 11 December 2026. It changes with every patch and balance update."
-    },
-    tiers: {
-      S: ["THUNDER FROGS", "VINCE", "MANDY", "HANK", "COSMO", "STARR NOVA", "BOLT", "MR. P"],
-      A: ["MELODIE", "JANET", "DAMIAN", "LOU", "AMBER", "WENDY", "CLANCY", "GALE", "CHESTER", "R-T"],
-      B: ["NORI", "TRUNK", "JUJU", "DOUG", "PEARL", "OLLIE", "EMZ", "ASH", "MICO", "8-BIT", "GRIFF", "SPROUT", "SURGE"],
-      C: []
-    }
-  },
-
   guides: {
     es: [
       {
