@@ -357,3 +357,10 @@ details.mt{margin-top:12px}details.mt summary{cursor:pointer;font-weight:800}
 .favchip{display:inline-flex;align-items:center;gap:2px;padding:2px 4px 2px 12px;border-radius:999px;background:var(--track);font-weight:700}
 .mi{width:30px;height:30px;display:block;border-radius:8px;background:var(--track);overflow:hidden}
 .cwk{font-size:14px;min-width:520px}.cwk td,.cwk th{padding:6px 8px;white-space:nowrap}
+@media(max-width:600px){
+  .guide{padding:14px 14px}
+  .guide summary{font-size:19px;line-height:1.2;gap:10px}
+  .guide summary svg,.guide summary .gi{width:34px;height:34px;flex:none}
+  .guide summary::after{font-size:24px;flex:none}
+  .gbody ul{padding-left:18px}.gbody{font-size:15px}
+}

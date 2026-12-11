@@ -186,7 +186,7 @@ async function updateMapsAll() {
 const WIKI = "https://brawlstars.fandom.com/api.php";
 const wclean = s => String(s || "").replace(/<br\s*\/?>/gi, " · ").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/'''?/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 function infobox(w) {
-  const i = w.indexOf("{{Brawler Infobox"); if (i < 0) return {};
+  const i = w.search(/\{\{\s*Brawler[ _]Infobox/i); if (i < 0) return {};
   let depth = 0, j = i;
   for (; j < w.length; j++) { if (w.startsWith("{{", j)) { depth++; j++; } else if (w.startsWith("}}", j)) { depth--; j++; if (!depth) break; } }
   const body = w.slice(i + 2, j - 1);
@@ -219,9 +219,10 @@ function sections(w) {
 const KEEP = ["Health", "HealthLabel", "Attack", "AttackLabel", "AttackBullets", "AttackRange", "Reload", "Super", "SuperLabel", "SuperBullets", "SuperRange", "MovementSpeed", "HyperchargeMultiplier", "Gadget1Name", "Gadget1Cooldown", "Gadget2Name", "Gadget2Cooldown", "StarPower1Name", "StarPower1", "StarPower1Label", "StarPower2Name", "StarPower2", "StarPower2Label", "AttackSuperCharge", "Class", "Rarity", "Title"];
 async function updateWiki() {
   const fp = join(DATA, "wiki.json"), old = await readJSON(fp, { at: null, b: {} });
-  if (old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
-  const info = await readJSON(join(DATA, "brawlers-info.json"), []);
-  const names = info.map(b => b.name);
+  if (old.v === 2 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
+  const info = await readJSON(join(DATA, "brawlers-info.json"), []), cat = await readJSON(join(DATA, "brawlers.json"), []);
+  const tc = s => String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z0-9])/g, (m, a, c) => a + c.toUpperCase());
+  const names = [...new Set([...info.map(b => b.name), ...cat.map(b => tc(b.name)).filter(n => !info.some(i => i.name.toUpperCase() === n.toUpperCase()))])];
   const out = {};
   for (let i = 0; i < names.length; i += 40) {
     const chunk = names.slice(i, i + 40);
@@ -241,7 +242,7 @@ async function updateWiki() {
     await sleep(500);
   }
   if (Object.keys(out).length < 20) throw new Error("wiki: muy pocos brawlers (" + Object.keys(out).length + ")");
-  await writeJSON(fp, { at: new Date().toISOString(), src: "https://brawlstars.fandom.com", b: out });
+  await writeJSON(fp, { v: 2, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", b: out });
   return Object.keys(out).length;
 }
 
