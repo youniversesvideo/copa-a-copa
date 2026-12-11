@@ -205,7 +205,7 @@ async function main() {
 
   await writeJSON(join(DATA, "meta.json"), {
     updatedAt: new Date().toISOString(),
-    timezone: cfg.timezone, resetHour: cfg.resetHour, country: cfg.country,
+    timezone: cfg.timezone, resetHour: cfg.resetHour, country: cfg.country, api: cfg.api || null,
     players: players.map(p => ({ tag: p.tag?.startsWith("#") ? p.tag : "#" + p.tag, name: p.name, trophies: p.trophies, club: p.club || null })),
     error: errors.length ? errors.join(" · ") : null
   });

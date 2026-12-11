@@ -31,14 +31,17 @@
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button id="findBtn" class="rf" aria-label="Buscar jugador / Find player" title="Buscar jugador / Find player"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <button id="refresh" class="rf" aria-label="Actualizar / Refresh" title="Actualizar / Refresh"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span id="upd" class="upd"></span>
     </div>
   </div>
+  <form class="wrap findbar" id="findbar" hidden><input id="findTag2" placeholder="#TAG" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Tag"><button class="hot">OK</button><p class="err" role="alert"></p></form>
   <nav class="wrap tabs" id="tabs"></nav>
 </header>
 
 <div id="alert" class="wrap alert" hidden></div>
+<div id="viewing" class="wrap viewing" hidden></div>
 
 <main class="wrap">
   <section id="v-hoy" class="view"></section>

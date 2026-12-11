@@ -26,6 +26,11 @@ const I18N = {
   es: {
     tagline: "Metas, copas y prestigios", loading: "Cargando…", noData: "Sin datos todavía", player: "Jugador",
     tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", club: "Club", coleccion: "Colección", pros: "Pros", historial: "Historial", ajustes: "Ajustes" },
+    checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
+    viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
+    welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
+    tagNotFound: "No existe ningún jugador con ese tag. Revísalo en el perfil del juego.", needApi: "Para ver jugadores que no están en la web hay que activar el servidor en directo (ver la guía del repositorio).", enterTagFirst: "Escribe tu tag para empezar.",
+    clickNeedsApi: "Para abrir el perfil de cualquier miembro, activa el servidor en directo.",
     refresh: "Actualizar", refNew: "Datos nuevos cargados.", refSame: "Ya tienes lo último. GitHub descarga datos nuevos cada ~20 min (próxima en ~{n} min).",
     noClub: "No estás en ningún club.", clubSoon: "Los datos del club llegarán en la próxima actualización (~20 min).", clubTrophies: "copas del club", members: "Miembros", yourPos: "tu puesto", avgMember: "media por miembro",
     clubTopToday: "Hoy el que más sube es {n}: {v} copas.", sTrophies: "Por copas", sWeek: "Más subidos esta semana", sRole: "Por cargo", role: "Cargo", trophiesCap: "Copas", week: "semana",
@@ -91,6 +96,11 @@ const I18N = {
   en: {
     tagline: "Cup by Cup", loading: "Loading…", noData: "No data yet", player: "Player",
     tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", club: "Club", coleccion: "Collection", pros: "Pros", historial: "History", ajustes: "Settings" },
+    checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
+    viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
+    welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
+    tagNotFound: "No player has that tag. Check it on the in-game profile.", needApi: "To view players who aren't on the site, switch on the live server (see the repository guide).", enterTagFirst: "Type your tag to get started.",
+    clickNeedsApi: "Switch on the live server to open any member's profile.",
     refresh: "Refresh", refNew: "Fresh data loaded.", refSame: "You're up to date. GitHub fetches new data every ~20 min (next in ~{n} min).",
     noClub: "You're not in a club.", clubSoon: "Club data will arrive with the next update (~20 min).", clubTrophies: "club trophies", members: "Members", yourPos: "your rank", avgMember: "average per member",
     clubTopToday: "Today's top climber is {n}: {v} trophies.", sTrophies: "By trophies", sWeek: "Most gained this week", sRole: "By role", role: "Role", trophiesCap: "Trophies", week: "week",
@@ -162,7 +172,7 @@ let filter = "all", search = "", sortBy = "close", cmpTag = null, closeN = 6, bu
 const others = {};
 const DEFAULT_CHECK = ["d0", "d1", "d2", "d3", "d4"].map(id => ({ id }));
 const chkText = c => c.text || t("chk." + c.id);
-const myKey = () => "mc:" + (P?.tag || "x");
+const myKey = () => "mc:" + (cur() || P?.tag || "x");
 function loadMy() {
   my = { goals: {}, queue: [], checklist: DEFAULT_CHECK, done: {}, ...ls.get(myKey(), {}) };
   // las tareas por defecto guardadas por la versión anterior pasan a traducirse solas
@@ -206,6 +216,10 @@ function deltaToday(b) {
   return prev && hist.days[prev].b?.[b.id] != null ? b.trophies - hist.days[prev].b[b.id] : null;
 }
 
+// ───────── buscar jugador por tag ─────────
+const findBox = (welcome = false) => `<form class="box findf" id="findForm">${welcome ? `<button type="button" class="x" id="welcomeX" aria-label="${t("remove")}">✕</button>` : ""}<h3>${welcome ? t("welcomeT") : t("findT")}</h3><p class="muted small">${t("findHelp")}</p>
+  <div class="addrow"><input id="findTag" placeholder="#2VQRL22VL8" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${t("tag")}"><button class="pri">${t("see")}</button></div><p class="err" id="findErr" role="alert"></p></form>`;
+
 // ───────── vista: hoy ─────────
 function vHoy() {
   const tb = todayBattles(), wins = tb.filter(isWin).length, tc = tb.reduce((s, b) => s + (b.tc || 0), 0);
@@ -215,7 +229,7 @@ function vHoy() {
   const evs = active.map(r => ({ ...r, done: played.has(String(r.ev.id)) })).sort((a, b) => a.done - b.done);
   const done = new Set(my.done[dayKey()] || []);
   const left = my.checklist.filter(c => !done.has(c.id)).length;
-  return `<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}</p>
+  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}</p>
   <div class="stats">
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
     <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
@@ -399,20 +413,21 @@ async function loadOther(tag) {
   const id = encodeURIComponent(tag.replace("#", "")), dir = "data/" + id + "/";
   if (!(meta?.players || []).some(p => p.tag === tag)) { try { const pr = await getJSON("data/pros/" + id + ".json"); others[tag] = { name: clean(pr.name), battles: pr.battles || [] }; if (route() === "analisis") render(); return; } catch {} }
   try { const [p, b] = await Promise.all([getJSON(dir + "player.json"), getJSON(dir + "battles.json").catch(() => [])]); others[tag] = { name: p.name, battles: b }; }
-  catch { try { const pr = await getJSON("data/pros/" + id + ".json"); others[tag] = { name: pr.name, battles: pr.battles || [] }; } catch { others[tag] = { name: tag, battles: [] }; } }
+  catch { try { const pr = await getJSON("data/pros/" + id + ".json"); others[tag] = { name: clean(pr.name), battles: pr.battles || [] }; } catch { try { const L = await fetchLive(id); others[tag] = { name: clean(L.P.name), battles: L.battles }; } catch { others[tag] = { name: tag, battles: [] }; } } }
   if (route() === "analisis") render();
 }
 
 // ───────── datos extra (se cargan solo al abrir su pestaña) ─────────
 const D = {};
-async function need(key, path, fallback) {
+async function need(key, path, fallback, loader) {
   if (key in D) return D[key];
   D[key] = undefined;
-  try { D[key] = await getJSON(path); } catch { D[key] = fallback; }
+  try { D[key] = loader ? await loader() : await getJSON(path); } catch { D[key] = fallback; }
   render();
   return D[key];
 }
-const got = (key, path, fallback) => { if (!(key in D)) { need(key, path, fallback); return undefined; } return D[key]; };
+const got = (key, path, fallback, loader) => { if (!(key in D)) { need(key, path, fallback, loader); return undefined; } return D[key]; };
+const nameBtn = (tag, name) => `<button class="lnk" data-view="${esc(tag)}">${esc(clean(name))}</button>`;
 const loadingBox = () => `<div class="empty">${t("loading")}</div>`;
 const ROLES = { president: "rPres", vicePresident: "rVice", senior: "rSenior", member: "rMember" };
 
@@ -421,8 +436,8 @@ function vClub() {
   const ct = P.club?.tag;
   if (!ct) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("noClub")}</div>`;
   const id = ct.replace("#", "");
-  const c = got("club", "data/clubs/" + encodeURIComponent(id) + ".json", null);
-  const h = got("clubH", "data/clubs/" + encodeURIComponent(id) + "-history.json", { days: {} });
+  const c = got("club:" + id, null, null, async () => { try { return await getJSON("data/clubs/" + encodeURIComponent(id) + ".json"); } catch { if (API()) return slimApiClub(await apiGet("clubs/" + id)); throw 0; } });
+  const h = got("clubH:" + id, "data/clubs/" + encodeURIComponent(id) + "-history.json", { days: {} });
   if (c === undefined || h === undefined) return `<h2>${t("tabs.club")}</h2>` + loadingBox();
   if (!c) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("clubSoon")}</div>`;
   const days = Object.keys(h.days || {}).sort(), today = localKey(new Date());
@@ -432,6 +447,7 @@ function vClub() {
   const sortK = settings.clubSort || "tr";
   const shown = [...ms].sort((a, b) => sortK === "today" ? (b.dd ?? -1e9) - (a.dd ?? -1e9) : sortK === "week" ? (b.dw ?? -1e9) - (a.dw ?? -1e9) : sortK === "role" ? ["president", "vicePresident", "senior", "member"].indexOf(a.role) - ["president", "vicePresident", "senior", "member"].indexOf(b.role) : a.pos - b.pos);
   const me = ms.find(m => m.tag === P.tag);
+  const canOpen = !!API();
   const avgT = Math.round(ms.reduce((x, m) => x + m.trophies, 0) / Math.max(1, ms.length));
   const topToday = ms.filter(m => m.dd > 0).sort((a, b) => b.dd - a.dd)[0];
   const dcell = v => v == null ? "—" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${sign(v)}</span>`;
@@ -447,9 +463,9 @@ function vClub() {
   <div class="box"><div class="row"><h3 style="margin:0">${t("members")}</h3>
     <select id="clubSort" aria-label="${t("sort")}">${[["tr", "sTrophies"], ["today", "sToday"], ["week", "sWeek"], ["role", "sRole"]].map(([v, l]) => `<option value="${v}" ${v === sortK ? "selected" : ""}>${t(l)}</option>`).join("")}</select></div>
     <table class="tbl stack"><thead><tr><th>#</th><th>${t("player")}</th><th>${t("role")}</th><th class="n">${t("trophiesCap")}</th><th class="n">${t("today")}</th><th class="n">${t("week")}</th></tr></thead><tbody>
-    ${shown.map(m => `<tr class="${m.tag === P.tag ? "me" : ""}"><td>${m.pos}</td><td><b>${esc(clean(m.name))}</b></td><td>${t(ROLES[m.role] || "rMember")}</td><td class="n">${fmt(m.trophies)}</td><td class="n">${dcell(m.dd)}</td><td class="n">${dcell(m.dw)}</td></tr>`).join("")}
+    ${shown.map(m => `<tr class="${m.tag === P.tag ? "me" : ""}"><td>${m.pos}</td><td>${nameBtn(m.tag, m.name)}</td><td>${t(ROLES[m.role] || "rMember")}</td><td class="n">${fmt(m.trophies)}</td><td class="n">${dcell(m.dd)}</td><td class="n">${dcell(m.dw)}</td></tr>`).join("")}
     </tbody></table>
-    <p class="muted small">${t("clubNote")}${c.requiredTrophies ? " · " + t("required", { n: fmt(c.requiredTrophies) }) : ""}</p>
+    ${canOpen ? "" : `<p class="muted small">${t("clickNeedsApi")}</p>`}<p class="muted small">${t("clubNote")}${c.requiredTrophies ? " · " + t("required", { n: fmt(c.requiredTrophies) }) : ""}</p>
   </div>`;
 }
 
@@ -522,7 +538,7 @@ function vPros() {
   const modeSel = settings.proMode && sum?.byMode?.[settings.proMode] ? settings.proMode : "";
   const plist = modeSel ? sum.byMode[modeSel] : picks.slice(0, 12);
   return `<h2>${t("tabs.pros")}</h2>
-  ${fol.length ? `<div class="box" style="margin-bottom:20px"><h3>${t("following")}</h3><div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: tag }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3>${esc(clean(p.name))}</h3>${star(p)}</div>
+  ${fol.length ? `<div class="box" style="margin-bottom:20px"><h3>${t("following")}</h3><div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: tag }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3>${nameBtn(p.tag, p.name)}</h3>${star(p)}</div>
       <div class="meta"><span>${p.rank ? "#" + p.rank + " · " : ""}<b>${fmt(p.trophies)}</b> ${t("trophies")}</span><span>${esc(clean(p.club))}</span></div>
       ${s ? `<div class="meta"><span>${t("winRate")}: <b>${s.wr ?? "—"} %</b> · ${s.games} ${t("gamesN")}</span><span>${t("plays")}: <b>${esc(pretty(s.fav) || "—")}</b></span></div>` : `<p class="muted small">${t("noProBattles")}</p>`}
     </div>`; }).join("")}</div></div>` : ""}
@@ -531,7 +547,7 @@ function vPros() {
       <div class="tools"><input type="search" id="proq" placeholder="${esc(t("searchPro"))}" value="${esc(settings.proQ || "")}">
         ${q ? "" : `<div class="seg"><button class="chip" data-scope="global" aria-pressed="${scope !== "local"}">${t("global")}</button><button class="chip" data-scope="local" aria-pressed="${scope === "local"}">${esc(t("country", { c: cc }))}</button></div>`}</div>
       <table class="tbl"><thead><tr><th>#</th><th>${t("player")}</th><th class="n">${t("trophiesCap")}</th><th></th></tr></thead><tbody>
-      ${res.map(p => `<tr><td>${p.rank}</td><td><b>${esc(clean(p.name))}</b><br><small class="muted">${esc(clean(p.club))}</small></td><td class="n">${fmt(p.trophies)}</td><td class="n">${star(p)}</td></tr>`).join("") || `<tr><td colspan="4">${t("noMatch")}</td></tr>`}
+      ${res.map(p => `<tr><td>${p.rank}</td><td>${nameBtn(p.tag, p.name)}<br><small class="muted">${esc(clean(p.club))}</small></td><td class="n">${fmt(p.trophies)}</td><td class="n">${star(p)}</td></tr>`).join("") || `<tr><td colspan="4">${t("noMatch")}</td></tr>`}
       </tbody></table>
       <p class="muted small">${t("rankNote")}</p>
     </div>
@@ -603,14 +619,21 @@ function chrome() {
   $("player").setAttribute("aria-label", t("player"));
   if (meta?.error) { $("alert").hidden = false; $("alert").textContent = t("warn") + meta.error; }
   else if (meta?.demo) { $("alert").hidden = false; $("alert").textContent = t("demo"); }
-  if (meta?.updatedAt) { const m = Math.round((Date.now() - new Date(meta.updatedAt)) / 60000); $("upd").textContent = m < 1 ? t("updNow") : m < 60 ? t("updMin", { n: m }) : t("updH", { n: Math.round(m / 60) }); }
-  $("who").textContent = P ? `${P.name} · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + P.club.name : ""}` : meta?.players?.length ? t("loading") : t("noData");
+  if (!refreshing) { if (liveBusy) $("upd").textContent = t("checking"); else if (liveAt) $("upd").textContent = "● " + t("live"); else if (meta?.updatedAt) { const m = Math.round((Date.now() - new Date(meta.updatedAt)) / 60000); $("upd").textContent = m < 1 ? t("updNow") : m < 60 ? t("updMin", { n: m }) : t("updH", { n: Math.round(m / 60) }); } }
+  const vb = $("viewing");
+  if (viewTag) { vb.hidden = false; vb.innerHTML = `<span>${t("viewing", { n: esc(P ? clean(P.name) : viewTag) })}</span><span class="vbtn"><button id="useMe" class="hot">${t("useAsMine")}</button><button id="backMe">${t("backToMine")}</button></span>`; } else vb.hidden = true;
+  $("who").textContent = P ? `${clean(P.name)} · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + clean(P.club.name) : ""}` : cur() ? t("loading") : t("noData");
+  $("player").hidden = !!viewTag || (meta?.players || []).length < 2;
 }
 function render() {
   const v = route();
   chrome();
   for (const k in VIEWS) { const el = $("v-" + k); el.hidden = k !== v; if (k !== v) el.innerHTML = ""; }
-  if (!P) { $("v-" + v).innerHTML = `<div class="empty">${meta?.error ? esc(meta.error) : t("empty")}</div>`; return; }
+  if (!P) {
+    const msg = liveErr === "notfound" ? t("tagNotFound") : liveErr === "noapi" ? t("needApi") : liveErr === "neterr" ? t("liveFail") : liveBusy ? t("loading") : meta?.error ? esc(meta.error) : !cur() ? t("enterTagFirst") : t("empty");
+    $("v-" + v).innerHTML = (v === "ajustes" ? VIEWS.ajustes() : "") + `<div class="empty">${msg}</div>` + (!viewTag && !cur() ? findBox() : "");
+    return;
+  }
   $("v-" + v).innerHTML = VIEWS[v]();
   chartObs.disconnect();
   if (v === "historial" && $("chart")) chartObs.observe($("chart"));
@@ -629,6 +652,11 @@ document.addEventListener("click", e => {
   if (d.cdel) { const c = [...(my.coll || DEFAULT_COLL)]; c.splice(+d.cdel, 1); my.coll = c; saveMy(); render(); return; }
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
+  if (d.view) { viewPlayer(d.view); return; }
+  if (b.id === "backMe") { viewTag = null; P = null; loadPlayer(); return; }
+  if (b.id === "useMe") { settings.player = viewTag; settings.ownTag = !isTracked(viewTag); viewTag = null; settings.welcomed = true; saveSettings(); toast("✓ " + t("nowMine"), "ok"); loadPlayer(); return; }
+  if (b.id === "welcomeX") { settings.welcomed = true; saveSettings(); render(); return; }
+  if (b.id === "findBtn") { const f = $("findbar"); f.hidden = !f.hidden; if (!f.hidden) $("findTag2").focus(); return; }
   if (d.q) { const id = String(d.q); my.queue = my.queue.includes(id) ? my.queue.filter(x => x !== id) : [...my.queue, id]; saveMy(); render(); return; }
   if (d.up) { const i = my.queue.indexOf(String(d.up)); if (i > 0) { [my.queue[i - 1], my.queue[i]] = [my.queue[i], my.queue[i - 1]]; saveMy(); render(); } return; }
   if (d.delchk) { my.checklist = my.checklist.filter(c => c.id !== d.delchk); saveMy(); render(); return; }
@@ -646,7 +674,7 @@ document.addEventListener("change", e => {
   else if (el.id === "sort") { sortBy = el.value; render(); }
   else if (el.id === "rh") { settings.resetHour = +el.value; saveSettings(); }
   else if (el.id === "avgset") { const v = +el.value; settings.avg = v > 0 ? v : null; saveSettings(); }
-  else if (el.id === "player") { settings.player = el.value; saveSettings(); loadPlayer(); }
+  else if (el.id === "player") { settings.player = el.value; settings.ownTag = false; viewTag = null; saveSettings(); loadPlayer(); }
   else if (el.id === "cmpSel") { cmpTag = el.value; render(); }
   else if (el.id === "clubSort") { settings.clubSort = el.value; saveSettings(); render(); }
   else if (el.id === "proMode") { settings.proMode = el.value; saveSettings(); render(); }
@@ -654,41 +682,121 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("input", e => { if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
+  if (e.target.id === "findForm" || e.target.id === "findbar") {
+    e.preventDefault();
+    const inp = e.target.querySelector("input"), err = e.target.querySelector(".err");
+    const id = normTag(inp.value);
+    if (!TAG_RE.test(id)) { err.textContent = t("badTag"); inp.focus(); return; }
+    err.textContent = "";
+    if (!settings.player) { settings.player = "#" + id; settings.ownTag = true; saveSettings(); }
+    settings.welcomed = true; saveSettings();
+    $("findbar").hidden = true;
+    viewPlayer(id);
+    return;
+  }
   if (e.target.id === "addcoll") { e.preventDefault(); const v = $("colltxt").value.trim(); if (!v) return; my.coll = [...(my.coll || DEFAULT_COLL), { id: "u" + Date.now(), text: v, have: 0, total: 0 }]; saveMy(); render(); return; }
   if (e.target.id !== "addchk") return;
   e.preventDefault(); const v = $("chktxt").value.trim(); if (!v) return;
   my.checklist = [...my.checklist, { id: "u" + Date.now(), text: v }]; saveMy(); render();
 });
 
+// ───────── datos en directo (servidor opcional en Cloudflare) ─────────
+const TAG_RE = /^[0289PYLQGRJCUV]{3,14}$/;
+const normTag = x => String(x || "").trim().toUpperCase().replace(/^#/, "").replace(/O/g, "0").replace(/\s+/g, "");
+const API = () => String(meta?.api || "").replace(/\/+$/, "");
+async function apiGet(path) {
+  const r = await fetch(API() + "/" + path, { cache: "no-store" });
+  if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+const itemNames = a => (a || []).map(x => x?.name).filter(Boolean);
+function slimApiPlayer(p) {
+  return { tag: p.tag, name: p.name, trophies: p.trophies, highestTrophies: p.highestTrophies, expLevel: p.expLevel,
+    club: p.club?.name ? { tag: p.club.tag, name: p.club.name } : null,
+    brawlers: (p.brawlers || []).map(b => ({ id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies, gadgets: itemNames(b.gadgets), starPowers: itemNames(b.starPowers), gears: itemNames(b.gears), hyperCharges: b.hyperCharges ? itemNames(b.hyperCharges) : null })) };
+}
+function slimApiBattle(b, tag) {
+  const all = [...(b.battle?.players || []), ...((b.battle?.teams || []).flat())];
+  const me = all.find(x => x.tag === "#" + tag), br = me?.brawler || me?.brawlers?.[0];
+  return { t: b.battleTime, ev: { id: b.event?.id ?? null, mode: b.event?.mode || b.battle?.mode || null, map: b.event?.map || null }, mode: b.battle?.mode || b.event?.mode || null, type: b.battle?.type || null, result: b.battle?.result || null, rank: b.battle?.rank ?? null, tc: b.battle?.trophyChange ?? null, br: br ? { id: br.id, name: br.name, tr: br.trophies ?? null } : null };
+}
+const slimApiClub = c => ({ tag: c.tag, name: c.name, description: c.description || "", type: c.type || null, trophies: c.trophies, requiredTrophies: c.requiredTrophies ?? null, members: (c.members || []).map(m => ({ tag: m.tag, name: m.name, role: m.role, trophies: m.trophies })) });
+function mergeB(a, b) { const m = new Map(); for (const x of [...a, ...b]) if (x?.t) m.set(x.t, x); const cut = Date.now() - 21 * 864e5; return [...m.values()].filter(x => parseBT(x.t).getTime() >= cut).sort((x, y) => y.t.localeCompare(x.t)); }
+async function fetchLive(id) {
+  const [pl, log] = await Promise.all([apiGet("players/" + id), apiGet("players/" + id + "/battlelog").catch(() => ({ items: [] }))]);
+  return { P: slimApiPlayer(pl), battles: (log.items || []).map(b => slimApiBattle(b, id)) };
+}
+
 // ───────── carga de datos ─────────
+let viewTag = null, liveAt = null, liveErr = null, liveBusy = false;
+const cur = () => viewTag || settings.player;
+const isTracked = tag => (meta?.players || []).some(p => p.tag === tag);
 async function loadPlayer() {
-  const dir = "data/" + encodeURIComponent(settings.player.replace("#", "")) + "/";
-  try { [P, battles, hist] = await Promise.all([getJSON(dir + "player.json"), getJSON(dir + "battles.json").catch(() => []), getJSON(dir + "history.json").catch(() => ({ days: {} }))]); }
-  catch { P = null; }
+  const tag = cur(); if (!tag) { render(); return; }
+  const id = tag.replace("#", ""), tracked = isTracked(tag);
+  liveAt = null; liveErr = null; cmpTag = null; closeN = 6; bulkMsg = "";
+  for (const k of Object.keys(D)) if (k.startsWith("club")) delete D[k];
+  if (tracked) {
+    const dir = "data/" + encodeURIComponent(id) + "/";
+    try { [P, battles, hist] = await Promise.all([getJSON(dir + "player.json"), getJSON(dir + "battles.json").catch(() => []), getJSON(dir + "history.json").catch(() => ({ days: {} }))]); }
+    catch { P = null; }
+  } else {
+    P = ls.get("mc:p:" + id, null); battles = ls.get("mc:b:" + id, []); hist = ls.get("mc:h:" + id, { days: {} });
+  }
+  loadMy(); render();
+  if (!API()) { if (!tracked) liveErr = "noapi"; render(); return; }
+  liveBusy = true; chrome();
+  try {
+    const L = await fetchLive(id);
+    P = L.P; battles = mergeB(battles, L.battles);
+    hist = { days: { ...hist.days, [localKey(new Date())]: { total: P.trophies, b: Object.fromEntries(P.brawlers.map(b => [b.id, b.trophies])) } } };
+    if (!tracked) { ls.set("mc:p:" + id, P); ls.set("mc:b:" + id, battles); const k = Object.keys(hist.days).sort().slice(-120); ls.set("mc:h:" + id, { days: Object.fromEntries(k.map(d => [d, hist.days[d]])) }); }
+    liveAt = Date.now();
+  } catch (e) { liveErr = e.status === 404 ? "notfound" : "neterr"; }
+  liveBusy = false;
   loadMy();
-  if (P) { my.queue = my.queue.filter(id => { const b = byId(id); return b && b.trophies < target(b); }); saveMy(); }
+  if (P && !viewTag) { my.queue = my.queue.filter(x => { const b = byId(x); return b && b.trophies < target(b); }); saveMy(); }
   render();
+}
+function viewPlayer(raw) {
+  const id = normTag(raw);
+  if (!TAG_RE.test(id)) return false;
+  const tag = "#" + id;
+  viewTag = tag === settings.player ? null : tag;
+  P = null; battles = []; hist = { days: {} };
+  if (route() === "ajustes" || route() === "pros") location.hash = "#hoy";
+  window.scrollTo(0, 0);
+  loadPlayer();
+  return true;
 }
 let refreshing = false;
 async function refresh() {
   if (refreshing) return; refreshing = true;
-  const btn = $("refresh"); btn.classList.add("spin");
-  const before = meta?.updatedAt;
+  const btn = $("refresh"), t0 = Date.now(), before = meta?.updatedAt;
+  btn.classList.add("spin"); btn.disabled = true;
+  $("upd").textContent = t("checking"); $("upd").classList.add("busy");
+  document.body.classList.add("loading");
   for (const k in D) delete D[k];
   for (const k in others) delete others[k];
   await init();
-  btn.classList.remove("spin"); refreshing = false;
-  const next = meta?.updatedAt ? Math.max(1, Math.round((new Date(meta.updatedAt).getTime() + 20 * 60e3 - Date.now()) / 60000)) : null;
-  toast(meta?.updatedAt && meta.updatedAt !== before ? t("refNew") : t("refSame", { n: next ?? 20 }));
+  const wait = 900 - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+  btn.classList.remove("spin"); btn.disabled = false; $("upd").classList.remove("busy"); document.body.classList.remove("loading");
+  refreshing = false; chrome();
+  const next = meta?.updatedAt ? Math.max(1, Math.round((new Date(meta.updatedAt).getTime() + 20 * 60e3 - Date.now()) / 60000)) : 20;
+  if (liveAt) toast("✓ " + t("refLive"), "ok");
+  else if (liveErr === "neterr") toast(t("liveFail"), "bad");
+  else toast(meta?.updatedAt !== before ? "✓ " + t("refNew") : "✓ " + t("refSame", { n: next }), "ok");
+  $("upd").classList.add("flash"); setTimeout(() => $("upd").classList.remove("flash"), 1600);
 }
-function toast(msg) { const el = $("toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 4500); }
+function toast(msg, kind = "") { const el = $("toast"); el.textContent = msg; el.className = "toast " + kind; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 5000); }
 async function init() {
   chrome();
   try { meta = await getJSON("data/meta.json"); } catch { meta = null; }
   try { rotation = await getJSON("data/rotation.json"); } catch { rotation = []; }
   const players = meta?.players || [];
-  if (!players.length) { render(); return; }
-  if (!players.some(p => p.tag === settings.player)) settings.player = players[0].tag;
+  const urlTag = new URLSearchParams(location.search).get("tag");
+  if (urlTag && !init.urlDone) { init.urlDone = true; const id = normTag(urlTag); if (TAG_RE.test(id)) { if (!settings.player) settings.player = "#" + id; else if ("#" + id !== settings.player) viewTag = "#" + id; } }
+  if (!settings.player || (!players.some(p => p.tag === settings.player) && !settings.ownTag)) settings.player = players[0]?.tag || settings.player;
   const sel = $("player");
   if (players.length > 1) { sel.hidden = false; sel.innerHTML = players.map(p => `<option value="${esc(p.tag)}" ${p.tag === settings.player ? "selected" : ""}>${esc(p.name)}</option>`).join(""); }
   await loadPlayer();

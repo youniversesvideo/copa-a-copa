@@ -135,6 +135,34 @@ A partir de aquí se actualiza sola cada ~20 minutos.
 | La acción programada dejó de ejecutarse | GitHub pausa las tareas programadas de repositorios públicos sin actividad durante 60 días. Los commits automáticos suelen contar como actividad, pero si ves el aviso, entra en Actions y pulsa **Enable workflow**. |
 | Un cambio no se ve en el móvil | Cierra y vuelve a abrir la app: la web guarda una copia para funcionar sin conexión. |
 
+---
+
+## Servidor en directo (opcional, gratis): ver a cualquier jugador
+
+GitHub Pages solo sirve archivos, así que por sí sola la web solo muestra a los jugadores de `config.json`. Con este pequeño servidor gratuito de Cloudflare, la web puede además:
+
+- Abrir el perfil de **cualquier miembro de tu club** o **cualquier jugador del ranking** al pulsar su nombre.
+- Dejar que **cualquiera escriba su tag** (lupa 🔍 de arriba o cuadro de bienvenida) y vea sus datos. Sus metas, historial y partidas se guardan en su propio dispositivo.
+- Que el botón **↻ Actualizar** traiga tus datos **al momento**, sin esperar los 20 minutos.
+- Compartir enlaces del tipo `https://TU_USUARIO.github.io/copa-a-copa/?tag=%232VQRL22VL8`.
+
+### Pasos (unos 5 minutos)
+
+1. Crea una cuenta gratis en **https://dash.cloudflare.com/sign-up** y verifica tu correo.
+2. En el panel: menú izquierdo **Compute (Workers)** → **Workers & Pages** → **Create** → **Create Worker** (plantilla «Hello World»).
+3. Nombre: `copa-a-copa-api` → **Deploy**.
+4. Pulsa **Edit code**, borra todo el código y pega el contenido de [`worker/worker.js`](worker/worker.js). Pulsa **Deploy**.
+5. Vuelve al worker → **Settings** → **Variables and Secrets** → **Add** → tipo **Secret**, nombre `BS_API_KEY`, valor: el mismo token de la API que pusiste en GitHub → **Deploy**.
+6. Copia la dirección del worker (algo como `https://copa-a-copa-api.TU-NOMBRE.workers.dev`) y pégala en `config.json`:
+   ```json
+   "api": "https://copa-a-copa-api.TU-NOMBRE.workers.dev"
+   ```
+7. Guarda (commit). En 1–2 minutos la web dirá **● En directo** arriba a la derecha.
+
+Comprobación rápida: abre `https://copa-a-copa-api.TU-NOMBRE.workers.dev/players/2VQRL22VL8` en el navegador; debe salir un texto JSON con tu perfil.
+
+**Límites:** el plan gratuito de Cloudflare permite 100.000 peticiones al día, y el servidor guarda cada respuesta 1 minuto para ahorrar. Si usas otro dominio para la web, añádelo a `ALLOWED` al principio de `worker/worker.js`.
+
 ## Coste
 
 0 €. Repositorio público + GitHub Pages + GitHub Actions es gratis. El proxy de RoyaleAPI también es gratuito, pero es un servicio de terceros: si algún día dejara de funcionar, la alternativa es un servidor pequeño con IP fija (te lo puedo preparar).
