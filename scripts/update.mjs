@@ -120,6 +120,9 @@ async function updatePlayer(rawTag, cfg) {
   const tag = normTag(rawTag);
   const dir = join(DATA, tag);
   const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
+  // Si Supercell cambia el formato de la API, mejor fallar claro (salta el aviso por issue) que publicar datos rotos
+  if (!Array.isArray(player?.brawlers) || typeof player?.trophies !== "number" || !Array.isArray(log?.items) || log.items.some(b => !b.battleTime || !b.battle))
+    throw new Error("La API ha cambiado de formato (perfil o partidas sin los campos esperados)");
   SEEDS.push([tag, log.items, true]);
   const sp = slimPlayer(player);
   await writeJSON(join(dir, "player.json"), sp);
@@ -137,6 +140,48 @@ async function updatePlayer(rawTag, cfg) {
   await writeJSON(join(dir, "history.json"), hist);
 
   return { tag: "#" + tag, name: sp.name, trophies: sp.trophies, club: sp.club?.tag || null };
+}
+
+// "Guardar mi historial": jugadores que lo han pedido desde la web (lista en el worker, KV FOLLOW).
+// Cada pasada se guardan sus últimas partidas y una vez al día su perfil, como con los tags de config.json.
+// Quien se da de baja o pasa 30 días sin entrar sale de la lista y sus datos se borran en la siguiente pasada.
+async function updateFollowed(cfg) {
+  if (!cfg.api || !KEY) return "sin worker";
+  const { createHash } = await import("node:crypto");
+  const { rm, readdir } = await import("node:fs/promises");
+  const res = await fetch(cfg.api.replace(/\/$/, "") + "/follow", { headers: { "X-Key": createHash("sha256").update(KEY).digest("hex") } });
+  if (res.status === 501 || res.status === 404) return res.status === 501 ? "sin KV" : "worker sin actualizar";
+  if (!res.ok) throw new Error("lista de seguidos: HTTP " + res.status);
+  const own = new Set((cfg.tags || []).map(normTag));
+  const list = [...new Set(((await res.json()).tags || []).map(normTag))].filter(t => /^[0289PYLQGRJCUV]{3,14}$/.test(t) && !own.has(t)).slice(0, cfg.followMax || 500);
+  const UD = join(DATA, "u"), keep = new Set(list);
+  let removed = 0;
+  for (const d of await readdir(UD).catch(() => [])) if (!keep.has(d)) { await rm(join(UD, d), { recursive: true, force: true }); removed++; }
+  const today = dayIn(new Date(), cfg.timezone);
+  let ok = 0, fail = 0, i = 0;
+  const work = async () => {
+    while (i < list.length) {
+      const tag = list[i++], dir = join(UD, tag);
+      try {
+        const log = await api(`/players/${enc(tag)}/battlelog`);
+        SEEDS.push([tag, log.items, true]);
+        const old = await readJSON(join(dir, "battles.json"), []);
+        await writeJSON(join(dir, "battles.json"), mergeBattles(old, log.items, tag, cfg.battleDays).slice(0, 1000));
+        const hist = await readJSON(join(dir, "history.json"), { days: {}, since: today });
+        if (!hist.days[today]) {
+          const sp = slimPlayer(await api(`/players/${enc(tag)}`));
+          hist.days[today] = { total: sp.trophies, b: Object.fromEntries(sp.brawlers.map(b => [b.id, b.trophies])) };
+          const k = Object.keys(hist.days).sort().slice(-cfg.historyDays);
+          hist.days = Object.fromEntries(k.map(d => [d, hist.days[d]]));
+        }
+        hist.since = hist.since || today;
+        await writeJSON(join(dir, "history.json"), hist);
+        ok++;
+      } catch (e) { fail++; if (/HTTP 404/.test(e.message)) await rm(dir, { recursive: true, force: true }); }
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, work));
+  return { followed: list.length, ok, fail, removed };
 }
 
 // Club: miembros y su historial diario de copas.
@@ -829,6 +874,8 @@ async function main() {
     const list = (Array.isArray(rot) ? rot : rot.items || []).map(r => ({ start: r.startTime, end: r.endTime, slot: r.slotId, ev: { id: r.event?.id, mode: r.event?.mode, map: r.event?.map } }));
     await writeJSON(join(DATA, "rotation.json"), list);
   } catch (e) { console.error("✗ rotación", e.message); errors.push("rotación: " + e.message); }
+  try { const f = await updateFollowed(cfg); console.log("✓ historial guardado de visitantes", JSON.stringify(f)); if (typeof f === "object") { mark("follow", !f.fail || f.ok > 0, f.fail && !f.ok ? "fallan todas" : undefined); STATUS.follow.info = f; } }
+  catch (e) { console.error("✗ seguidos", e.message); mark("follow", false, e.message); }
   try { await updateCatalogue(); } catch (e) { console.error("✗ catálogo", e.message); }
   try { await updateMaps(); console.log("✓ mapas"); } catch (e) { console.error("✗ mapas", e.message); }
   const pr = await updatePros(cfg).catch(e => { console.error("✗ pros", e.message); mark("pros", false, e.message); return "error"; });

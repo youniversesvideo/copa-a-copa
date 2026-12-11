@@ -178,6 +178,18 @@ La web se mantiene casi sola. Esto es lo que conviene saber si un día algo fall
 | Alerta de «Brawl Stars Wiki» o «BrawlAPI» | Cambió el formato de esas webs | No es urgente: la web sigue con los últimos datos guardados. Hay que adaptar `scripts/update.mjs` |
 | El rastreo baja mucho | La API está limitando peticiones | Se ajusta solo (baja a la mitad); si persiste, baja `crawlMax` en `config.json` |
 | Un jugador pide no ser rastreado | Privacidad | Añade su tag a `crawlExclude` en `config.json` |
+| Alerta «La API ha cambiado de formato» | Supercell cambió los datos que devuelve | La web sigue con lo último guardado. Hay que adaptar `slimPlayer`/`slimBattle` en `scripts/update.mjs` |
+| Alerta de «Guardar historial» | Falta el espacio KV en el worker o la clave no coincide | Revisa el apartado *Guardar historial* de abajo |
+
+**La actualización no se pausa sola:** GitHub pausa los workflows programados tras 60 días sin actividad. El propio workflow se reactiva una vez por semana para que eso no pase.
+
+**Guardar historial (opcional, recomendado).** El juego solo da las 25 últimas partidas de cada jugador. Con esto, cualquier visitante puede pulsar «Guardar tu historial» y la actualización automática le guarda las partidas cada 20 minutos. Se activa una vez en Cloudflare:
+
+1. Cloudflare → *Storage & Databases → KV* → **Create** → nombre `copa-a-copa-follow`.
+2. Workers → tu worker → **Edit code** → pega el contenido de `worker/worker.js` → **Deploy**.
+3. Workers → tu worker → *Settings → Bindings* → **Add → KV namespace** → nombre de la variable `FOLLOW`, espacio `copa-a-copa-follow` → **Deploy**.
+
+No hace falta ninguna clave nueva: la lista solo se entrega a quien firme con la misma `BS_API_KEY` que ya tienen GitHub y Cloudflare. Mientras no esté hecho, el botón simplemente no aparece. Límites: hasta `followMax` jugadores (500 por defecto en `config.json`) y 1.000 partidas por jugador; quien se da de baja o pasa 30 días sin entrar se borra solo.
 
 **Para que otra persona pueda ayudarte:** en *Settings → Collaborators* del repositorio puedes invitar a alguien de confianza. Podrá arreglar código y lanzar actualizaciones, pero **no verá tus secretos** (la clave de la API). Si un día lo deja otra persona, solo tiene que crear su propia clave y guardarla como secreto (Paso 1 y Paso 4).
 

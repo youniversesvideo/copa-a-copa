@@ -162,8 +162,8 @@ setTimeout(checkVersion, 20e3);
 
 
 // ───────── estado de las fuentes ─────────
-const SRC = { api: "API oficial de Brawl Stars (vía RoyaleAPI)", pros: "Rankings y partidas de pros", crawl: "Rastreo de partidas (comunidad)", brawlapi: "BrawlAPI (mapas y modos)", wiki: "Brawl Stars Wiki (estadísticas y textos)", cdn: "Imágenes (Brawlify, con copia local)" };
-const SRC_EN = { api: "Official Brawl Stars API (via RoyaleAPI)", pros: "Pro rankings and matches", crawl: "Match crawl (community)", brawlapi: "BrawlAPI (maps and modes)", wiki: "Brawl Stars Wiki (stats and texts)", cdn: "Images (Brawlify, with local copy)" };
+const SRC = { api: "API oficial de Brawl Stars (vía RoyaleAPI)", pros: "Rankings y partidas de pros", crawl: "Rastreo de partidas (comunidad)", brawlapi: "BrawlAPI (mapas y modos)", wiki: "Brawl Stars Wiki (estadísticas y textos)", cdn: "Imágenes (Brawlify, con copia local)", patch: "Parche (Brawl Stars Wiki)", follow: "Historial guardado de jugadores" };
+const SRC_EN = { api: "Official Brawl Stars API (via RoyaleAPI)", pros: "Pro rankings and matches", crawl: "Match crawl (community)", brawlapi: "BrawlAPI (maps and modes)", wiki: "Brawl Stars Wiki (stats and texts)", cdn: "Images (Brawlify, with local copy)", patch: "Patch notes (Brawl Stars Wiki)", follow: "Saved player history" };
 function statusBox() {
   const st = got("status", "data/status.json", {});
   if (st === undefined) return "";

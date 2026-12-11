@@ -20,7 +20,7 @@ function vHoy() {
   const mapsInfo = got("maps", "data/maps.json", {}) || {};
   const updM = meta?.updatedAt ? Math.round((Date.now() - new Date(meta.updatedAt)) / 60000) : null;
   const evN = settings.evN || 5, unplayed = evs.filter(e => !e.done).length;
-  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<div class="row" style="align-items:center"><h2 style="margin:0">${t("tabs.hoy")}</h2><button class="howbtn${settings.howSeen ? "" : " new"}" id="howBtn">${settings.howSeen ? "?" : ui("hello", 18) + " " + t("howShort")}</button></div><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}${liveAt ? " · ● " + t("live") : updM != null ? " · " + (updM < 1 ? t("updNow") : updM < 60 ? t("updMin", { n: updM }) : t("updH", { n: Math.round(updM / 60) })) : ""}</p>
+  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}${staleBox()}${followBox()}<div class="row" style="align-items:center"><h2 style="margin:0">${t("tabs.hoy")}</h2><button class="howbtn${settings.howSeen ? "" : " new"}" id="howBtn">${settings.howSeen ? "?" : ui("hello", 18) + " " + t("howShort")}</button></div><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}${liveAt ? " · ● " + t("live") : updM != null ? " · " + (updM < 1 ? t("updNow") : updM < 60 ? t("updMin", { n: updM }) : t("updH", { n: Math.round(updM / 60) })) : ""}</p>
   <div class="stats">
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
     <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
@@ -311,6 +311,18 @@ function rivalsBox(sel) {
   </div>`;
 }
 
+// "Guardar mi historial" (solo para tu propio tag cuando no está en config.json)
+function followBox(full = false) {
+  if (!window.FOLLOW_OK || !ownUntracked()) return "";
+  if (settings.follow === cur()) return full ? `<div class="box follow on"><h3>${ui("record", 22)} ${t("followIsOn")}</h3><p class="muted small">${t("followIsOnTxt")}${savedSince && savedSince !== "?" ? " " + t("followSince", { d: esc(savedSince) }) + "." : ""} ${t("followPriv", { d: window.FOLLOW_DAYS || 30 })}</p><button id="followOff">${t("followOff")}</button></div>` : "";
+  if (settings.followNo && !full) return "";
+  return `<div class="box follow"><h3>${ui("record", 22)} ${t("followT")}</h3><p>${t("followTxt")}</p><p class="muted small">${t("followPriv", { d: window.FOLLOW_DAYS || 30 })}</p><div class="row" style="justify-content:flex-start;gap:8px"><button class="pri" id="followOn">${t("followOn")}</button>${full ? "" : `<button id="followLater">${t("followLater")}</button>`}</div></div>`;
+}
+function staleBox() {
+  if (!meta?.updatedAt) return "";
+  const h = Math.floor((Date.now() - new Date(meta.updatedAt)) / 36e5);
+  return h >= 4 ? `<div class="box stale"><b>${t("staleT", { h })}</b><p class="muted small">${t("staleTxt")}</p></div>` : "";
+}
 function vAnalisis() {
   const noBots = settings.noBots === true;
   const all = noBots ? battles.filter(b => b.lo && !b.bot?.[0] && !b.bot?.[1]) : battles, sel = inPeriod(all);
@@ -411,7 +423,9 @@ function vAnalisis() {
       </tbody></table></div></div>`;
     }
   }
-  return head + botRow + `
+  const fewN = battles.length, fewOn = settings.follow === cur();
+  const few = fewN < 60 && ownUntracked() ? `<p class="note">${t("fewGames", { n: fewN })} ${fewOn ? t("fewGamesOn") : window.FOLLOW_OK ? t("fewGamesCta") + ` <button class="chip" id="followOn">${t("followOn")}</button>` : ""}</p>` : "";
+  return head + few + botRow + `
   <div class="stats">
     <div class="st hl"><b>${s.wr} %</b><span>${t("winRate")}</span></div>
     <div class="st"><b class="${s.tc > 0 ? "up" : s.tc < 0 ? "down" : ""}">${sign1(s.tc)}</b><span>${t("avgTc")}</span></div>
@@ -758,6 +772,7 @@ function vAjustes() {
   const a = sdAvg();
   const mine = settings.player, mineName = !viewTag && P ? clean(P.name) : ((meta?.players || []).find(p => p.tag === mine)?.name || "");
   return `<h2>${t("settings")}</h2><div class="form">
+    ${followBox(true)}
     ${statusBox()}
     <div class="box"><h3>${t("langT")}</h3><div class="lang lang2" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="${L() === "es"}">Español</button><button data-lang="en" aria-pressed="${L() === "en"}">English</button></div></div>
     <form class="box myprof" id="myProfForm"><h3>${t("myProfile")}</h3>

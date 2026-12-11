@@ -8,6 +8,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: write
   contents: write
   issues: write
   pages: write
@@ -42,6 +43,16 @@ jobs:
         env:
           BS_API_KEY: ${{ secrets.BS_API_KEY }}
           FORCE_PROS: ${{ github.event_name != 'schedule' && '1' || '' }}
+
+      - name: Evitar que GitHub pause la actualización automática
+        # GitHub pausa los workflows programados tras 60 días sin actividad en el repositorio.
+        # Reactivarlo una vez por semana reinicia esa cuenta, así nunca se para solo.
+        if: always() && github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(date -u +%u%H)" = "100" ]; then gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable" && echo "reactivado"; fi
 
       - name: Avisar si una fuente lleva horas fallando
         if: always()

@@ -35,6 +35,7 @@ function paintChrome() {
   const vb = $("viewing");
   if (viewTag) { vb.hidden = false; vb.innerHTML = `<span>${t("viewing", { n: esc(P ? clean(P.name) : viewTag) })}</span><span class="vbtn">${favBtn(viewTag, P ? P.name : viewTag, true)}<button id="useMe" class="hot">${t("useAsMine")}</button><button id="backMe">${t("backToMine")}</button></span>`; } else vb.hidden = true;
   $("who").textContent = P ? clean(P.name) : cur() ? t("loading") : t("noData");
+  $("who").dataset.demo = P && !viewTag && !settings.ownTag && !settings.welcomed ? t("demoTag") : "";
   $("whoRest").innerHTML = P ? ` · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + clubLink(P.club, esc(clean(P.club.name))) : ""}` : "";
   $("player").hidden = !!viewTag || (meta?.players || []).length < 2;
 }
@@ -97,6 +98,12 @@ document.addEventListener("click", e => {
   if (d.view) { viewPlayer(d.view); return; }
   if (b.id === "backMe") { viewTag = null; P = null; history.replaceState(null, "", location.pathname + location.hash); loadPlayer(); return; }
   if (b.id === "useMe") { history.replaceState(null, "", location.pathname + location.hash); settings.player = viewTag; settings.ownTag = !isTracked(viewTag); viewTag = null; settings.welcomed = true; saveSettings(); toast("✓ " + t("nowMine"), "ok"); loadPlayer(); return; }
+  if (b.id === "followOn" || b.id === "followOff") {
+    const on = b.id === "followOn"; b.disabled = true;
+    followReq(on ? "POST" : "DELETE").then(() => { settings.follow = on ? cur() : null; settings.followNo = false; saveSettings(); toast("✓ " + t(on ? "followDone" : "followRemoved"), "ok"); render(); }, () => { b.disabled = false; toast(t("followErr"), "bad"); });
+    return;
+  }
+  if (b.id === "followLater") { settings.followNo = true; saveSettings(); render(); return; }
   if (b.id === "welcomeX") { settings.welcomed = true; saveSettings(); render(); return; }
   if (b.id === "findBtn") { const f = $("findbar"); f.hidden = !f.hidden; if (!f.hidden) $("findTag2").focus(); return; }
   if (d.q) { const id = String(d.q); my.queue = my.queue.includes(id) ? my.queue.filter(x => x !== id) : [...my.queue, id]; saveMy(); render(); return; }
@@ -130,9 +137,9 @@ document.addEventListener("change", e => {
 document.addEventListener("toggle", e => { const g = e.target.closest?.("details[data-guide]"); if (g && g.open) { settings.guide = g.dataset.guide; saveSettings(); } }, true);
 document.addEventListener("input", e => { if (e.target.id === "mapq") { settings.mapQ = e.target.value; settings.mapAllN = 48; const pos = e.target.selectionStart; render(); const q = $("mapq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
-  if (e.target.id === "myProfForm") {
+  if (e.target.id === "myProfForm" || (e.target.id === "findForm" && e.target.dataset.welcome)) {
     e.preventDefault();
-    const inp = $("myTagIn"), err = e.target.querySelector(".err"), id = normTag(inp.value);
+    const inp = e.target.querySelector("input"), err = e.target.querySelector(".err"), id = normTag(inp.value);
     if (!TAG_RE.test(id)) { err.textContent = t("badTag"); inp.focus(); return; }
     settings.player = "#" + id; settings.ownTag = !isTracked("#" + id); settings.welcomed = true; viewTag = null; saveSettings();
     history.replaceState(null, "", location.pathname + "#hoy");
@@ -204,20 +211,34 @@ function slimApiBattle(b, tag) {
   return { t: b.battleTime, ev: { id: b.event?.id ?? null, mode: b.event?.mode || b.battle?.mode || null, map: b.event?.map || null }, mode: b.battle?.mode || b.event?.mode || null, type: b.battle?.type || null, result: b.battle?.result || null, rank: b.battle?.rank ?? null, tc: b.battle?.trophyChange ?? null, br: br ? { id: br.id, name: br.name, tr: br.trophies ?? null } : null, ...lobbyOf(b, "#" + tag) };
 }
 const slimApiClub = c => ({ tag: c.tag, name: c.name, badge: c.badgeId ?? null, description: c.description || "", type: c.type || null, trophies: c.trophies, requiredTrophies: c.requiredTrophies ?? null, members: (c.members || []).map(m => ({ tag: m.tag, name: m.name, role: m.role, trophies: m.trophies, icon: m.icon?.id ?? null })) });
-function mergeB(a, b) { const m = new Map(); for (const x of [...a, ...b]) if (x?.t) m.set(x.t, x); const cut = Date.now() - 21 * 864e5; return [...m.values()].filter(x => parseBT(x.t).getTime() >= cut).sort((x, y) => y.t.localeCompare(x.t)); }
+function mergeB(a, b) { const m = new Map(); for (const x of [...a, ...b]) if (x?.t) m.set(x.t, x); const cut = Date.now() - 60 * 864e5; return [...m.values()].filter(x => parseBT(x.t).getTime() >= cut).sort((x, y) => y.t.localeCompare(x.t)); }
+// "Guardar mi historial": la app pide al worker que siga este tag y la actualización automática guarda sus partidas.
+window.FOLLOW_OK = false;
+const ownUntracked = () => !viewTag && settings.ownTag && cur() && !isTracked(cur());
+async function followReq(method) {
+  const r = await fetch(API() + "/follow/" + cur().replace("#", ""), { method, cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+async function checkFeatures() {
+  if (!API()) return;
+  try { const f = await (await fetch(API() + "/features", { cache: "no-store" })).json(); window.FOLLOW_OK = !!f.follow; window.FOLLOW_DAYS = f.days || 30; } catch { window.FOLLOW_OK = false; }
+  if (window.FOLLOW_OK && settings.follow && settings.follow === cur() && ownUntracked()) followReq("POST").catch(() => {});
+  render();
+}
 async function fetchLive(id) {
   const [pl, log] = await Promise.all([apiGet("players/" + id), apiGet("players/" + id + "/battlelog").catch(() => ({ items: [] }))]);
   return { P: slimApiPlayer(pl), battles: (log.items || []).map(b => slimApiBattle(b, id)) };
 }
 
 // ───────── carga de datos ─────────
-let viewTag = null, liveAt = null, liveErr = null, liveBusy = false;
+let viewTag = null, liveAt = null, liveErr = null, liveBusy = false, savedSince = null;
 const cur = () => viewTag || settings.player;
 const isTracked = tag => (meta?.players || []).some(p => p.tag === tag);
 async function loadPlayer() {
   const tag = cur(); if (!tag) { render(); return; }
   const id = tag.replace("#", ""), tracked = isTracked(tag);
-  liveAt = null; liveErr = null; cmpTag = null; closeN = 6; bulkMsg = "";
+  liveAt = null; liveErr = null; savedSince = null; cmpTag = null; closeN = 6; bulkMsg = "";
   for (const k of Object.keys(D)) if (k.startsWith("club")) delete D[k];
   if (tracked) {
     const dir = "data/" + encodeURIComponent(id) + "/";
@@ -225,6 +246,12 @@ async function loadPlayer() {
     catch { P = null; }
   } else {
     P = ls.get("mc:p:" + id, null); battles = ls.get("mc:b:" + id, []); hist = ls.get("mc:h:" + id, { days: {} });
+    // Partidas guardadas por la actualización automática (si este jugador activó "Guardar mi historial")
+    const dir = "data/u/" + encodeURIComponent(id) + "/";
+    const [sb, sh] = await Promise.all([getJSON(dir + "battles.json").catch(() => null), getJSON(dir + "history.json").catch(() => null)]);
+    savedSince = sh?.since || (sb ? "?" : null);
+    if (Array.isArray(sb)) battles = mergeB(battles, sb);
+    if (sh?.days) hist = { days: { ...sh.days, ...hist.days } };
   }
   for (const b of P?.brawlers || []) ID_BY_NAME[String(b.name).toUpperCase()] = b.id;
   loadMy(); render();
@@ -290,6 +317,7 @@ async function init() {
   const sel = $("player");
   if (players.length > 1) { sel.hidden = false; sel.innerHTML = players.map(p => `<option value="${esc(p.tag)}" ${p.tag === settings.player ? "selected" : ""}>${esc(p.name)}</option>`).join(""); }
   await loadPlayer();
+  checkFeatures();
 }
 init();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

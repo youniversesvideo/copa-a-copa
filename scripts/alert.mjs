@@ -3,7 +3,7 @@
 import { readFile } from "node:fs/promises";
 const repo = process.env.GITHUB_REPOSITORY, token = process.env.GH_TOKEN;
 const H = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "copa-a-copa" };
-const NAMES = { api: "API oficial de Brawl Stars (clave o proxy de RoyaleAPI)", pros: "Rankings y partidas de pros", crawl: "Rastreo de partidas", wiki: "Brawl Stars Wiki", brawlapi: "BrawlAPI", patch: "Parche automático" };
+const NAMES = { api: "API oficial de Brawl Stars (clave o proxy de RoyaleAPI)", pros: "Rankings y partidas de pros", crawl: "Rastreo de partidas", wiki: "Brawl Stars Wiki", brawlapi: "BrawlAPI", patch: "Parche automático", follow: "Guardar historial de visitantes (worker de Cloudflare, KV FOLLOW)" };
 const st = JSON.parse(await readFile("site/data/status.json", "utf8").catch(() => "{}"));
 const bad = Object.entries(st).filter(([k, v]) => NAMES[k] && v.err && (!v.ok || new Date(v.errAt) > new Date(v.ok)) && Date.now() - new Date(v.ok || 0) > 6 * 3600e3);
 const open = await (await fetch(`https://api.github.com/repos/${repo}/issues?state=open&labels=alerta`, { headers: H })).json();

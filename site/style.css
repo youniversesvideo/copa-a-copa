@@ -491,3 +491,13 @@ details{contain:layout paint}
 .eff.up{color:var(--g)}.eff.down{color:#e5484d}
 
 .uimg{overflow:hidden;box-sizing:border-box;padding:0!important}
+.welb{list-style:none;padding:0;margin:4px 0 10px;display:grid;gap:6px;font-weight:800}
+.welb li{display:flex;gap:10px;align-items:center}
+.findf.welcome{border:3px solid var(--y)}
+.box.follow{border:3px solid var(--y);margin-bottom:16px}
+.box.follow h3{display:flex;gap:8px;align-items:center}
+.box.follow p{margin:6px 0}
+.box.follow.on{border-color:var(--g)}
+.box.stale{border-left:6px solid var(--p);margin-bottom:16px}
+.box.stale p{margin:4px 0 0}
+#who[data-demo]:not([data-demo=""])::after{content:attr(data-demo);margin-left:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--y);color:#141b3a;border-radius:6px;padding:1px 6px;vertical-align:2px}
