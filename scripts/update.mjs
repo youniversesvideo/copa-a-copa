@@ -428,7 +428,7 @@ function harvest(items, ownTag, ctx) {
         inc(A.b ||= {}, name);
         inc((A.m ||= {})[mode] ||= {}, name);
         if (map) { inc((A.p ||= {})[map] ||= {}, name); (A.pm ||= {})[map] = mode; }
-        if (ty === "r" || (p.brawler?.trophies ?? 0) >= 750) ctx.found.add(p.tag);
+        if (ty === "r") ctx.foundR.add(p.tag); else if ((p.brawler?.trophies ?? 0) >= 750) ctx.found.add(p.tag);
       }
     });
   }
@@ -440,24 +440,29 @@ async function crawl(cfg, seedLogs) {
   const seenD = await readJSON(seenF, {}); // día → [claves]
   const today = new Date().toISOString().slice(0, 10);
   for (const d of Object.keys(seenD)) if (Date.now() - new Date(d) > 8 * 864e5) delete seenD[d];
-  const ctx = { seen: new Set(Object.values(seenD).flat()), newSeen: [], agg: {}, found: new Set() };
+  const ctx = { seen: new Set(Object.values(seenD).flat()), newSeen: [], agg: {}, found: new Set(), foundR: new Set() };
   for (const [tag, items] of seedLogs) harvest(items, tag, ctx);
-  for (const t of ctx.found) if (!(t in pool)) pool[t] = 0;
+  const addFound = () => { for (const t of ctx.foundR) if (!(t in pool) || pool[t] === 0) pool[t] = -1; for (const t of ctx.found) if (!(t in pool)) pool[t] = 0; ctx.found.clear(); ctx.foundR.clear(); };
+  addFound();
   const queue = Object.entries(pool).sort((a, b) => a[1] - b[1]).slice(0, per).map(([t]) => t);
   let ok = 0, fail = 0, i = 0;
   const worker = async () => {
     while (i < queue.length) {
       const tag = queue[i++], id = normTag(tag);
-      try { const log = await api(`/players/${enc(id)}/battlelog`); harvest(log.items, id, ctx); pool[tag] = Date.now(); ok++; }
+      try { const log = await api(`/players/${enc(id)}/battlelog`); const before = ctx.foundR.size; harvest(log.items, id, ctx); const rankedPlayer = (log.items || []).some(x => x.battle?.type === "soloRanked"); pool[tag] = Date.now() - (rankedPlayer ? 6 * 3600e3 : 0); ok++; }
       catch (e) { pool[tag] = Date.now(); fail++; if (/HTTP 404/.test(e.message)) delete pool[tag]; if (/HTTP 429|HTTP 403/.test(e.message)) await sleep(3000); }
-      for (const t of ctx.found) if (!(t in pool)) pool[t] = 0;
-      ctx.found.clear();
+      addFound();
     }
   };
   await Promise.all(Array.from({ length: conc }, worker));
   // limita la cola: quita los más antiguos ya rastreados si pasa del máximo
   const max = cfg.crawlPool ?? 20000, ent = Object.entries(pool);
-  if (ent.length > max) { ent.sort((a, b) => b[1] - a[1]); for (const [t] of ent.slice(max)) delete pool[t]; }
+  if (ent.length > max) {
+    // primero se descartan jugadores de copas aún sin visitar; luego los visitados hace más tiempo
+    let extra = ent.length - max;
+    for (const [t, v] of ent) { if (!extra) break; if (v === 0) { delete pool[t]; extra--; } }
+    if (extra) for (const [t] of Object.entries(pool).filter(([, v]) => v > 0).sort((a, b) => a[1] - b[1]).slice(0, extra)) delete pool[t];
+  }
   seenD[today] = [...(seenD[today] || []), ...ctx.newSeen];
   await writeJSON(poolF, pool); await writeJSON(seenF, seenD);
   // suma los agregados nuevos a los ficheros por día
