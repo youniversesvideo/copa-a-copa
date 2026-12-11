@@ -413,3 +413,8 @@ a.btn:hover{text-decoration:underline}
   .sminis{grid-template-columns:1fr 1fr;gap:6px}
   .smini{padding:8px;gap:6px}.smini .sico.s{display:none}.smini b{font-size:14px}
 }
+a.blink{color:inherit;text-decoration:none;cursor:pointer}
+a.blink:hover b,a.blink:hover,a.blink:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+a.blink img{transition:transform .15s}a.blink:hover img{transform:scale(1.08)}
+#newver{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:90;display:flex;gap:12px;align-items:center;background:#141b3a;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-weight:700;max-width:calc(100% - 24px)}
+@media(min-width:901px){#newver{bottom:20px}}
