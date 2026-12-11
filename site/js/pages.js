@@ -400,6 +400,7 @@ const LEGAL = {
     <li><b>Estadísticas propias</b>: la tier list, el meta, los counters y los porcentajes se calculan con las partidas que recoge la web (mejores jugadores del ranking, miembros de clubes seguidos, jugadores de la web y el rastreo de partidas de la comunidad). Se descartan los bots. No son cifras oficiales.</li>
     <li><b>Brawl Stars Wiki</b> (Fandom, en inglés y en español): estadísticas de los brawlers y nombres y textos oficiales en español. Su contenido tiene licencia CC BY-SA.</li>
     <li><b>decapi.me</b>: comprueba si un canal de Twitch está en directo.</li>
+    <li>Las tipografías (Lilita One y Nunito, licencia SIL OFL) van alojadas en la propia web: no se pide nada a Google Fonts.</li>
     <li>El <b>último parche</b> se lee automáticamente de la Brawl Stars Wiki (en español si ya lo ha publicado; si no, el texto oficial en inglés). La clasificación en mejora, debilitación o cambio y el efecto medido son cálculos propios.</li></ul></div>
   <div class="box legal"><h3>Privacidad</h3><ul>
     <li>No hay registro, cuentas, cookies de seguimiento, publicidad ni analítica.</li>
@@ -425,6 +426,7 @@ const LEGAL = {
     <li><b>Our own stats</b>: tier list, meta, counters and percentages are calculated from the battles this site collects (top-ranked players, members of followed clubs, the site's players and the community match crawl). Bots are excluded. They are not official figures.</li>
     <li><b>Brawl Stars Wiki</b> (Fandom, English and Spanish): brawler stats and official Spanish names and texts. Its content is licensed CC BY-SA.</li>
     <li><b>decapi.me</b>: checks whether a Twitch channel is live.</li>
+    <li>The fonts (Lilita One and Nunito, SIL OFL licence) are hosted on this site: nothing is requested from Google Fonts.</li>
     <li>The <b>latest patch</b> is read automatically from the Brawl Stars Wiki. The buff/nerf/change labels and the measured effect are our own calculations.</li></ul></div>
   <div class="box legal"><h3>Privacy</h3><ul>
     <li>No sign-up, accounts, tracking cookies, ads or analytics.</li>

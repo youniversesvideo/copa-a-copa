@@ -1,3 +1,7 @@
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(fonts/lilita-one.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:500;font-display:swap;src:url(fonts/nunito-500.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format("woff2")}
 html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 :root{color-scheme:light dark;--bg:light-dark(#fff6d9,#0d1230);--card:light-dark(#ffffff,#18204a);--ink:light-dark(#141b3a,#f4f1ff);--mute:light-dark(#5a5f7a,#a9add0);--y:#ffc21a;--yd:#e0a200;--n:#141b3a;--p:#ff3d7f;--g:#1fbf75;--line:light-dark(#141b3a22,#ffffff22);--track:light-dark(#141b3a14,#ffffff18)}
 *{box-sizing:border-box;min-width:0}
@@ -35,7 +39,7 @@ main{padding-block:20px 10px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .st{background:var(--card);border-radius:18px;padding:14px 16px;border:2px solid var(--line)}
-.st b{font-family:"Lilita One";font-weight:400;font-size:clamp(26px,3.6vw,38px);display:block;line-height:1.05;white-space:nowrap}
+.st b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(26px,3.6vw,38px);display:block;line-height:1.05;white-space:nowrap}
 .st span{color:var(--mute);font-size:14px;font-weight:700}
 .st.hl{background:var(--y);color:var(--n);border-color:transparent;box-shadow:0 5px 0 var(--yd)}.st.hl span{color:var(--n)}
 .up{color:var(--g)}.down{color:var(--p)}
@@ -70,7 +74,7 @@ main{padding-block:20px 10px}
 .bar{height:14px;border-radius:99px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--y);border-radius:99px;transition:width .4s}
 .now .bar{height:24px;background:#141b3a22;margin:16px 0 10px}.now .bar i{background:var(--n)}
 .now .nums{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:800}
-.now .nums b{font-family:"Lilita One";font-weight:400;font-size:30px;display:block;line-height:1}
+.now .nums b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:30px;display:block;line-height:1}
 .queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .queue li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:var(--track);border-radius:14px;padding:8px 8px 8px 14px}
 .queue li small{display:block;color:var(--mute);font-weight:700}

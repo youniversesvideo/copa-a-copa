@@ -679,8 +679,15 @@ function vMeta() {
   const now = Date.now();
   const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
   const evRows = active.map(r => {
+    const best = (top, k) => (top || []).filter(x => x.n >= k).map(x => ({ ...x, s: (x.w + 10 * 0.5) / (x.n + 10) })).filter(x => x.w / x.n >= 0.45).sort((a, b) => b.s - a.s).slice(0, 4);
+    if (useCom) {
+      const cm = best(stats.maps?.[r.ev.map]?.top, 30);
+      if (cm.length >= 3) return { r, useMap: true, list: cm };
+      const cmo = best(stats.modes?.[r.ev.mode]?.top, 30);
+      if (cmo.length) return { r, useMap: false, list: cmo };
+    }
     const mp = sum.byMap?.[r.ev.map], mpN = mp ? mp.top.reduce((a, x) => a + x.n, 0) : 0;
-    const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).filter(x => x.n >= 3).slice(0, 4);
+    const useMap = mp && mpN >= 6, list = best(useMap ? mp.top : sum.byMode?.[r.ev.mode], 3);
     return { r, useMap, list };
   }).sort((a, b) => b.list.length - a.list.length).map(({ r, useMap, list }) => `<tr>
     <td><a class="evmini" href="#map-${esc(r.ev.id)}"><span class="evthumb sm">${mapImg(r.ev.id)}</span><span><b class="bn">${modeIcon(r.ev.mode, 18)}<span>${esc(mapNm(r.ev.map || ""))}</span></b><small class="muted">${esc(modeName(r.ev.mode))} · ${useMap ? t("onMap") : t("onMode")}</small></span></a></td>
@@ -692,7 +699,7 @@ function vMeta() {
   return `<h2>${t("tabs.meta")}</h2>
   <p class="sub">${t("metaIntro", { g: fmt(sum.games || games), p: sum.pros?.length || 0, d: sum.days || 7 })}</p>
   <div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:14px">${ptypeSeg()}</div>${ptypeNote()}
-  <div class="box" style="margin-bottom:20px"><h3>${t("forEvents")}</h3>
+  <div class="box" style="margin-bottom:20px"><h3>${t("forEvents")}</h3><p class="muted small" style="margin:-4px 0 8px">${L() === "es" ? "Fuente" : "Source"}: ${useCom ? t("srcCom") : t("srcPros")}</p>
     ${evRows ? `<div class="scroll"><table class="tbl evt"><tbody>${evRows}</tbody></table></div>` : `<p class="muted">${t("noRotation")}</p>`}</div>
   <div class="cols" style="margin-bottom:20px">
     ${patchBox()}
