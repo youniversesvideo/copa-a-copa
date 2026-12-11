@@ -478,3 +478,6 @@ details{contain:layout paint}
 .hotline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .abph.atk,.abph.sup{background:none!important}
 .botrow{justify-content:flex-start;gap:10px;margin:8px 0 14px}
+.uimg{display:inline-grid;place-items:center;vertical-align:-4px;flex:none;border-radius:22%}
+.uimg img{width:100%;height:100%;object-fit:contain;display:block}
+.uimg.dark{background:#141b3a;padding:12%;box-sizing:border-box}

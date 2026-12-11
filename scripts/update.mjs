@@ -660,6 +660,21 @@ async function mirrorImages() {
   const paths = [...cat.map(b => `brawlers/borderless/${b.id}.png`), ...Object.values(gm).map(m => m?.id && `game-modes/regular/${m.id}.png`).filter(Boolean),
     ...["Bronze", "Silver", "Gold", "Diamond", "Mythic", "Legendary", "Masters", "Pro"].map(n => `ranked/regular/${n}.png`), ...Array.from({ length: 22 }, (_, i) => `ranked/tiered/${58000000 + i}.png`), "game-modes/regular/48000024.png", "game-modes/regular/48000045.png", "game-modes/regular/48000031.png"];
   let got = 0;
+  // iconos del juego desde la Brawl Stars Wiki (se guardan una vez con un nombre propio)
+  const UI_FILES = { trophy: "Icon trophy.png", power: "Icon-Power Point.png", rank: "Ranked.png", hard: "Crying Skull-Spray.png", easy: "Card-Goat Mode.png", mates: "Handshake-Spray.png", bot: "Mini Bot-pfp.png", tip: "Icon-Idea.png", luck: "Icon-Starr Drop.png", fire: "Card-Burn.png", health: "Card-Health.png", damage: "Card-Damage.png", super: "Card-Super.png", range: "Card-Range.png", reload: "Card-Reload.png", speed: "Card-Speed.png", gadget: "Card-Gadget.png", hyper: "Full-Hypercharge.png", supercharge: "Card-Super Charge.png", record: "Icon-Record.png", shield: "Card-Shield.png", star: "Star Power.png", buffie: "Icon-Buffie.png" };
+  const { access: acc2 } = await import("node:fs/promises");
+  const missing = [];
+  for (const [k, f] of Object.entries(UI_FILES)) { try { await acc2(join(DATA, "img", "ui", k + ".png")); } catch { missing.push([k, f]); } }
+  if (missing.length) {
+    const d = await (await fetch(`${WIKI}?action=query&prop=imageinfo&iiprop=url&iiurlwidth=96&format=json&formatversion=2&titles=${encodeURIComponent(missing.map(([, f]) => "File:" + f).join("|"))}`, { headers: { "User-Agent": "CopaACopa/1.0 (fan site)" } })).json();
+    const norm = new Map((d.query.normalized || []).map(n => [n.to, n.from]));
+    for (const pg of d.query.pages || []) {
+      const u = pg.imageinfo?.[0]?.thumburl || pg.imageinfo?.[0]?.url; if (!u) continue;
+      const title = (norm.get(pg.title) || pg.title).replace(/^File:/, "");
+      const k = missing.find(([, f]) => f === title || f.replace(/ /g, "_") === title.replace(/ /g, "_"))?.[0]; if (!k) continue;
+      try { const r = await fetch(u, { headers: { "User-Agent": "CopaACopa/1.0 (fan site)" } }); if (!r.ok) continue; const f = join(DATA, "img", "ui", k + ".png"); await mkdir(dirname(f), { recursive: true }); await writeFile(f, Buffer.from(await r.arrayBuffer())); got++; } catch {}
+    }
+  }
   for (const p of paths) {
     const f = join(DATA, "img", p);
     try { await access(f); continue; } catch {}

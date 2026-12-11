@@ -359,4 +359,12 @@ const UI_G = {
   live: ['#e5484d', '<circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/>'],
   hello: ['#ffc21a', '<path d="M8 13V7.5a1.3 1.3 0 0 1 2.6 0V12M10.6 11V6a1.3 1.3 0 0 1 2.6 0v5M13.2 11V7a1.3 1.3 0 0 1 2.6 0v6c0 3-2 5.5-5 5.5-2.2 0-3.6-1.3-4.6-3l-1.6-2.8a1.2 1.2 0 0 1 2-1.3L8 13"/>']
 };
-const ui = (k, size = 20) => { const g = UI_G[k]; if (!g) return ""; return `<svg class="uico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="${g[0]}"/><g fill="none" stroke="${g[2] ? "#141b3a" : "#fff"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${g[1]}</g></svg>`; };
+// Iconos del juego (Brawl Stars Wiki, copia propia en data/img/ui). Los blancos van sobre una ficha oscura, como en el juego.
+const UI_IMG = { trophy: "trophy", bolt: "power", rank: "rank", ban: "rank", down: "hard", up: "easy", mates: "mates", bot: "bot", tip: "tip", hello: "tip", luck: "luck", fire: "fire", heart: "health", sword: "damage", star: "super", target: "range", clock: "reload", speed: "speed", wrench: "gadget", hyper: "hyper", supercharge: "supercharge", record: "record" };
+const UI_WHITE = new Set(["easy", "fire", "health", "damage", "super", "range", "reload", "speed", "gadget", "supercharge"]);
+const ui = (k, size = 20) => {
+  const f = UI_IMG[k];
+  if (f && imgs()) return `<span class="uimg${UI_WHITE.has(f) ? " dark" : ""}" style="width:${size}px;height:${size}px"><img src="data/img/ui/${f}.png" alt="" width="${size}" height="${size}" loading="lazy" onerror="this.parentNode.replaceWith(document.createRange().createContextualFragment(uiSvg('${k}', ${size})))"></span>`;
+  return uiSvg(k, size);
+};
+const uiSvg = (k, size = 20) => { const g = UI_G[k]; if (!g) return ""; return `<svg class="uico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="${g[0]}"/><g fill="none" stroke="${g[2] ? "#141b3a" : "#fff"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${g[1]}</g></svg>`; };
