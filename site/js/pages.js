@@ -125,14 +125,14 @@ function wikiBox(w, name, power) {
     <div class="row"><h3 style="margin:0">${t("statsTitle")}</h3>
       <div class="lvlpick" role="group" aria-label="${t("power")}"><span class="muted small">${t("power")}</span>${Array.from({ length: 11 }, (_, k) => `<button class="lv" data-lvl="${k + 1}" aria-pressed="${k + 1 === lv}">${k + 1}</button>`).join("")}</div></div>
     <div class="sbigs">
-      ${big("❤", "hp", statLbl(S.HealthLabel || "Health"), "", hp)}
-      ${big("⚔", "atk", `${t("mainAttack")}${w.attack ? " · " + esN(w, "attack") : ""}`, statLbl(S.AttackLabel || "Damage"), atk, bullets(S.AttackBullets))}
-      ${big("★", supIsHp ? "hp2" : "sup", `${t("superL")}${w.super ? " · " + esN(w, "super") : ""}`, statLbl(S.SuperLabel || "Damage"), sup, bullets(S.SuperBullets))}
+      ${big(ui("heart", 36), "hp", statLbl(S.HealthLabel || "Health"), "", hp)}
+      ${big(ui("sword", 36), "atk", `${t("mainAttack")}${w.attack ? " · " + esN(w, "attack") : ""}`, statLbl(S.AttackLabel || "Damage"), atk, bullets(S.AttackBullets))}
+      ${big(ui("star", 36), supIsHp ? "hp2" : "sup", `${t("superL")}${w.super ? " · " + esN(w, "super") : ""}`, statLbl(S.SuperLabel || "Damage"), sup, bullets(S.SuperBullets))}
     </div>
     <div class="sminis">
-      ${mini("🎯", t("rangeL"), S.AttackRange)}${mini("🎯", t("superRangeL"), S.SuperRange)}${mini("⏱", t("reloadL"), S.Reload)}${mini("👟", t("speedL"), S.MovementSpeed)}
-      ${mini("⚡", t("superChargeL"), S.AttackSuperCharge)}${mini("🟣", t("hyperMultL"), S.HyperchargeMultiplier)}
-      ${S.Gadget1Name ? mini("🛠", `${t("cooldownL")}: ${trA(S.Gadget1Name)}`, S.Gadget1Cooldown) : ""}${S.Gadget2Name ? mini("🛠", `${t("cooldownL")}: ${trA(S.Gadget2Name)}`, S.Gadget2Cooldown) : ""}
+      ${mini(ui("target", 28), t("rangeL"), S.AttackRange)}${mini(ui("target", 28), t("superRangeL"), S.SuperRange)}${mini(ui("clock", 28), t("reloadL"), S.Reload)}${mini(ui("speed", 28), t("speedL"), S.MovementSpeed)}
+      ${mini(ui("bolt", 28), t("superChargeL"), S.AttackSuperCharge)}${mini(ui("hyper", 28), t("hyperMultL"), S.HyperchargeMultiplier)}
+      ${S.Gadget1Name ? mini(ui("wrench", 28), `${t("cooldownL")}: ${trA(S.Gadget1Name)}`, S.Gadget1Cooldown) : ""}${S.Gadget2Name ? mini(ui("wrench", 28), `${t("cooldownL")}: ${trA(S.Gadget2Name)}`, S.Gadget2Cooldown) : ""}
     </div>
     <p class="muted small" style="margin:12px 0 0">${t("statsNote2")} <a href="https://brawlstars.fandom.com/wiki/${encodeURIComponent(w.page || name)}" target="_blank" rel="noopener">Brawl Stars Wiki ↗</a> (CC BY-SA).</p></div>`;
 }
@@ -178,14 +178,14 @@ function vBrawler() {
     <div class="st hl"><b>${fmt(b.trophies)}</b><span>${t("trophies")}</span></div>
     <div class="st"><b>${fmt(b.highestTrophies)}</b><span>${t("bestTrophies")}</span></div>
     <div class="st"><b>${fmt(target(b) - b.trophies)}</b><span>${esc(t("toMilestone", { m: goalOf(b) ? fmt(target(b)) : msName(target(b)) }))} · ${games(target(b) - b.trophies)} ${t("games")}</span></div>
-    <div class="st"><b>🔥 ${b.streak ?? 0}</b><span>${t("streakNow")}${b.maxStreak ? ` · ${t("maxStreak")} ${b.maxStreak}` : ""}</span></div>
+    <div class="st"><b class="ihead">${ui("fire", 26)} ${b.streak ?? 0}</b><span>${t("streakNow")}${b.maxStreak ? ` · ${t("maxStreak")} ${b.maxStreak}` : ""}</span></div>
   </div>
   <div class="box" style="margin-bottom:20px"><div class="bar"><i style="width:${pct(b)}%"></i></div>
     <div class="r4" style="margin-top:12px"><label for="g-${b.id}">${t("myGoal")}</label><input id="g-${b.id}" type="number" min="0" step="25" placeholder="${t("auto")}" value="${my.goals[b.id] ?? ""}" data-g="${b.id}"><button class="${my_queue_has(b.id) ? "in" : ""}" data-q="${b.id}">${my_queue_has(b.id) ? t("inQueue") : t("goal")}</button></div>
     ${b.skin ? `<p class="muted small" style="margin:10px 0 0">🎨 ${esc(pretty(b.skin))}</p>` : ""}</div>` : ""}
   <div class="cols">
     <div class="box"><h3>${t("abilities")}</h3>
-      ${wk?.attack || wk?.super ? `<ul class="abil">${wk.attack ? `<li class="own"><span class="abph atk">⚔</span><div><b>${t("mainAttack")}: ${esc(esN(wk, "attack"))}${esN(wk, "attack") !== wk.attack ? ` <small class="muted">(${esc(wk.attack)})</small>` : ""}</b></div></li>` : ""}${wk.super ? `<li class="own"><span class="abph sup">★</span><div><b>${t("superL")}: ${esc(esN(wk, "super"))}${esN(wk, "super") !== wk.super ? ` <small class="muted">(${esc(wk.super)})</small>` : ""}</b></div></li>` : ""}</ul>` : ""}
+      ${wk?.attack || wk?.super ? `<ul class="abil">${wk.attack ? `<li class="own"><span class="abph atk">${ui("sword", 40)}</span><div><b>${t("mainAttack")}: ${esc(esN(wk, "attack"))}${esN(wk, "attack") !== wk.attack ? ` <small class="muted">(${esc(wk.attack)})</small>` : ""}</b></div></li>` : ""}${wk.super ? `<li class="own"><span class="abph sup">${ui("star", 40)}</span><div><b>${t("superL")}: ${esc(esN(wk, "super"))}${esN(wk, "super") !== wk.super ? ` <small class="muted">(${esc(wk.super)})</small>` : ""}</b></div></li>` : ""}</ul>` : ""}
       ${abil(t("cGadgets"), inf?.g, b?.gadgets, "gadgets", "g")}${abil(t("cStar"), inf?.sp, b?.starPowers, "star-powers", "s")}
       ${wk?.hyper ? `<h3 style="margin-top:16px">${t("cHyper")}</h3><ul class="abil"><li class="${b?.hyperCharges?.length ? "own" : ""}">${ICO.h}<div><b>${esc(esN(wk, "hyper"))}${esN(wk, "hyper") !== wk.hyper ? ` <small class="muted">(${esc(wk.hyper)})</small>` : ""} ${b ? `<span class="ck ${b.hyperCharges?.length ? "" : "no"}">${b.hyperCharges?.length ? "✓ " + t("owned") : t("notOwned")}</span>` : ""}</b>${(L() === "es" && wk.es?.hyperDesc) || wk.hyperDesc ? `<p>${esc(L() === "es" && wk.es?.hyperDesc ? wk.es.hyperDesc : trX(wk.hyperDesc))}</p>` : ""}${(L() === "es" && wk.es?.hyperBuff) || wk.hyperBuff ? `<p class="bufl"><span class="buft h">${t("withBuffie")}</span> ${esc(L() === "es" && wk.es?.hyperBuff ? wk.es.hyperBuff : trX(wk.hyperBuff))}${b?.buffies ? ` <span class="ck ${b.buffies.h ? "" : "no"}">${b.buffies.h ? "✓" : t("notOwned")}</span>` : ""}</p>` : ""}</div></li></ul>` : ""}
       ${!wk?.hyper && b?.hyperCharges?.length ? `<h3 style="margin-top:16px">${t("cHyper")}</h3><ul class="abil">${b.hyperCharges.map(h => `<li class="own">${ICO.h}<div><b>${esc(pretty(h))} <span class="ck">✓ ${t("owned")}</span></b></div></li>`).join("")}</ul>` : ""}
@@ -334,7 +334,7 @@ function clubWeek(c, id) {
   const mvp = byTc[0], active = [...rows].sort((a, b) => b.s.g7 - a.s.g7)[0], wr = rows.filter(x => x.s.g7 >= 10).sort((a, b) => b.s.w7 / b.s.g7 - a.s.w7 / a.s.g7)[0];
   const card = (lbl, x, val) => x ? `<div class="mvp"><span class="muted small">${lbl}</span><div class="cell-i">${pIcon(x.m.icon, 36)}<b>${nameBtn(x.m.tag, x.m.name)}</b></div><span class="big2">${val}</span></div>` : "";
   return `<div class="box" style="margin-bottom:20px"><h3>${t("clubWeek")}</h3>
-    <div class="mvpg">${card("🏆 " + t("mvp"), mvp, sign(mvp.s.tc7))}${card("⚔️ " + t("mostActive"), active, active.s.g7 + " " + t("gamesN"))}${wr ? card("🎯 " + t("bestWr"), wr, Math.round(wr.s.w7 / wr.s.g7 * 100) + " %") : ""}</div>
+    <div class="mvpg">${card(ui("trophy", 18) + " " + t("mvp"), mvp, sign(mvp.s.tc7))}${card(ui("sword", 18) + " " + t("mostActive"), active, active.s.g7 + " " + t("gamesN"))}${wr ? card(ui("target", 18) + " " + t("bestWr"), wr, Math.round(wr.s.w7 / wr.s.g7 * 100) + " %") : ""}</div>
     <div class="scroll" style="margin-top:12px"><table class="tbl cwk"><thead><tr><th>#</th><th>${t("player")}</th><th class="n">${t("week")}: ${t("trophiesCap")}</th><th class="n">${t("gamesN")}</th><th class="n">${t("winRate")}</th><th class="n">${t("today")}</th><th>${t("plays")}</th></tr></thead><tbody>
     ${byTc.map((x, i) => `<tr class="${x.m.tag === P.tag ? "me" : ""}"><td>${i + 1}</td><td><span class="cell-i">${pIcon(x.m.icon, 26)}${nameBtn(x.m.tag, x.m.name)}</span></td><td class="n ${x.s.tc7 > 0 ? "up" : x.s.tc7 < 0 ? "down" : ""}">${sign(x.s.tc7)}</td><td class="n">${x.s.g7}</td><td class="n">${x.s.g7 ? Math.round(x.s.w7 / x.s.g7 * 100) + " %" : "—"}</td><td class="n">${x.s.g1 ? sign(x.s.tc1) : "—"}</td><td>${x.s.fav ? brN(x.s.fav, `<span class="cell-i">${brImg({ name: x.s.fav }, 22)}${esc(pretty(x.s.fav))}</span>`) : "—"}</td></tr>`).join("")}
     </tbody></table></div><p class="muted small">${t("clubWeekNote")}</p></div>`;

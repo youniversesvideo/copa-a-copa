@@ -469,3 +469,12 @@ details{contain:layout paint}
 .tipl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .tipl li{display:grid;grid-template-columns:32px 1fr;gap:8px;padding:10px 12px;border-radius:12px;background:var(--track)}
 .tipl .ti{font-size:20px;line-height:1.2}.tipl p{margin:2px 0 0;font-size:14px}
+.uico{display:inline-block;vertical-align:-4px;flex:none}
+.ihead{display:inline-flex;align-items:center;gap:6px}
+.rivg h4,.box h4{display:flex;align-items:center;gap:6px}
+.sico{background:none!important;width:auto!important;height:auto!important}
+.botc{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.botc .uico{vertical-align:-2px}
+.tipl .ti{display:flex}
+.hotline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.abph.atk,.abph.sup{background:none!important}
+.botrow{justify-content:flex-start;gap:10px;margin:8px 0 14px}

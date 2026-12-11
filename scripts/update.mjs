@@ -384,7 +384,7 @@ async function updateBrawlerRanks() {
 async function updateStats(cfg) {
   const { readdir } = await import("node:fs/promises");
   const since = Date.now() - 7 * 864e5, seen = new Set(), all = [];
-  const add = (tag, list) => { for (const b of list || []) { if (!b.br || parseBT(b.t).getTime() < since) continue; const k = tag + b.t; if (seen.has(k)) continue; seen.add(k); all.push(b); } };
+  const add = (tag, list) => { for (const b of list || []) { if (!b.br || parseBT(b.t).getTime() < since || b.bot?.[0] || b.bot?.[1]) continue; const k = tag + b.t; if (seen.has(k)) continue; seen.add(k); all.push(b); } };
   const players = new Set();
   try { for (const f of await readdir(join(DATA, "pros"))) if (/^[0-9A-Z]+\.json$/.test(f) && f !== "summary.json") { const p = await readJSON(join(DATA, "pros", f), null); if (p) { players.add(p.tag); add(p.tag, p.battles); } } } catch {}
   try { for (const f of await readdir(join(DATA, "clubs"))) if (f.endsWith("-battles.json")) { const o = await readJSON(join(DATA, "clubs", f), {}); for (const [tag, bs] of Object.entries(o)) { players.add(tag); add(tag, bs); } } } catch {}
@@ -430,6 +430,7 @@ function harvest(items, ownTag, ctx) {
   for (const raw of items || []) {
     const tm = teamMatch(raw); if (!tm) continue;
     const { ty, b } = tm;
+    if (b.teams.flat().some(isBot)) { ctx.botMatches = (ctx.botMatches || 0) + 1; continue; }
     const t = parseBT(raw.battleTime); if (Date.now() - t.getTime() > 7 * 864e5) continue;
     const tags = b.teams.flat().map(p => p.tag).sort();
     const key = h32(raw.battleTime + tags.join(""));
@@ -467,6 +468,11 @@ function harvest(items, ownTag, ctx) {
 }
 async function crawl(cfg, seedLogs) {
   const stF = join(CRAWL, "state.json"), st = await readJSON(stF, { per: cfg.crawlPerRun ?? 300 });
+  if (st.v !== 2) { // los datos anteriores contaban partidas con bots: se empiezan de cero una vez
+    const { readdir, unlink } = await import("node:fs/promises");
+    for (const f of await readdir(CRAWL).catch(() => [])) if (/^agg-|^seen\.json$/.test(f)) await unlink(join(CRAWL, f)).catch(() => {});
+    st.v = 2;
+  }
   const maxPer = cfg.crawlMax ?? 1500, minPer = cfg.crawlMin ?? 100;
   const per = Math.max(minPer, Math.min(maxPer, st.per || cfg.crawlPerRun || 300)), conc = cfg.crawlConcurrency ?? 6;
   let limited = 0;
@@ -514,7 +520,7 @@ async function crawl(cfg, seedLogs) {
   // borra días viejos
   const { readdir, unlink } = await import("node:fs/promises");
   for (const f of await readdir(CRAWL)) { const m = f.match(/^agg-(\d{4}-\d{2}-\d{2})\.json$/); if (m && Date.now() - new Date(m[1]) > 8 * 864e5) await unlink(join(CRAWL, f)); }
-  return { ok, fail, limited, per, next: st.per, pool: Object.keys(pool).length, matches: ctx.newSeen.length };
+  return { ok, fail, limited, per, next: st.per, pool: Object.keys(pool).length, matches: ctx.newSeen.length - (ctx.botMatches || 0), botMatches: ctx.botMatches || 0 };
 }
 // Junta los últimos 7 días del rastreo en stats.json (mismo formato que usa la web).
 async function crawlStats() {
@@ -608,7 +614,7 @@ async function updatePros(cfg) {
   const agg = keep => {
     const picks = new Map(), byMode = {}, byMap = {}, byBr = {}; let total = 0;
     for (const p of pros) for (const b of p.battles) {
-      if (!b.br || parseBT(b.t).getTime() < since || !keep(b)) continue;
+      if (!b.br || parseBT(b.t).getTime() < since || !keep(b) || b.bot?.[0] || b.bot?.[1]) continue;
       total++;
       const k = b.br.name, w = isWin(b) ? 1 : 0;
       byBr[k] ??= {}; const pb = byBr[k][p.tag] || { tag: p.tag, name: p.name, n: 0, w: 0 }; pb.n++; pb.w += w; byBr[k][p.tag] = pb;
