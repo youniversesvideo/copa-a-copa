@@ -384,6 +384,7 @@ const LEGAL = {
     <li><b>API oficial de Brawl Stars</b> (Supercell): perfiles, brawlers, partidas, clubes, rankings y rotación de eventos. Son datos públicos del juego.</li>
     <li><b>Proxy de RoyaleAPI</b>: intermediario con IP fija para poder usar la API oficial.</li>
     <li><b>BrawlAPI y CDN de Brawlify</b>: descripciones de brawlers, gadgets y habilidades, información de mapas y modos, e imágenes del juego.</li>
+    <li><b>Imágenes del juego</b> (brawlers, iconos de estadísticas, trofeo, puntos de fuerza, ligas, modos…): © Supercell. Se usan sin modificar, según la Política de contenido de fans de Supercell, desde el CDN de Brawlify y la Brawl Stars Wiki, con una copia propia para que la web no dependa de ellos.</li>
     <li><b>Estadísticas propias</b>: la tier list, el meta, los counters y los porcentajes se calculan con las partidas que recoge la web (mejores jugadores del ranking, miembros de clubes seguidos, jugadores de la web y el rastreo de partidas de la comunidad). Se descartan los bots. No son cifras oficiales.</li>
     <li><b>Brawl Stars Wiki</b> (Fandom, en inglés y en español): estadísticas de los brawlers y nombres y textos oficiales en español. Su contenido tiene licencia CC BY-SA.</li>
     <li><b>decapi.me</b>: comprueba si un canal de Twitch está en directo.</li>
@@ -408,6 +409,7 @@ const LEGAL = {
     <li><b>Official Brawl Stars API</b> (Supercell): profiles, brawlers, battles, clubs, rankings and event rotation. Public game data.</li>
     <li><b>RoyaleAPI proxy</b>: fixed-IP relay needed to use the official API.</li>
     <li><b>BrawlAPI and the Brawlify CDN</b>: brawler, gadget and Star Power descriptions, map and mode info, and game images.</li>
+    <li><b>Game images</b> (brawlers, stat icons, trophy, power points, leagues, modes…): © Supercell. Used unmodified under Supercell's Fan Content Policy, from the Brawlify CDN and the Brawl Stars Wiki, with our own copy so the site doesn't depend on them.</li>
     <li><b>Our own stats</b>: tier list, meta, counters and percentages are calculated from the battles this site collects (top-ranked players, members of followed clubs, the site's players and the community match crawl). Bots are excluded. They are not official figures.</li>
     <li><b>Brawl Stars Wiki</b> (Fandom, English and Spanish): brawler stats and official Spanish names and texts. Its content is licensed CC BY-SA.</li>
     <li><b>decapi.me</b>: checks whether a Twitch channel is live.</li>

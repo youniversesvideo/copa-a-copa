@@ -181,7 +181,7 @@ function slimApiPlayer(p) {
 // Rivales y compañeros de una partida: [brawler, copas (o rango en clasificatoria), nivel de poder].
 // Los bots de Brawl Stars aparecen con el nombre por defecto "Brawler" (su perfil real tiene nivel 1, 0 copas y ningún historial):
 // se cuentan aparte y no entran en las medias ni en los counters.
-const isBotP = p => !p?.tag || p.name === "Brawler";
+const isBotP = p => !p?.tag || (p.name === "Brawler" && !(window.REALB && window.REALB.has(p.tag)));
 function lobbyOf(b, me) {
   const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
   const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
@@ -279,6 +279,7 @@ async function init() {
   try { if (!D.cat) D.cat = await getJSON("data/brawlers.json"); for (const b of D.cat || []) ID_BY_NAME[String(b.name).toUpperCase()] = b.id; } catch {}
   try { if (!D.modes) D.modes = await getJSON("data/gamemodes.json"); } catch { D.modes = {}; }
   await loadEs();
+  try { window.REALB = new Set(await getJSON("data/bots-real.json")); } catch { window.REALB = new Set(); }
   try { if (!D.namesEs) D.namesEs = await getJSON("data/names-es.json"); } catch { D.namesEs = null; }
   const players = meta?.players || [];
   const urlTag = new URLSearchParams(location.search).get("tag");

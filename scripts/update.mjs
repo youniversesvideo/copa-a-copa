@@ -35,7 +35,10 @@ const names = arr => (arr || []).map(x => x?.name).filter(Boolean);
 // Rivales y compañeros de una partida: [brawler, copas (o rango en clasificatoria), nivel de poder].
 // Los bots de Brawl Stars aparecen con el nombre por defecto "Brawler" (su perfil real tiene nivel 1, 0 copas y ningún historial):
 // se cuentan aparte y no entran en las medias ni en los counters.
-const isBotP = p => !p?.tag || p.name === "Brawler";
+// Verificación: cada "Brawler" nuevo se comprueba una vez (perfil inexistente, o nivel 1 con 0 copas = bot).
+// Los que resultan ser jugadores reales se guardan aparte y ya no cuentan como bots.
+let BOTC = {};
+const isBotP = p => !p?.tag || (p.name === "Brawler" && BOTC[p.tag] !== 0);
 function lobbyOf(b, me) {
   const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
   const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
@@ -114,6 +117,7 @@ async function updatePlayer(rawTag, cfg) {
   const tag = normTag(rawTag);
   const dir = join(DATA, tag);
   const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
+  SEEDS.push([tag, log.items]);
   const sp = slimPlayer(player);
   await writeJSON(join(dir, "player.json"), sp);
 
@@ -425,11 +429,12 @@ function teamMatch(raw) {
   return { ty, b };
 }
 // Bots: la API los devuelve sin tag real; se filtran para no ensuciar las estadísticas.
-const isBot = p => !p?.tag || p.name === "Brawler";
+const isBot = isBotP;
 function harvest(items, ownTag, ctx) {
   for (const raw of items || []) {
     const tm = teamMatch(raw); if (!tm) continue;
     const { ty, b } = tm;
+    for (const p of b.teams.flat()) if (p.name === "Brawler" && p.tag && !(p.tag in BOTC)) (ctx.named ||= new Set()).add(p.tag);
     if (b.teams.flat().some(isBot)) { ctx.botMatches = (ctx.botMatches || 0) + 1; continue; }
     const t = parseBT(raw.battleTime); if (Date.now() - t.getTime() > 7 * 864e5) continue;
     const tags = b.teams.flat().map(p => p.tag).sort();
@@ -520,6 +525,7 @@ async function crawl(cfg, seedLogs) {
   // borra días viejos
   const { readdir, unlink } = await import("node:fs/promises");
   for (const f of await readdir(CRAWL)) { const m = f.match(/^agg-(\d{4}-\d{2}-\d{2})\.json$/); if (m && Date.now() - new Date(m[1]) > 8 * 864e5) await unlink(join(CRAWL, f)); }
+  CRAWL_NAMED = ctx.named || new Set();
   return { ok, fail, limited, per, next: st.per, pool: Object.keys(pool).length, matches: ctx.newSeen.length - (ctx.botMatches || 0), botMatches: ctx.botMatches || 0 };
 }
 // Junta los últimos 7 días del rastreo en stats.json (mismo formato que usa la web).
@@ -570,6 +576,7 @@ async function updateClubMembers(ct, cfg) {
 
 // Rankings y pros: cada ~2 horas para no abusar del proxy gratuito.
 const SEEDS = [];
+let CRAWL_NAMED = new Set();
 async function updatePros(cfg) {
   const pm = join(DATA, "pros", "meta.json");
   const last = await readJSON(pm, { lastRun: null });
@@ -684,32 +691,25 @@ async function mirrorImages() {
 }
 
 
-// Auditoría puntual de bots (solo si config.botAudit): consulta perfiles reales de jugadores con y sin el nombre "Brawler".
-async function botAudit(cfg) {
-  const pick = { named: new Map(), other: new Map() };
-  for (const [, items] of SEEDS) for (const it of items || []) {
-    const lowLobby = (it.battle?.teams || [[]]).flat().concat(it.battle?.players || []);
-    for (const p of lowLobby) {
-      if (!p?.tag) continue;
-      const br = p.brawler || p.brawlers?.[0]; const row = { tag: p.tag, name: p.name, brTr: br?.trophies ?? null, brPw: br?.power ?? null, type: it.battle?.type, mode: it.battle?.mode };
-      if (p.name === "Brawler") { if (pick.named.size < 120) pick.named.set(p.tag, row); }
-      else if ((br?.trophies ?? 9999) < 900 && pick.other.size < 120) pick.other.set(p.tag, row);
-    }
-  }
-  const out = [];
-  const check = async row => {
-    let prof = null, log = null;
-    try { prof = await api(`/players/${enc(normTag(row.tag))}`); } catch (e) { prof = { err: e.message.slice(0, 40) }; }
-    try { const l = await api(`/players/${enc(normTag(row.tag))}/battlelog`); log = l.items?.length ?? 0; } catch (e) { log = e.message.includes("404") ? "404" : e.message.slice(0, 30); }
-    out.push({ ...row, exp: prof?.expLevel ?? null, tr: prof?.trophies ?? null, nb: prof?.brawlers?.length ?? null, icon: prof?.icon?.id ?? null, perr: prof?.err || null, log });
-  };
-  const all = [...pick.named.values(), ...pick.other.values()];
-  let i = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (i < all.length) await check(all[i++]); }));
-  await writeJSON(join(DATA, "debug", "botaudit.json"), out);
-  return { named: pick.named.size, other: pick.other.size };
+
+
+async function verifyBots(cfg, extra) {
+  const cand = new Set(extra || []);
+  for (const [, items] of SEEDS) for (const it of items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) if (p?.tag && p.name === "Brawler" && !(p.tag in BOTC)) cand.add(p.tag);
+  const list = [...cand].filter(t => !(t in BOTC)).slice(0, cfg.botChecks ?? 300);
+  let bots = 0, real = 0, i = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (i < list.length) { const tag = list[i++];
+    try { const pr = await api(`/players/${enc(normTag(tag))}`); const isB = pr.expLevel <= 1 && (pr.trophies ?? 0) === 0; BOTC[tag] = isB ? 1 : 0; isB ? bots++ : real++; }
+    catch (e) { if (/HTTP 404/.test(e.message)) { BOTC[tag] = 1; bots++; } }
+  } }));
+  const ent = Object.entries(BOTC); if (ent.length > 60000) BOTC = Object.fromEntries(ent.slice(-60000));
+  await writeJSON(join(DATA, "bots", "cache.json"), BOTC);
+  await writeJSON(join(DATA, "bots-real.json"), Object.keys(BOTC).filter(t => BOTC[t] === 0));
+  return { checked: list.length, bots, real, pending: cand.size - list.length };
 }
 
 async function main() {
+  BOTC = await readJSON(join(DATA, "bots", "cache.json"), {});
   await (await import("node:fs/promises")).rm(join(DATA, "debug"), { recursive: true, force: true }).catch(() => {});
   const cfg = { timezone: "Europe/Madrid", resetHour: 9, country: "ES", topPros: 15, pros: [], battleDays: 21, historyDays: 400, ...(await readJSON(join(ROOT, "config.json"), {})) };
   const meta = await readJSON(join(DATA, "meta.json"), { players: [] });
@@ -757,8 +757,9 @@ async function main() {
     try { console.log("✓ catálogo de mapas", await updateMapsAll()); mark("brawlapi", true); } catch (e) { console.error("✗ catálogo de mapas", e.message); mark("brawlapi", false, e.message); }
     try { const w = await updateWiki(); console.log("✓ wiki", w); if (w !== "skip") mark("wiki", true); } catch (e) { console.error("✗ wiki", e.message); mark("wiki", false, e.message); }
     try { console.log("✓ ranking por brawler", await updateBrawlerRanks()); } catch (e) { console.error("✗ ranking por brawler", e.message); }
-    if (cfg.botAudit) { try { console.log("✓ auditoría de bots", JSON.stringify(await botAudit(cfg))); } catch (e) { console.error("✗ auditoría de bots", e.message); } }
+    try { console.log("✓ bots verificados", JSON.stringify(await verifyBots(cfg))); } catch (e) { console.error("✗ bots", e.message); }
     try { const c = await crawl(cfg, SEEDS); console.log("✓ rastreo", JSON.stringify(c)); mark("crawl", true); STATUS.crawl.info = c; } catch (e) { console.error("✗ rastreo", e.message); mark("crawl", false, e.message); }
+    try { console.log("✓ bots verificados (rastreo)", JSON.stringify(await verifyBots(cfg, CRAWL_NAMED))); } catch (e) { console.error("✗ bots", e.message); }
     try { console.log("✓ imágenes copiadas", await mirrorImages()); mark("cdn", true); } catch (e) { mark("cdn", false, e.message); }
     try { console.log("✓ estadísticas propias", await updateStats(cfg)); } catch (e) { console.error("✗ estadísticas", e.message); }
   }
