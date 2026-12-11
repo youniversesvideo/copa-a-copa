@@ -344,7 +344,7 @@ function parseBalance(text, names) {
   const isName = l => { const u = wclean(l).replace(/[*'"]/g, "").trim().toUpperCase(); return names.has(u) ? u : null; };
   for (const raw of lines) {
     const l = wclean(raw.replace(/^'''|'''$/g, ""));
-    if (/bug fix|correcci[oó]n(es)? de errores|errores corregidos/i.test(l)) break;
+    if (l.length < 40 && /bug fix|correcci[oó]n(es)? de errores|errores corregidos/i.test(l)) break;
     if (/^(mejoras|buffs)$/i.test(l)) { mode = "buff"; continue; }
     if (/^(debilitaciones|nerfs)$/i.test(l)) { mode = "nerf"; continue; }
     if (/^(cambios|changes|reworks?)$/i.test(l)) { mode = "mix"; continue; }
