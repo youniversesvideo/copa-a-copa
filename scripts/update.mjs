@@ -683,6 +683,32 @@ async function mirrorImages() {
   return got;
 }
 
+
+// Auditoría puntual de bots (solo si config.botAudit): consulta perfiles reales de jugadores con y sin el nombre "Brawler".
+async function botAudit(cfg) {
+  const pick = { named: new Map(), other: new Map() };
+  for (const [, items] of SEEDS) for (const it of items || []) {
+    const lowLobby = (it.battle?.teams || [[]]).flat().concat(it.battle?.players || []);
+    for (const p of lowLobby) {
+      if (!p?.tag) continue;
+      const br = p.brawler || p.brawlers?.[0]; const row = { tag: p.tag, name: p.name, brTr: br?.trophies ?? null, brPw: br?.power ?? null, type: it.battle?.type, mode: it.battle?.mode };
+      if (p.name === "Brawler") { if (pick.named.size < 120) pick.named.set(p.tag, row); }
+      else if ((br?.trophies ?? 9999) < 900 && pick.other.size < 120) pick.other.set(p.tag, row);
+    }
+  }
+  const out = [];
+  const check = async row => {
+    let prof = null, log = null;
+    try { prof = await api(`/players/${enc(normTag(row.tag))}`); } catch (e) { prof = { err: e.message.slice(0, 40) }; }
+    try { const l = await api(`/players/${enc(normTag(row.tag))}/battlelog`); log = l.items?.length ?? 0; } catch (e) { log = e.message.includes("404") ? "404" : e.message.slice(0, 30); }
+    out.push({ ...row, exp: prof?.expLevel ?? null, tr: prof?.trophies ?? null, nb: prof?.brawlers?.length ?? null, icon: prof?.icon?.id ?? null, perr: prof?.err || null, log });
+  };
+  const all = [...pick.named.values(), ...pick.other.values()];
+  let i = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (i < all.length) await check(all[i++]); }));
+  await writeJSON(join(DATA, "debug", "botaudit.json"), out);
+  return { named: pick.named.size, other: pick.other.size };
+}
+
 async function main() {
   await (await import("node:fs/promises")).rm(join(DATA, "debug"), { recursive: true, force: true }).catch(() => {});
   const cfg = { timezone: "Europe/Madrid", resetHour: 9, country: "ES", topPros: 15, pros: [], battleDays: 21, historyDays: 400, ...(await readJSON(join(ROOT, "config.json"), {})) };
@@ -731,6 +757,7 @@ async function main() {
     try { console.log("✓ catálogo de mapas", await updateMapsAll()); mark("brawlapi", true); } catch (e) { console.error("✗ catálogo de mapas", e.message); mark("brawlapi", false, e.message); }
     try { const w = await updateWiki(); console.log("✓ wiki", w); if (w !== "skip") mark("wiki", true); } catch (e) { console.error("✗ wiki", e.message); mark("wiki", false, e.message); }
     try { console.log("✓ ranking por brawler", await updateBrawlerRanks()); } catch (e) { console.error("✗ ranking por brawler", e.message); }
+    if (cfg.botAudit) { try { console.log("✓ auditoría de bots", JSON.stringify(await botAudit(cfg))); } catch (e) { console.error("✗ auditoría de bots", e.message); } }
     try { const c = await crawl(cfg, SEEDS); console.log("✓ rastreo", JSON.stringify(c)); mark("crawl", true); STATUS.crawl.info = c; } catch (e) { console.error("✗ rastreo", e.message); mark("crawl", false, e.message); }
     try { console.log("✓ imágenes copiadas", await mirrorImages()); mark("cdn", true); } catch (e) { mark("cdn", false, e.message); }
     try { console.log("✓ estadísticas propias", await updateStats(cfg)); } catch (e) { console.error("✗ estadísticas", e.message); }
