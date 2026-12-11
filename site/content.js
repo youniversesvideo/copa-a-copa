@@ -13,7 +13,19 @@ const ICONS = {
 window.CONTENT = {
   // Tier list manual (opcional). Déjala vacía para usar solo la calculada con datos de los pros.
   // Ejemplo: tiers: { S: ["MELODIE", "KENJI"], A: ["LOU"], B: [], C: [] }
-  tierlist: { patch: "", updated: "", note: { es: "", en: "" }, tiers: { S: [], A: [], B: [], C: [] } },
+  tierlist: {
+    patch: "Diciembre 2026 · December 2026", updated: "2026-12-11",
+    note: {
+      es: "Resumen de varias tier lists públicas con datos de partidas reales (Brawl Time Ninja, Gamercraft, Brawl Planet, Brawl-Up, Voxel Updates, DraftMeta) a 11 de diciembre de 2026. Cambia con cada parche y cada balance.",
+      en: "Summary of several public tier lists built from real match data (Brawl Time Ninja, Gamercraft, Brawl Planet, Brawl-Up, Voxel Updates, DraftMeta) as of 11 December 2026. It changes with every patch and balance update."
+    },
+    tiers: {
+      S: ["THUNDER FROGS", "VINCE", "MANDY", "HANK", "COSMO", "STARR NOVA", "BOLT", "MR. P"],
+      A: ["MELODIE", "JANET", "DAMIAN", "LOU", "AMBER", "WENDY", "CLANCY", "GALE", "CHESTER", "R-T"],
+      B: ["NORI", "TRUNK", "JUJU", "DOUG", "PEARL", "OLLIE", "EMZ", "ASH", "MICO", "8-BIT", "GRIFF", "SPROUT", "SURGE"],
+      C: []
+    }
+  },
 
   guides: {
     es: [
@@ -72,7 +84,7 @@ window.CONTENT = {
 <li><b>Metas:</b> pon una meta con «Meta para todos» o en cada brawler, añádelos a la cola y sigue la «Meta actual».</li>
 <li><b>Análisis:</b> descubre tu mejor modo, tu mejor franja horaria y los brawlers con los que pierdes copas.</li>
 <li><b>Club y Pros:</b> pulsa el nombre de cualquier jugador para ver sus datos; con ★ sigues a un pro y te comparas con él.</li>
-<li><b>🔍 Lupa:</b> escribe cualquier tag para ver a ese jugador. «Usar como mi perfil» lo deja como tuyo en este dispositivo.</li>
+<li><b><svg class="ilupa" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#141b3a"/><circle cx="10.5" cy="10.5" r="5" fill="none" stroke="#ffc21a" stroke-width="2.4"/><path d="M14.3 14.3 18.5 18.5" stroke="#ff3d7f" stroke-width="2.6" stroke-linecap="round"/></svg> Lupa:</b> escribe cualquier tag para ver a ese jugador. «Usar como mi perfil» lo deja como tuyo en este dispositivo.</li>
 <li><b>Instálala:</b> en Android, menú ⋮ → «Instalar app»; en iPhone, Compartir → «Añadir a pantalla de inicio».</li>
 </ul>`
       }
@@ -133,7 +145,7 @@ window.CONTENT = {
 <li><b>Goals:</b> set goals with “Goal for everyone” or per brawler, queue them and follow the “Current goal”.</li>
 <li><b>Analysis:</b> find your best mode, best time of day and the brawlers that lose you trophies.</li>
 <li><b>Club and Pros:</b> tap any player's name to see their stats; tap ★ to follow a pro and compare with them.</li>
-<li><b>🔍 Search:</b> type any tag to view that player. “Use as my profile” keeps it as yours on this device.</li>
+<li><b><svg class="ilupa" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#141b3a"/><circle cx="10.5" cy="10.5" r="5" fill="none" stroke="#ffc21a" stroke-width="2.4"/><path d="M14.3 14.3 18.5 18.5" stroke="#ff3d7f" stroke-width="2.6" stroke-linecap="round"/></svg> Search:</b> type any tag to view that player. “Use as my profile” keeps it as yours on this device.</li>
 <li><b>Install it:</b> on Android, menu ⋮ → “Install app”; on iPhone, Share → “Add to Home Screen”.</li>
 </ul>`
       }
