@@ -10,19 +10,34 @@ const parseBT = s => new Date(String(s).replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(
 const localKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const pretty = n => String(n || "").toLowerCase().replace(/(^|[\s\-&.])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase());
 const isShowdown = m => /showdown/i.test(m || "");
+const clean = s => String(s ?? "").replace(/<\/?c\d*>/gi, "").trim();
 
 // etiquetas para las tablas apiladas en móvil
 new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, q = c; while ((q = q.previousElementSibling)) i += q.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } }).observe(document.documentElement, { childList: true, subtree: true });
 
 // ───────── idiomas ─────────
-let settings = ls.get("mc:settings", { player: null, resetHour: 0, avg: null, period: 7 });
+let settings = ls.get("mc:settings", { player: null, avg: null, period: 7 });
+if (settings.v !== 2) { delete settings.resetHour; settings.v = 2; }
 if (!settings.lang) settings.lang = (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
 const L = () => settings.lang;
+const rh = () => settings.resetHour ?? meta?.resetHour ?? 9;
 const loc = () => L() === "es" ? "es-ES" : "en-GB";
 const I18N = {
   es: {
     tagline: "Metas, copas y prestigios", loading: "Cargando…", noData: "Sin datos todavía", player: "Jugador",
-    tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", historial: "Historial", ajustes: "Ajustes" },
+    tabs: { hoy: "Hoy", metas: "Metas", brawlers: "Brawlers", analisis: "Análisis", club: "Club", coleccion: "Colección", pros: "Pros", historial: "Historial", ajustes: "Ajustes" },
+    refresh: "Actualizar", refNew: "Datos nuevos cargados.", refSame: "Ya tienes lo último. GitHub descarga datos nuevos cada ~20 min (próxima en ~{n} min).",
+    noClub: "No estás en ningún club.", clubSoon: "Los datos del club llegarán en la próxima actualización (~20 min).", clubTrophies: "copas del club", members: "Miembros", yourPos: "tu puesto", avgMember: "media por miembro",
+    clubTopToday: "Hoy el que más sube es {n}: {v} copas.", sTrophies: "Por copas", sWeek: "Más subidos esta semana", sRole: "Por cargo", role: "Cargo", trophiesCap: "Copas", week: "semana",
+    rPres: "Presidente", rVice: "Vicepresidente", rSenior: "Veterano", rMember: "Miembro", clubNote: "«Hoy» y «semana» se calculan con las fotos diarias que guarda la web: se completan con los días.", required: "copas mínimas para entrar: {n}",
+    progress: "Progreso", cBrawlers: "Brawlers desbloqueados", cPower11: "Al nivel 11", cSkin: "Con skin (750+)", cP1: "Prestigio 1+", cP2: "Prestigio 2+", cGadgets: "Gadgets", cStar: "Habilidades estelares", cHyper: "Hipercargas", cGears: "Equipamientos",
+    itemsSoon: "Gadgets, habilidades y equipamientos aparecerán tras la próxima actualización.", missingBr: "Te faltan {n}:", allBrawlers: "¡Tienes todos los brawlers!",
+    myCollect: "Mis coleccionables", collectNote: "La API no da skins, pines ni títulos: apunta aquí cuántos tienes y cuántos existen.", have: "Tengo", total: "total", addCollect: "Añadir coleccionable (p. ej. «Skins de Colt»)",
+    col: { skins: "Skins", pins: "Pines", icons: "Iconos de jugador", sprays: "Sprays", titles: "Títulos" },
+    pending: "Lo que te falta por brawler", showAll: "Ver todos", gadgetsS: "Gadgets", starS: "Estelares", hyperS: "Hiper", gearsS: "Equip.", allDone: "¡Lo tienes todo!",
+    prosSoon: "Los rankings y los pros llegarán en la próxima actualización.", follow: "Seguir", following: "Pros que sigues", plays: "juega", noProBattles: "Sin partidas guardadas: solo se descargan las de los mejores del ranking.",
+    rankings: "Ranking", searchPro: "Buscar por nombre", global: "Mundial", country: "País ({c})", rankNote: "Mejores 200 jugadores del mundo y de tu país. Pulsa ★ para seguir a alguien y compararte con él en Análisis.",
+    proPicks: "Lo que juegan los pros", allModes: "Todos los modos", picksNote: "Brawlers más elegidos por los {n} mejores jugadores del ranking en los últimos 3 días, con su % de victorias. Se actualiza cada ~2 h.",
     foot: "Web hecha por un fan, sin ánimo de lucro. Los datos se actualizan cada ~20 minutos.",
     updNow: "Actualizado ahora", updMin: "Actualizado hace {n} min", updH: "Actualizado hace {n} h",
     warn: "Aviso de la última actualización: ", demo: "Modo demostración: jugadores y partidas inventados. Tus metas y tareas sí se guardan en este navegador.",
@@ -41,6 +56,7 @@ const I18N = {
     totalTrophies: "copas totales", totalPrestige: "prestigios totales", withSkin: "con skin (750+)", allTo750: "partidas para que todos lleguen a 750",
     queue: "Cola de metas", queueEmpty: "Cola vacía.", queueNote: "Cuando un brawler llega a su meta sale solo de la cola en la siguiente actualización.", up: "Subir",
     closest: "Más cerca de su hito", left: "faltan {n} para {m}", toQueue: "+ Cola",
+    seeMore: "Ver {n} más", goalCount: "{n} brawlers tienen meta propia · {g} partidas de supervivencia para cumplirlas todas.", bulkDone: "Hecho: meta de {v} copas para {n} brawlers. La verás en «Más cerca de su hito» y en la pestaña Brawlers.", bulkNone: "Ningún brawler está por debajo de {v}: prueba con un número más alto.", goalsCleared: "Metas quitadas.",
     allGoal: "Meta para todos", allGoalLbl: "Poner meta a todos los que estén por debajo de", apply: "Aplicar", clearGoals: "Quitar todas las metas",
     avgLine: "Media de copas por partida en supervivencia: <b>{v}</b> {src}.", avgReal: "(calculada con tus últimas {n} partidas)", avgDef: "(valor por defecto hasta tener partidas)", avgYours: " · usando la tuya: {v}",
     ms: { 500: "emotes", 750: "skin", p: "Prestigio {n}" },
@@ -74,7 +90,19 @@ const I18N = {
   },
   en: {
     tagline: "Cup by Cup", loading: "Loading…", noData: "No data yet", player: "Player",
-    tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", historial: "History", ajustes: "Settings" },
+    tabs: { hoy: "Today", metas: "Goals", brawlers: "Brawlers", analisis: "Analysis", club: "Club", coleccion: "Collection", pros: "Pros", historial: "History", ajustes: "Settings" },
+    refresh: "Refresh", refNew: "Fresh data loaded.", refSame: "You're up to date. GitHub fetches new data every ~20 min (next in ~{n} min).",
+    noClub: "You're not in a club.", clubSoon: "Club data will arrive with the next update (~20 min).", clubTrophies: "club trophies", members: "Members", yourPos: "your rank", avgMember: "average per member",
+    clubTopToday: "Today's top climber is {n}: {v} trophies.", sTrophies: "By trophies", sWeek: "Most gained this week", sRole: "By role", role: "Role", trophiesCap: "Trophies", week: "week",
+    rPres: "President", rVice: "Vice President", rSenior: "Senior", rMember: "Member", clubNote: "“Today” and “week” come from the daily snapshots the site saves, so they fill in over the days.", required: "required trophies: {n}",
+    progress: "Progress", cBrawlers: "Brawlers unlocked", cPower11: "At power 11", cSkin: "With skin (750+)", cP1: "Prestige 1+", cP2: "Prestige 2+", cGadgets: "Gadgets", cStar: "Star Powers", cHyper: "Hypercharges", cGears: "Gears",
+    itemsSoon: "Gadgets, Star Powers and Gears will show up after the next update.", missingBr: "You're missing {n}:", allBrawlers: "You have every brawler!",
+    myCollect: "My collectibles", collectNote: "The API doesn't share skins, pins or titles: note here how many you have and how many exist.", have: "Have", total: "total", addCollect: "Add a collectible (e.g. “Colt skins”)",
+    col: { skins: "Skins", pins: "Pins", icons: "Player icons", sprays: "Sprays", titles: "Titles" },
+    pending: "What each brawler is missing", showAll: "Show all", gadgetsS: "Gadgets", starS: "Star", hyperS: "Hyper", gearsS: "Gears", allDone: "You've got everything!",
+    prosSoon: "Rankings and pros will arrive with the next update.", follow: "Follow", following: "Pros you follow", plays: "plays", noProBattles: "No saved battles: only the top-ranked players' battles are downloaded.",
+    rankings: "Leaderboard", searchPro: "Search by name", global: "Global", country: "Country ({c})", rankNote: "Top 200 players worldwide and in your country. Tap ★ to follow someone and compare with them in Analysis.",
+    proPicks: "What the pros play", allModes: "All modes", picksNote: "Most picked brawlers by the top {n} ranked players over the last 3 days, with win rate. Updates every ~2 h.",
     foot: "Non-commercial fan-made site. Data refreshes every ~20 minutes.",
     updNow: "Updated just now", updMin: "Updated {n} min ago", updH: "Updated {n} h ago",
     warn: "Last update warning: ", demo: "Demo mode: made-up players and battles. Your goals and tasks are still saved in this browser.",
@@ -91,6 +119,7 @@ const I18N = {
     totalTrophies: "total trophies", totalPrestige: "total prestige", withSkin: "with skin (750+)", allTo750: "games to get everyone to 750",
     queue: "Goal queue", queueEmpty: "Queue is empty.", queueNote: "When a brawler reaches its goal it leaves the queue on the next update.", up: "Move up",
     closest: "Closest to a milestone", left: "{n} to {m}", toQueue: "+ Queue",
+    seeMore: "Show {n} more", goalCount: "{n} brawlers have their own goal · {g} Showdown games to reach them all.", bulkDone: "Done: {v}-trophy goal set for {n} brawlers. You'll see it in “Closest to a milestone” and the Brawlers tab.", bulkNone: "No brawler is below {v}: try a higher number.", goalsCleared: "Goals cleared.",
     allGoal: "Goal for everyone", allGoalLbl: "Set a goal for every brawler below", apply: "Apply", clearGoals: "Clear all goals",
     avgLine: "Average trophies per Showdown game: <b>{v}</b> {src}.", avgReal: "(from your last {n} games)", avgDef: "(default until you have games)", avgYours: " · using yours: {v}",
     ms: { 500: "emotes", 750: "skin", p: "Prestige {n}" },
@@ -129,7 +158,7 @@ const when = d => d.toLocaleString(loc(), { weekday: "short", hour: "2-digit", m
 
 // ───────── estado ─────────
 let meta = null, rotation = [], P = null, battles = [], hist = { days: {} }, my = null;
-let filter = "all", search = "", sortBy = "close", cmpTag = null;
+let filter = "all", search = "", sortBy = "close", cmpTag = null, closeN = 6, bulkMsg = "", bulkV = 1000;
 const others = {};
 const DEFAULT_CHECK = ["d0", "d1", "d2", "d3", "d4"].map(id => ({ id }));
 const chkText = c => c.text || t("chk." + c.id);
@@ -144,7 +173,7 @@ const saveSettings = () => ls.set("mc:settings", settings);
 async function getJSON(path) { const r = await fetch(path + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }
 
 // ───────── día de juego y victorias ─────────
-function dayStart() { const now = new Date(), d = new Date(now); d.setHours(+settings.resetHour || 0, 0, 0, 0); if (now < d) d.setDate(d.getDate() - 1); return d; }
+function dayStart() { const now = new Date(), d = new Date(now); d.setHours(+rh() || 0, 0, 0, 0); if (now < d) d.setDate(d.getDate() - 1); return d; }
 const dayKey = () => localKey(dayStart());
 const todayBattles = () => { const s = dayStart().getTime(); return battles.filter(b => parseBT(b.t).getTime() >= s); };
 function isWin(b) {
@@ -186,7 +215,7 @@ function vHoy() {
   const evs = active.map(r => ({ ...r, done: played.has(String(r.ev.id)) })).sort((a, b) => a.done - b.done);
   const done = new Set(my.done[dayKey()] || []);
   const left = my.checklist.filter(c => !done.has(c.id)).length;
-  return `<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(settings.resetHour).padStart(2, "0") + ":00" }))}</p>
+  return `<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}</p>
   <div class="stats">
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
     <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
@@ -220,7 +249,8 @@ function vMetas() {
     <div class="bar"><i style="width:${pct(cur)}%"></i></div>
     <div class="nums"><div><b>${fmt(rem)}</b>${t("trophiesLeft")}</div><div><b>${games(rem)}</b>${t("sdGames")}</div></div></div>`;
   }
-  const close = list.filter(b => !my.queue.includes(String(b.id))).sort((x, y) => (nextMs(x.trophies) - x.trophies) - (nextMs(y.trophies) - y.trophies)).slice(0, 6);
+  const closeAll = list.filter(b => !my.queue.includes(String(b.id))).sort((x, y) => (target(x) - x.trophies) - (target(y) - y.trophies)), close = closeAll.slice(0, closeN);
+  const withGoal = list.filter(goalOf);
   const tot = list.reduce((s, b) => s + b.trophies, 0);
   return `<h2>${t("tabs.metas")}</h2>${now}
   <div class="stats">
@@ -235,11 +265,14 @@ function vMetas() {
       <p class="muted small">${t("queueNote")}</p>
     </div>
     <div class="box"><h3>${t("closest")}</h3>
-      <ol class="queue">${close.map(b => `<li><div><b>${esc(b.nice)}</b><small>${esc(t("left", { n: fmt(nextMs(b.trophies) - b.trophies), m: msName(nextMs(b.trophies)) }))}</small></div><span></span><button class="hot" data-q="${b.id}">${t("toQueue")}</button></li>`).join("")}</ol>
+      <ol class="queue">${close.map(b => `<li><div><b>${esc(b.nice)}</b><small>${esc(t("left", { n: fmt(target(b) - b.trophies), m: goalOf(b) ? fmt(target(b)) : msName(target(b)) }))}</small></div><span></span><button class="hot" data-q="${b.id}">${t("toQueue")}</button></li>`).join("")}</ol>
+      ${closeAll.length > closeN ? `<button id="more" style="margin-top:10px;width:100%">${t("seeMore", { n: Math.min(6, closeAll.length - closeN) })}</button>` : ""}
     </div>
   </div>
   <div class="box" style="margin-top:20px"><h3>${t("allGoal")}</h3>
-    <div class="bulk"><label for="bulkv">${t("allGoalLbl")}</label><input id="bulkv" type="number" value="750" min="1" step="50"><button class="hot" id="bulkb">${t("apply")}</button><button id="bulkc">${t("clearGoals")}</button></div>
+    <div class="bulk"><label for="bulkv">${t("allGoalLbl")}</label><input id="bulkv" type="number" value="${bulkV}" min="1" step="50"><button class="hot" id="bulkb">${t("apply")}</button><button id="bulkc">${t("clearGoals")}</button></div>
+    ${bulkMsg ? `<p class="okmsg" role="status">${esc(bulkMsg)}</p>` : ""}
+    <p class="muted small">${t("goalCount", { n: withGoal.length, g: games(withGoal.reduce((x, b) => x + target(b) - b.trophies, 0)) })}</p>
     <p class="muted small">${t("avgLine", { v: fmt1(a.v), src: a.n ? t("avgReal", { n: a.n }) : t("avgDef") })}${settings.avg > 0 ? t("avgYours", { v: settings.avg }) : ""}</p>
   </div>`;
 }
@@ -315,7 +348,8 @@ function vAnalisis() {
   if (hb) tips.push(t("tipHour", { h: hb.h, p: hb.wr }));
   if (s.top4 != null) tips.push(t("tipTop4", { p: s.top4 }));
   // comparar
-  const pool = (meta?.players || []).filter(p => p.tag !== P.tag);
+  const pool = [...(meta?.players || []).filter(p => p.tag !== P.tag), ...((D.proSum?.pros || []).filter(p => (settings.follow || []).includes(p.tag)).map(p => ({ tag: p.tag, name: "★ " + clean(p.name), pro: true })))];
+  if (!("proSum" in D)) need("proSum", "data/pros/summary.json", null);
   if (cmpTag && !pool.some(p => p.tag === cmpTag)) cmpTag = null;
   if (!cmpTag && pool.length) cmpTag = pool[0].tag;
   let cmp = `<p class="muted">${t("compareNone")}</p>`;
@@ -362,10 +396,151 @@ function vAnalisis() {
   <div class="box" style="margin-top:20px"><h3>${t("compareTitle")}</h3>${cmp}</div>`;
 }
 async function loadOther(tag) {
-  const dir = "data/" + encodeURIComponent(tag.replace("#", "")) + "/";
+  const id = encodeURIComponent(tag.replace("#", "")), dir = "data/" + id + "/";
+  if (!(meta?.players || []).some(p => p.tag === tag)) { try { const pr = await getJSON("data/pros/" + id + ".json"); others[tag] = { name: clean(pr.name), battles: pr.battles || [] }; if (route() === "analisis") render(); return; } catch {} }
   try { const [p, b] = await Promise.all([getJSON(dir + "player.json"), getJSON(dir + "battles.json").catch(() => [])]); others[tag] = { name: p.name, battles: b }; }
-  catch { others[tag] = { name: tag, battles: [] }; }
+  catch { try { const pr = await getJSON("data/pros/" + id + ".json"); others[tag] = { name: pr.name, battles: pr.battles || [] }; } catch { others[tag] = { name: tag, battles: [] }; } }
   if (route() === "analisis") render();
+}
+
+// ───────── datos extra (se cargan solo al abrir su pestaña) ─────────
+const D = {};
+async function need(key, path, fallback) {
+  if (key in D) return D[key];
+  D[key] = undefined;
+  try { D[key] = await getJSON(path); } catch { D[key] = fallback; }
+  render();
+  return D[key];
+}
+const got = (key, path, fallback) => { if (!(key in D)) { need(key, path, fallback); return undefined; } return D[key]; };
+const loadingBox = () => `<div class="empty">${t("loading")}</div>`;
+const ROLES = { president: "rPres", vicePresident: "rVice", senior: "rSenior", member: "rMember" };
+
+// ───────── vista: club ─────────
+function vClub() {
+  const ct = P.club?.tag;
+  if (!ct) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("noClub")}</div>`;
+  const id = ct.replace("#", "");
+  const c = got("club", "data/clubs/" + encodeURIComponent(id) + ".json", null);
+  const h = got("clubH", "data/clubs/" + encodeURIComponent(id) + "-history.json", { days: {} });
+  if (c === undefined || h === undefined) return `<h2>${t("tabs.club")}</h2>` + loadingBox();
+  if (!c) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("clubSoon")}</div>`;
+  const days = Object.keys(h.days || {}).sort(), today = localKey(new Date());
+  const prev = days.filter(d => d < today).pop(), week = days[Math.max(0, days.length - 8)];
+  const dl = (m, d) => d && h.days[d]?.m?.[m.tag] != null ? m.trophies - h.days[d].m[m.tag] : null;
+  const ms = [...c.members].sort((a, b) => b.trophies - a.trophies).map((m, i) => ({ ...m, pos: i + 1, dd: dl(m, prev), dw: dl(m, week !== today ? week : null) }));
+  const sortK = settings.clubSort || "tr";
+  const shown = [...ms].sort((a, b) => sortK === "today" ? (b.dd ?? -1e9) - (a.dd ?? -1e9) : sortK === "week" ? (b.dw ?? -1e9) - (a.dw ?? -1e9) : sortK === "role" ? ["president", "vicePresident", "senior", "member"].indexOf(a.role) - ["president", "vicePresident", "senior", "member"].indexOf(b.role) : a.pos - b.pos);
+  const me = ms.find(m => m.tag === P.tag);
+  const avgT = Math.round(ms.reduce((x, m) => x + m.trophies, 0) / Math.max(1, ms.length));
+  const topToday = ms.filter(m => m.dd > 0).sort((a, b) => b.dd - a.dd)[0];
+  const dcell = v => v == null ? "—" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${sign(v)}</span>`;
+  return `<h2>${esc(clean(c.name))}</h2>
+  ${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}
+  <div class="stats">
+    <div class="st hl"><b>${fmt(c.trophies)}</b><span>${t("clubTrophies")}</span></div>
+    <div class="st"><b>${ms.length}/30</b><span>${t("members")}</span></div>
+    <div class="st"><b>${me ? me.pos + "º" : "—"}</b><span>${t("yourPos")}</span></div>
+    <div class="st"><b>${fmt(avgT)}</b><span>${t("avgMember")}</span></div>
+  </div>
+  ${topToday ? `<p class="okmsg">${t("clubTopToday", { n: esc(clean(topToday.name)), v: sign(topToday.dd) })}</p>` : ""}
+  <div class="box"><div class="row"><h3 style="margin:0">${t("members")}</h3>
+    <select id="clubSort" aria-label="${t("sort")}">${[["tr", "sTrophies"], ["today", "sToday"], ["week", "sWeek"], ["role", "sRole"]].map(([v, l]) => `<option value="${v}" ${v === sortK ? "selected" : ""}>${t(l)}</option>`).join("")}</select></div>
+    <table class="tbl stack"><thead><tr><th>#</th><th>${t("player")}</th><th>${t("role")}</th><th class="n">${t("trophiesCap")}</th><th class="n">${t("today")}</th><th class="n">${t("week")}</th></tr></thead><tbody>
+    ${shown.map(m => `<tr class="${m.tag === P.tag ? "me" : ""}"><td>${m.pos}</td><td><b>${esc(clean(m.name))}</b></td><td>${t(ROLES[m.role] || "rMember")}</td><td class="n">${fmt(m.trophies)}</td><td class="n">${dcell(m.dd)}</td><td class="n">${dcell(m.dw)}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="muted small">${t("clubNote")}${c.requiredTrophies ? " · " + t("required", { n: fmt(c.requiredTrophies) }) : ""}</p>
+  </div>`;
+}
+
+// ───────── vista: colección ─────────
+const DEFAULT_COLL = [["skins", 0, 0], ["pins", 0, 0], ["icons", 0, 0], ["sprays", 0, 0], ["titles", 0, 0]].map(([id, have, total]) => ({ id, have, total }));
+function vColeccion() {
+  const cat = got("cat", "data/brawlers.json", []);
+  if (cat === undefined) return `<h2>${t("tabs.coleccion")}</h2>` + loadingBox();
+  const mine = brawlers(), byIdC = new Map(cat.map(b => [b.id, b]));
+  const sum = (arr, f) => arr.reduce((x, b) => x + (f(b) || 0), 0);
+  const hasItems = mine.some(b => Array.isArray(b.gadgets));
+  const hcKnown = cat.some(b => Array.isArray(b.hyperCharges)) || mine.some(b => Array.isArray(b.hyperCharges));
+  const rows = [
+    ["cBrawlers", mine.length, cat.length || null],
+    ["cPower11", mine.filter(b => b.power >= 11).length, mine.length],
+    ["cSkin", mine.filter(b => b.trophies >= 750).length, cat.length || mine.length],
+    ["cP1", mine.filter(b => b.trophies >= 1000).length, cat.length || mine.length],
+    ["cP2", mine.filter(b => b.trophies >= 2000).length, cat.length || mine.length]
+  ];
+  if (hasItems) {
+    rows.push(["cGadgets", sum(mine, b => b.gadgets?.length), sum(cat, b => b.gadgets?.length) || null]);
+    rows.push(["cStar", sum(mine, b => b.starPowers?.length), sum(cat, b => b.starPowers?.length) || null]);
+    if (hcKnown) rows.push(["cHyper", sum(mine, b => b.hyperCharges?.length), sum(cat, b => b.hyperCharges?.length) || null]);
+    rows.push(["cGears", sum(mine, b => b.gears?.length), null]);
+  }
+  const ownedIds = new Set(mine.map(b => b.id));
+  const missing = cat.filter(b => !ownedIds.has(b.id)).map(b => pretty(b.name)).sort();
+  const pb = (have, total) => total ? Math.round(have / total * 100) : null;
+  const inc = mine.map(b => { const c = byIdC.get(b.id) || {}; return { b, g: b.gadgets?.length ?? 0, gT: c.gadgets?.length ?? 2, s: b.starPowers?.length ?? 0, sT: c.starPowers?.length ?? 2, h: b.hyperCharges?.length ?? 0, hT: c.hyperCharges?.length ?? (hcKnown ? 1 : 0), gr: b.gears?.length ?? 0 }; })
+    .map(x => ({ ...x, miss: Math.max(0, x.gT - x.g) + Math.max(0, x.sT - x.s) + Math.max(0, x.hT - x.h) + (x.b.power < 11 ? 1 : 0) }))
+    .filter(x => settings.collAll || x.miss > 0).sort((a, b) => b.miss - a.miss || a.b.nice.localeCompare(b.b.nice));
+  const coll = my.coll || DEFAULT_COLL;
+  const tick = (a, b) => `<span class="${a >= b ? "up" : ""}">${a}/${b}</span>`;
+  return `<h2>${t("tabs.coleccion")}</h2>
+  <div class="cols">
+    <div class="box"><h3>${t("progress")}</h3>
+      ${rows.map(([k, have, total]) => { const p = pb(have, total); return `<div class="hb"><span class="l">${t(k)}</span><div class="bar"><i class="${p == null ? "mid" : p >= 80 ? "hi" : p >= 40 ? "mid" : "lo"}" style="width:${p ?? 100}%"></i></div><span class="v">${fmt(have)}${total ? `<small> / ${fmt(total)} · ${p} %</small>` : ""}</span></div>`; }).join("")}
+      ${!hasItems ? `<p class="muted small">${t("itemsSoon")}</p>` : ""}
+      ${missing.length ? `<p class="small" style="margin-top:12px"><b>${t("missingBr", { n: missing.length })}</b> ${missing.map(esc).join(", ")}</p>` : cat.length ? `<p class="okmsg" style="margin-top:12px">${t("allBrawlers")}</p>` : ""}
+    </div>
+    <div class="box"><h3>${t("myCollect")}</h3>
+      <p class="muted small" style="margin-top:-4px">${t("collectNote")}</p>
+      <div class="collg">${coll.map((c, i) => { const p = c.total > 0 ? Math.min(100, Math.round(c.have / c.total * 100)) : 0; return `<div class="coll"><b>${esc(c.text || t("col." + c.id))}</b>
+        <div class="cin"><input type="number" min="0" inputmode="numeric" value="${c.have}" data-ch="${i}" aria-label="${t("have")}"><span>/</span><input type="number" min="0" inputmode="numeric" value="${c.total || ""}" placeholder="${t("total")}" data-ct="${i}" aria-label="${t("total")}"><button data-cdel="${i}" aria-label="${t("remove")}">✕</button></div>
+        <div class="bar"><i style="width:${p}%"></i></div><small class="muted">${c.total > 0 ? p + " %" : ""}</small></div>`; }).join("")}</div>
+      <form class="addrow" id="addcoll"><input id="colltxt" placeholder="${esc(t("addCollect"))}" aria-label="${esc(t("addCollect"))}"><button class="pri">${t("add")}</button></form>
+    </div>
+  </div>
+  ${hasItems ? `<div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("pending")}</h3><button class="chip" id="collAll" aria-pressed="${!!settings.collAll}">${t("showAll")}</button></div>
+    <table class="tbl stack"><thead><tr><th>${t("brawler")}</th><th class="n">${t("power")}</th><th class="n">${t("gadgetsS")}</th><th class="n">${t("starS")}</th>${hcKnown ? `<th class="n">${t("hyperS")}</th>` : ""}<th class="n">${t("gearsS")}</th></tr></thead><tbody>
+    ${inc.slice(0, 120).map(x => `<tr><td><b>${esc(x.b.nice)}</b></td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td></tr>`).join("") || `<tr><td colspan="6">${t("allDone")}</td></tr>`}
+    </tbody></table></div>` : ""}`;
+}
+
+// ───────── vista: pros ─────────
+function vPros() {
+  const cc = meta?.country || "ES";
+  const glob = got("rkG", "data/rankings/global.json", []), loc2 = got("rkL", "data/rankings/" + cc + ".json", []), sum = got("proSum", "data/pros/summary.json", null);
+  if (glob === undefined || loc2 === undefined || sum === undefined) return `<h2>${t("tabs.pros")}</h2>` + loadingBox();
+  if (!glob.length && !sum) return `<h2>${t("tabs.pros")}</h2><div class="empty">${t("prosSoon")}</div>`;
+  const fol = settings.follow || [];
+  const scope = settings.rkScope || "global", list = scope === "local" ? loc2 : glob;
+  const q = (settings.proQ || "").toLowerCase();
+  const res = (q ? [...glob, ...loc2].filter((p, i, a) => a.findIndex(x => x.tag === p.tag) === i && p.name.toLowerCase().includes(q)) : list).slice(0, q ? 50 : 50);
+  const sumBy = new Map((sum?.pros || []).map(p => [p.tag, p]));
+  const findP = tag => sumBy.get(tag) || glob.find(p => p.tag === tag) || loc2.find(p => p.tag === tag);
+  const star = p => `<button class="star ${fol.includes(p.tag) ? "on" : ""}" data-fol="${esc(p.tag)}" aria-pressed="${fol.includes(p.tag)}" aria-label="${t("follow")}">★</button>`;
+  const picks = sum?.picks || [];
+  const mx = Math.max(1, ...picks.map(x => x.n));
+  const modeSel = settings.proMode && sum?.byMode?.[settings.proMode] ? settings.proMode : "";
+  const plist = modeSel ? sum.byMode[modeSel] : picks.slice(0, 12);
+  return `<h2>${t("tabs.pros")}</h2>
+  ${fol.length ? `<div class="box" style="margin-bottom:20px"><h3>${t("following")}</h3><div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: tag }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3>${esc(clean(p.name))}</h3>${star(p)}</div>
+      <div class="meta"><span>${p.rank ? "#" + p.rank + " · " : ""}<b>${fmt(p.trophies)}</b> ${t("trophies")}</span><span>${esc(clean(p.club))}</span></div>
+      ${s ? `<div class="meta"><span>${t("winRate")}: <b>${s.wr ?? "—"} %</b> · ${s.games} ${t("gamesN")}</span><span>${t("plays")}: <b>${esc(pretty(s.fav) || "—")}</b></span></div>` : `<p class="muted small">${t("noProBattles")}</p>`}
+    </div>`; }).join("")}</div></div>` : ""}
+  <div class="cols">
+    <div class="box"><h3>${t("rankings")}</h3>
+      <div class="tools"><input type="search" id="proq" placeholder="${esc(t("searchPro"))}" value="${esc(settings.proQ || "")}">
+        ${q ? "" : `<div class="seg"><button class="chip" data-scope="global" aria-pressed="${scope !== "local"}">${t("global")}</button><button class="chip" data-scope="local" aria-pressed="${scope === "local"}">${esc(t("country", { c: cc }))}</button></div>`}</div>
+      <table class="tbl"><thead><tr><th>#</th><th>${t("player")}</th><th class="n">${t("trophiesCap")}</th><th></th></tr></thead><tbody>
+      ${res.map(p => `<tr><td>${p.rank}</td><td><b>${esc(clean(p.name))}</b><br><small class="muted">${esc(clean(p.club))}</small></td><td class="n">${fmt(p.trophies)}</td><td class="n">${star(p)}</td></tr>`).join("") || `<tr><td colspan="4">${t("noMatch")}</td></tr>`}
+      </tbody></table>
+      <p class="muted small">${t("rankNote")}</p>
+    </div>
+    <div class="box"><div class="row"><h3 style="margin:0">${t("proPicks")}</h3>
+      <select id="proMode" aria-label="${t("byMode")}"><option value="">${t("allModes")}</option>${Object.keys(sum?.byMode || {}).map(m => `<option value="${esc(m)}" ${m === modeSel ? "selected" : ""}>${esc(modeName(m))}</option>`).join("")}</select></div>
+      ${plist.length ? plist.map(x => hbar(pretty(x.name), Math.round(x.w / x.n * 100), Math.round(x.w / x.n * 100) + " %", x.n)).join("") : `<p class="muted">—</p>`}
+      <p class="muted small">${t("picksNote", { n: sum?.pros?.length || 0 })}</p>
+    </div>
+  </div>`;
 }
 
 // ───────── vista: historial ─────────
@@ -403,7 +578,7 @@ function vAjustes() {
   const a = sdAvg();
   return `<h2>${t("settings")}</h2><div class="form">
     <label>${t("resetHour")}
-      <select id="rh">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h == settings.resetHour ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select>
+      <select id="rh">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h == rh() ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select>
       <small>${t("resetHelp")}</small></label>
     <label>${t("avgSet")}
       <input id="avgset" type="number" step="0.5" min="0" placeholder="${t("automatic")} (${fmt1(a.v)})" value="${settings.avg ?? ""}">
@@ -418,7 +593,7 @@ function vAjustes() {
 }
 
 // ───────── render y navegación ─────────
-const VIEWS = { hoy: vHoy, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, historial: vHistorial, ajustes: vAjustes };
+const VIEWS = { hoy: vHoy, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, historial: vHistorial, ajustes: vAjustes };
 function route() { const v = (location.hash || "#hoy").slice(1); return VIEWS[v] ? v : "hoy"; }
 function chrome() {
   document.documentElement.lang = L();
@@ -449,11 +624,17 @@ document.addEventListener("click", e => {
   if (d.lang) { settings.lang = d.lang; saveSettings(); render(); return; }
   if (d.per) { settings.period = d.per === "all" ? "all" : 7; saveSettings(); render(); return; }
   if (d.f) { filter = d.f; render(); return; }
+  if (d.fol) { const f = new Set(settings.follow || []); f.has(d.fol) ? f.delete(d.fol) : f.add(d.fol); settings.follow = [...f]; saveSettings(); render(); return; }
+  if (d.scope) { settings.rkScope = d.scope; saveSettings(); render(); return; }
+  if (d.cdel) { const c = [...(my.coll || DEFAULT_COLL)]; c.splice(+d.cdel, 1); my.coll = c; saveMy(); render(); return; }
+  if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
+  if (b.id === "refresh") { refresh(); return; }
   if (d.q) { const id = String(d.q); my.queue = my.queue.includes(id) ? my.queue.filter(x => x !== id) : [...my.queue, id]; saveMy(); render(); return; }
   if (d.up) { const i = my.queue.indexOf(String(d.up)); if (i > 0) { [my.queue[i - 1], my.queue[i]] = [my.queue[i], my.queue[i - 1]]; saveMy(); render(); } return; }
   if (d.delchk) { my.checklist = my.checklist.filter(c => c.id !== d.delchk); saveMy(); render(); return; }
-  if (b.id === "bulkb") { const v = Math.round(+$("bulkv").value); if (v > 0) { for (const x of brawlers()) if (x.trophies < v) my.goals[x.id] = v; saveMy(); render(); } return; }
-  if (b.id === "bulkc") { my.goals = {}; saveMy(); render(); return; }
+  if (b.id === "bulkb") { const v = Math.round(+$("bulkv").value); if (v > 0) { bulkV = v; let n = 0; for (const x of brawlers()) if (x.trophies < v) { my.goals[x.id] = v; n++; } bulkMsg = n ? t("bulkDone", { n, v: fmt(v) }) : t("bulkNone", { v: fmt(v) }); saveMy(); render(); } return; }
+  if (b.id === "more") { closeN += 6; render(); return; }
+  if (b.id === "bulkc") { my.goals = {}; bulkMsg = t("goalsCleared"); saveMy(); render(); return; }
   if (b.id === "cpy") { const ok = () => $("amsg").textContent = t("copied"), ko = () => $("amsg").textContent = t("copyFail"); try { navigator.clipboard.writeText($("bk").value).then(ok, ko); } catch { ko(); } return; }
   if (b.id === "imp") { try { const v = JSON.parse($("bk").value); if (typeof v !== "object" || !v) throw 0; my = { ...my, ...v }; saveMy(); render(); $("amsg").textContent = t("imported"); } catch { $("amsg").textContent = t("badBackup"); } return; }
   if (b.id === "rstchk") { my.checklist = DEFAULT_CHECK; saveMy(); $("amsg").textContent = t("tasksRestored"); return; }
@@ -467,9 +648,13 @@ document.addEventListener("change", e => {
   else if (el.id === "avgset") { const v = +el.value; settings.avg = v > 0 ? v : null; saveSettings(); }
   else if (el.id === "player") { settings.player = el.value; saveSettings(); loadPlayer(); }
   else if (el.id === "cmpSel") { cmpTag = el.value; render(); }
+  else if (el.id === "clubSort") { settings.clubSort = el.value; saveSettings(); render(); }
+  else if (el.id === "proMode") { settings.proMode = el.value; saveSettings(); render(); }
+  else if (d.ch != null || d.ct != null) { const c = (my.coll || DEFAULT_COLL).map(x => ({ ...x })), i = +(d.ch ?? d.ct), v = Math.max(0, Math.round(+el.value || 0)); if (d.ch != null) c[i].have = v; else c[i].total = v; my.coll = c; saveMy(); render(); }
 });
-document.addEventListener("input", e => { if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
+document.addEventListener("input", e => { if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
+  if (e.target.id === "addcoll") { e.preventDefault(); const v = $("colltxt").value.trim(); if (!v) return; my.coll = [...(my.coll || DEFAULT_COLL), { id: "u" + Date.now(), text: v, have: 0, total: 0 }]; saveMy(); render(); return; }
   if (e.target.id !== "addchk") return;
   e.preventDefault(); const v = $("chktxt").value.trim(); if (!v) return;
   my.checklist = [...my.checklist, { id: "u" + Date.now(), text: v }]; saveMy(); render();
@@ -484,6 +669,19 @@ async function loadPlayer() {
   if (P) { my.queue = my.queue.filter(id => { const b = byId(id); return b && b.trophies < target(b); }); saveMy(); }
   render();
 }
+let refreshing = false;
+async function refresh() {
+  if (refreshing) return; refreshing = true;
+  const btn = $("refresh"); btn.classList.add("spin");
+  const before = meta?.updatedAt;
+  for (const k in D) delete D[k];
+  for (const k in others) delete others[k];
+  await init();
+  btn.classList.remove("spin"); refreshing = false;
+  const next = meta?.updatedAt ? Math.max(1, Math.round((new Date(meta.updatedAt).getTime() + 20 * 60e3 - Date.now()) / 60000)) : null;
+  toast(meta?.updatedAt && meta.updatedAt !== before ? t("refNew") : t("refSame", { n: next ?? 20 }));
+}
+function toast(msg) { const el = $("toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 4500); }
 async function init() {
   chrome();
   try { meta = await getJSON("data/meta.json"); } catch { meta = null; }

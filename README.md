@@ -57,6 +57,10 @@ Funciona **solo con GitHub y gratis**:
    }
    ```
    - Los tags extra (amigos o pros) aparecen en el selector de jugador y en **Análisis → Comparativa**.
+   - `resetHour`: hora (en tu zona) a la que se reinician las misiones diarias. En España, `9`.
+   - `country`: código de tu país para el ranking nacional de la pestaña Pros (`ES`, `MX`, `AR`…).
+   - `topPros`: cuántos jugadores del top mundial se siguen automáticamente para «Lo que juegan los pros» (15 por defecto).
+   - `pros`: tags extra de pros que quieras seguir siempre, aunque no estén en el top.
    - `timezone`: tu zona horaria, la que decide qué día es «hoy» en el historial.
    - `battleDays`: cuántos días de partidas se guardan.
    - `historyDays`: cuántos días de historial de copas se guardan.
@@ -94,6 +98,7 @@ A partir de aquí se actualiza sola cada ~20 minutos.
 
 - **Ajustes → Hora a la que empieza tu día de juego:** pon la hora a la que se reinician las misiones diarias en tu zona. Las victorias de hoy, los eventos sin jugar y la lista de tareas usan esa hora.
 - **Copas por partida en supervivencia:** déjalo vacío para usar la media real de tus partidas.
+- **↻ Actualizar** (arriba a la derecha): carga lo último que ha descargado GitHub, que trae datos nuevos cada ~20 min.
 - **ES / EN** (arriba a la derecha): cambia el idioma de toda la app; se recuerda en cada dispositivo.
 - Las metas, la cola y la lista de tareas se guardan **en cada dispositivo**. Para pasarlas a otro móvil usa **Ajustes → Copia de seguridad** (Copiar en uno, pegar e Importar en el otro).
 
@@ -107,6 +112,9 @@ A partir de aquí se actualiza sola cada ~20 minutos.
 | **Metas** | Meta actual con partidas de supervivencia que faltan · cola de metas · brawlers más cerca de su hito · meta para todos (p. ej. todos a 750 para la skin) |
 | **Análisis** | % de victorias por modo, brawler y franja horaria · puestos en supervivencia · copas ganadas o perdidas por día · consejos automáticos para mejorar · comparativa con otro jugador de tu `config.json` (amigo o pro) |
 | **Brawlers** | Todos tus brawlers con copas, siguiente hito (500 emotes, 750 skin, 1000 Prestigio 1 y +1 prestigio cada 1000), poder, récord y cuánto has subido hoy. Filtros y meta propia por brawler |
+| **Club** | Tu club con todos sus miembros, cargos, copas y cuánto ha subido cada uno hoy y esta semana |
+| **Colección** | Brawlers desbloqueados, nivel 11, skins de 750, prestigios, gadgets, habilidades estelares, hipercargas y equipamientos · lo que le falta a cada brawler · contadores manuales de skins, pines, iconos, sprays y títulos |
+| **Pros** | Ranking mundial y de tu país (top 200) con buscador por nombre · seguir pros con ★ y compararte con ellos en Análisis · lo que juegan los mejores (brawlers más elegidos y su % de victorias, por modo) |
 | **Historial** | Gráfica de copas totales por día, cambios diarios y los brawlers que más has subido en la semana |
 | **Ajustes** | Hora de reinicio, media de copas, copia de seguridad |
 
