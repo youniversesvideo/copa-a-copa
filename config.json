@@ -1,6 +1,10 @@
 {
   "tags": ["#2VQRL22VL8"],
   "timezone": "Europe/Madrid",
+  "resetHour": 9,
+  "country": "ES",
+  "topPros": 15,
+  "pros": [],
   "battleDays": 21,
   "historyDays": 400
 }

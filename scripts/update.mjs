@@ -12,21 +12,25 @@ const KEY = process.env.BS_API_KEY;
 const readJSON = async (p, fallback) => { try { return JSON.parse(await readFile(p, "utf8")); } catch { return fallback; } };
 const writeJSON = async (p, v) => { await mkdir(dirname(p), { recursive: true }); await writeFile(p, JSON.stringify(v)); };
 const normTag = t => String(t).trim().toUpperCase().replace(/^#/, "").replace(/O/g, "0");
+const enc = tag => encodeURIComponent("#" + normTag(tag));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function api(path) {
   if (process.env.BS_MOCK) return (await import("./mock.mjs")).mock(path);
-  const res = await fetch(BASE + path, { headers: { Authorization: "Bearer " + KEY, Accept: "application/json" } });
-  if (!res.ok) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(BASE + path, { headers: { Authorization: "Bearer " + KEY, Accept: "application/json" } });
+    if (res.ok) return res.json();
+    if (res.status === 429 && attempt < 2) { await sleep(1500); continue; }
     let reason = "";
     try { const j = await res.json(); reason = j.reason || j.message || ""; } catch {}
     throw new Error(`HTTP ${res.status} ${reason} en ${path}`);
   }
-  return res.json();
 }
 
 // "20261210T201500.000Z" -> Date
 const parseBT = s => new Date(s.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/, "$1-$2-$3T$4:$5:$6"));
 const dayIn = (date, tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+const names = arr => (arr || []).map(x => x?.name).filter(Boolean);
 
 function slimBattle(b, tag) {
   const me = "#" + tag;
@@ -44,43 +48,126 @@ function slimBattle(b, tag) {
     br: brawler ? { id: brawler.id, name: brawler.name, tr: brawler.trophies ?? null } : null
   };
 }
-
-async function updatePlayer(rawTag, cfg) {
-  const tag = normTag(rawTag);
-  const dir = join(DATA, tag);
-  const enc = encodeURIComponent("#" + tag);
-  const [player, log] = await Promise.all([api(`/players/${enc}`), api(`/players/${enc}/battlelog`)]);
-
-  const slimPlayer = {
+function isWin(b) {
+  if (b.result === "victory") return true;
+  if (b.result === "defeat" || b.result === "draw") return false;
+  if (b.rank != null) return /solo/i.test(b.mode || b.ev?.mode || "") ? b.rank <= 4 : b.rank <= 2;
+  return (b.tc || 0) > 0;
+}
+function mergeBattles(old, items, tag, days) {
+  const byTime = new Map(old.map(b => [b.t, b]));
+  for (const b of items || []) if (b.battleTime) byTime.set(b.battleTime, slimBattle(b, tag));
+  const cutoff = Date.now() - days * 864e5;
+  return [...byTime.values()].filter(b => parseBT(b.t).getTime() >= cutoff).sort((a, b) => b.t.localeCompare(a.t));
+}
+function slimPlayer(player) {
+  return {
     tag: player.tag, name: player.name, nameColor: player.nameColor || null,
     trophies: player.trophies, highestTrophies: player.highestTrophies, expLevel: player.expLevel,
     wins3v3: player["3vs3Victories"] ?? null, soloWins: player.soloVictories ?? null, duoWins: player.duoVictories ?? null,
     club: player.club?.name ? { tag: player.club.tag, name: player.club.name } : null,
-    brawlers: (player.brawlers || []).map(b => ({ id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies }))
+    brawlers: (player.brawlers || []).map(b => ({
+      id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies,
+      gadgets: names(b.gadgets), starPowers: names(b.starPowers), gears: names(b.gears),
+      hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null
+    }))
   };
-  await writeJSON(join(dir, "player.json"), slimPlayer);
+}
+
+async function updatePlayer(rawTag, cfg) {
+  const tag = normTag(rawTag);
+  const dir = join(DATA, tag);
+  const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
+  const sp = slimPlayer(player);
+  await writeJSON(join(dir, "player.json"), sp);
 
   // Partidas: el juego solo da las ~25 últimas, así que las vamos acumulando.
-  const old = await readJSON(join(dir, "battles.json"), []);
-  const byTime = new Map(old.map(b => [b.t, b]));
-  for (const b of log.items || []) if (b.battleTime) byTime.set(b.battleTime, slimBattle(b, tag));
-  const cutoff = Date.now() - cfg.battleDays * 864e5;
-  const battles = [...byTime.values()].filter(b => parseBT(b.t).getTime() >= cutoff).sort((a, b) => b.t.localeCompare(a.t));
+  const battles = mergeBattles(await readJSON(join(dir, "battles.json"), []), log.items, tag, cfg.battleDays);
   await writeJSON(join(dir, "battles.json"), battles);
 
   // Historial diario: una foto por día (se sobrescribe la de hoy en cada pasada).
   const hist = await readJSON(join(dir, "history.json"), { days: {} });
   const today = dayIn(new Date(), cfg.timezone);
-  hist.days[today] = { total: slimPlayer.trophies, b: Object.fromEntries(slimPlayer.brawlers.map(b => [b.id, b.trophies])) };
+  hist.days[today] = { total: sp.trophies, b: Object.fromEntries(sp.brawlers.map(b => [b.id, b.trophies])) };
   const keep = Object.keys(hist.days).sort().slice(-cfg.historyDays);
   hist.days = Object.fromEntries(keep.map(k => [k, hist.days[k]]));
   await writeJSON(join(dir, "history.json"), hist);
 
-  return { tag, name: slimPlayer.name, trophies: slimPlayer.trophies };
+  return { tag: "#" + tag, name: sp.name, trophies: sp.trophies, club: sp.club?.tag || null };
+}
+
+// Club: miembros y su historial diario de copas.
+async function updateClub(clubTag, cfg) {
+  const ct = normTag(clubTag);
+  const c = await api(`/clubs/${enc(ct)}`);
+  const club = {
+    tag: c.tag, name: c.name, description: c.description || "", type: c.type || null, trophies: c.trophies, requiredTrophies: c.requiredTrophies ?? null,
+    members: (c.members || []).map(m => ({ tag: m.tag, name: m.name, role: m.role, trophies: m.trophies, nameColor: m.nameColor || null }))
+  };
+  await writeJSON(join(DATA, "clubs", ct + ".json"), club);
+  const hp = join(DATA, "clubs", ct + "-history.json");
+  const hist = await readJSON(hp, { days: {} });
+  hist.days[dayIn(new Date(), cfg.timezone)] = { total: club.trophies, m: Object.fromEntries(club.members.map(m => [m.tag, m.trophies])) };
+  const keep = Object.keys(hist.days).sort().slice(-120);
+  hist.days = Object.fromEntries(keep.map(k => [k, hist.days[k]]));
+  await writeJSON(hp, hist);
+}
+
+// Catálogo de brawlers (para saber cuántos gadgets, habilidades e hipercargas existen).
+async function updateCatalogue() {
+  const r = await api("/brawlers?limit=500");
+  const list = (r.items || r || []).map(b => ({ id: b.id, name: b.name, gadgets: names(b.gadgets), starPowers: names(b.starPowers), hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null }));
+  await writeJSON(join(DATA, "brawlers.json"), list);
+}
+
+// Rankings y pros: cada ~2 horas para no abusar del proxy gratuito.
+async function updatePros(cfg) {
+  const pm = join(DATA, "pros", "meta.json");
+  const last = await readJSON(pm, { lastRun: null });
+  if (!process.env.FORCE_PROS && last.lastRun && Date.now() - new Date(last.lastRun) < 110 * 60e3) return "skip";
+  const slimRank = r => (r.items || []).map(p => ({ rank: p.rank, tag: p.tag, name: p.name, trophies: p.trophies, club: p.club?.name || null }));
+  const global = slimRank(await api("/rankings/global/players?limit=200"));
+  await writeJSON(join(DATA, "rankings", "global.json"), global);
+  let local = [];
+  if (cfg.country) { try { local = slimRank(await api(`/rankings/${encodeURIComponent(cfg.country)}/players?limit=200`)); await writeJSON(join(DATA, "rankings", cfg.country + ".json"), local); } catch (e) { console.error("✗ ranking", cfg.country, e.message); } }
+
+  const wanted = new Map();
+  for (const t of cfg.pros || []) wanted.set(normTag(t), null);
+  for (const p of global.slice(0, cfg.topPros)) wanted.set(normTag(p.tag), p);
+  const pros = [];
+  for (const [tag, rk] of wanted) {
+    try {
+      const f = join(DATA, "pros", tag + ".json");
+      const old = await readJSON(f, { battles: [] });
+      let info = rk ? { name: rk.name, trophies: rk.trophies, club: rk.club, rank: rk.rank } : null;
+      if (!info) { const p = await api(`/players/${enc(tag)}`); info = { name: p.name, trophies: p.trophies, club: p.club?.name || null, rank: global.find(g => normTag(g.tag) === tag)?.rank ?? null }; }
+      const log = await api(`/players/${enc(tag)}/battlelog`);
+      const battles = mergeBattles(old.battles || [], log.items, tag, 7);
+      await writeJSON(f, { tag: "#" + tag, ...info, battles });
+      pros.push({ tag: "#" + tag, ...info, battles });
+    } catch (e) { console.error("✗ pro", tag, e.message); }
+  }
+  // Lo que juegan los pros (últimos 3 días): elecciones y % de victorias por brawler.
+  const since = Date.now() - 3 * 864e5, picks = new Map(), byMode = {};
+  for (const p of pros) for (const b of p.battles) {
+    if (!b.br || parseBT(b.t).getTime() < since) continue;
+    const k = b.br.name, w = isWin(b) ? 1 : 0;
+    const x = picks.get(k) || { name: k, n: 0, w: 0 }; x.n++; x.w += w; picks.set(k, x);
+    const m = b.mode || b.ev?.mode || "unknown"; byMode[m] ??= {}; const y = byMode[m][k] || { name: k, n: 0, w: 0 }; y.n++; y.w += w; byMode[m][k] = y;
+  }
+  const top = o => Object.values(o).sort((a, b) => b.n - a.n).slice(0, 8);
+  await writeJSON(join(DATA, "pros", "summary.json"), {
+    updatedAt: new Date().toISOString(),
+    pros: pros.map(p => ({ tag: p.tag, name: p.name, trophies: p.trophies, club: p.club, rank: p.rank, games: p.battles.length, wr: p.battles.length ? Math.round(p.battles.filter(isWin).length / p.battles.length * 100) : null, fav: Object.entries(p.battles.reduce((a, b) => (b.br && (a[b.br.name] = (a[b.br.name] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1])[0]?.[0] || null })),
+    picks: [...picks.values()].sort((a, b) => b.n - a.n).slice(0, 30),
+    byMode: Object.fromEntries(Object.entries(byMode).map(([m, o]) => [m, top(o)]))
+  });
+  await writeJSON(pm, { lastRun: new Date().toISOString() });
+  return pros.length;
 }
 
 async function main() {
-  const cfg = { timezone: "Europe/Madrid", battleDays: 21, historyDays: 400, ...(await readJSON(join(ROOT, "config.json"), {})) };
+  const cfg = { timezone: "Europe/Madrid", resetHour: 9, country: "ES", topPros: 15, pros: [], battleDays: 21, historyDays: 400, ...(await readJSON(join(ROOT, "config.json"), {})) };
   const meta = await readJSON(join(DATA, "meta.json"), { players: [] });
   if (!KEY && !process.env.BS_MOCK) {
     console.warn("⚠️  Falta el secreto BS_API_KEY: se publica la web sin actualizar datos.");
@@ -105,19 +192,23 @@ async function main() {
       if (prev) players.push(prev);
     }
   }
+  for (const ct of [...new Set(players.map(p => p.club).filter(Boolean))]) {
+    try { await updateClub(ct, cfg); console.log("✓ club", ct); } catch (e) { console.error("✗ club", ct, e.message); errors.push("club: " + e.message); }
+  }
   try {
     const rot = await api("/events/rotation");
     const list = (Array.isArray(rot) ? rot : rot.items || []).map(r => ({ start: r.startTime, end: r.endTime, slot: r.slotId, ev: { id: r.event?.id, mode: r.event?.mode, map: r.event?.map } }));
     await writeJSON(join(DATA, "rotation.json"), list);
   } catch (e) { console.error("✗ rotación", e.message); errors.push("rotación: " + e.message); }
+  try { await updateCatalogue(); } catch (e) { console.error("✗ catálogo", e.message); }
+  try { const r = await updatePros(cfg); console.log("✓ pros", r); } catch (e) { console.error("✗ pros", e.message); }
 
   await writeJSON(join(DATA, "meta.json"), {
     updatedAt: new Date().toISOString(),
-    timezone: cfg.timezone,
-    players: players.map(p => ({ tag: p.tag?.startsWith("#") ? p.tag : "#" + p.tag, name: p.name, trophies: p.trophies })),
+    timezone: cfg.timezone, resetHour: cfg.resetHour, country: cfg.country,
+    players: players.map(p => ({ tag: p.tag?.startsWith("#") ? p.tag : "#" + p.tag, name: p.name, trophies: p.trophies, club: p.club || null })),
     error: errors.length ? errors.join(" · ") : null
   });
-  if (errors.length && !players.length) process.exitCode = 0; // publicamos igualmente para ver el aviso en la web
 }
 
 main().catch(e => { console.error(e); process.exitCode = 1; });
