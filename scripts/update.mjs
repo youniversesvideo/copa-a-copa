@@ -131,6 +131,44 @@ async function updateCatalogue() {
   await writeJSON(join(DATA, "brawlers.json"), list);
 }
 
+// Fichas de brawlers y modos (BrawlAPI, pública y sin clave): descripciones, clase, rareza, gadgets y habilidades.
+async function updateInfo() {
+  const get = async u => { const r = await fetch(u, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error(`HTTP ${r.status} en ${u}`); return r.json(); };
+  const br = await get("https://api.brawlapi.com/v1/brawlers");
+  const item = x => ({ id: x.id, name: x.name, desc: x.description || "" });
+  await writeJSON(join(DATA, "brawlers-info.json"), (br.list || br).map(b => ({
+    id: b.id, name: b.name, cls: b.class?.name || null, rarity: b.rarity ? { name: b.rarity.name, color: b.rarity.color } : null,
+    desc: b.description || "", link: b.link || null, sp: (b.starPowers || []).map(item), g: (b.gadgets || []).map(item)
+  })));
+  const gm = await get("https://api.brawlapi.com/v1/gamemodes");
+  await writeJSON(join(DATA, "gamemodes.json"), Object.fromEntries((gm.list || gm).map(m => [String(m.scHash || m.hash).toLowerCase(), { id: m.id, name: m.name, color: m.color || m.bgColor || null }])));
+}
+
+// Seguimiento de los miembros del club: partidas de la última semana (cada ~2 h).
+async function updateClubMembers(ct, cfg) {
+  const id = normTag(ct);
+  const club = await readJSON(join(DATA, "clubs", id + ".json"), null);
+  if (!club) return 0;
+  const fp = join(DATA, "clubs", id + "-battles.json");
+  const store = await readJSON(fp, {});
+  const out = {};
+  for (const m of club.members) {
+    const tag = normTag(m.tag);
+    try { const log = await api(`/players/${enc(tag)}/battlelog`); out[m.tag] = mergeBattles(store[m.tag] || [], log.items, tag, 8); }
+    catch (e) { out[m.tag] = store[m.tag] || []; }
+  }
+  await writeJSON(fp, out);
+  const since = Date.now() - 7 * 864e5, today0 = new Date(dayIn(new Date(), cfg.timezone) + "T00:00:00").getTime();
+  const sum = {};
+  for (const [tag, bs] of Object.entries(out)) {
+    const wk = bs.filter(b => parseBT(b.t).getTime() >= since), td = bs.filter(b => parseBT(b.t).getTime() >= today0);
+    const fav = Object.entries(wk.reduce((a, b) => (b.br && (a[b.br.name] = (a[b.br.name] || 0) + 1), a), {})).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    sum[tag] = { g7: wk.length, w7: wk.filter(isWin).length, tc7: wk.reduce((x, b) => x + (b.tc || 0), 0), g1: td.length, w1: td.filter(isWin).length, tc1: td.reduce((x, b) => x + (b.tc || 0), 0), fav, last: bs[0]?.t || null };
+  }
+  await writeJSON(join(DATA, "clubs", id + "-week.json"), { updatedAt: new Date().toISOString(), members: sum });
+  return Object.keys(out).length;
+}
+
 // Rankings y pros: cada ~2 horas para no abusar del proxy gratuito.
 async function updatePros(cfg) {
   const pm = join(DATA, "pros", "meta.json");
@@ -217,7 +255,14 @@ async function main() {
     await writeJSON(join(DATA, "rotation.json"), list);
   } catch (e) { console.error("✗ rotación", e.message); errors.push("rotación: " + e.message); }
   try { await updateCatalogue(); } catch (e) { console.error("✗ catálogo", e.message); }
-  try { const r = await updatePros(cfg); console.log("✓ pros", r); } catch (e) { console.error("✗ pros", e.message); }
+  const pr = await updatePros(cfg).catch(e => { console.error("✗ pros", e.message); return "error"; });
+  console.log("✓ pros", pr);
+  if (pr !== "skip") {
+    try { await updateInfo(); console.log("✓ fichas de brawlers y modos"); } catch (e) { console.error("✗ fichas", e.message); }
+    for (const ct of [...new Set(players.map(p => p.club).filter(Boolean))]) {
+      try { console.log("✓ miembros del club", ct, await updateClubMembers(ct, cfg)); } catch (e) { console.error("✗ miembros", ct, e.message); }
+    }
+  }
 
   await writeJSON(join(DATA, "meta.json"), {
     updatedAt: new Date().toISOString(),
