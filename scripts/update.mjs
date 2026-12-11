@@ -109,6 +109,7 @@ async function updatePlayer(rawTag, cfg) {
   const tag = normTag(rawTag);
   const dir = join(DATA, tag);
   const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
+  await writeJSON(join(DATA, "debug", "raw-" + tag + ".json"), (log.items || []).slice(0, 25)).catch(() => {});
   const sp = slimPlayer(player);
   await writeJSON(join(dir, "player.json"), sp);
 
@@ -419,6 +420,8 @@ function teamMatch(raw) {
   const ty = b.type === "soloRanked" ? "r" : b.type === "ranked" ? "t" : null; if (!ty) return null;
   return { ty, b };
 }
+// Bots: la API los devuelve sin tag real; se filtran para no ensuciar las estadísticas.
+const isBot = p => !p?.tag || !/^#[0289PYLQGRJCUV]{3,}$/.test(p.tag) || /^bot\b/i.test(p.name || "");
 function harvest(items, ownTag, ctx) {
   for (const raw of items || []) {
     const tm = teamMatch(raw); if (!tm) continue;
@@ -435,6 +438,15 @@ function harvest(items, ownTag, ctx) {
     const mode = b.mode || raw.event?.mode || "unknown", map = raw.event?.map || null;
     const A = (ctx.agg[day] ??= { r: { n: 0 }, t: { n: 0 } })[ty];
     A.n++; const mn = A.mn ||= {}; mn[mode] = (mn[mode] || 0) + 1; if (map) { const pn = A.pn ||= {}; pn[map] = (pn[map] || 0) + 1; }
+    if (b.teams.length === 2) {
+      const V = A.v ||= {};
+      const [t0, t1] = b.teams, w0 = (myTeam === 0) === win ? 1 : 0;
+      for (const p of t0) for (const q of t1) {
+        const a = p.brawler?.name, c = q.brawler?.name; if (!a || !c || isBot(p) || isBot(q)) continue;
+        const x = (V[a] ||= {})[c] ||= [0, 0]; x[0]++; x[1] += w0;
+        const y = (V[c] ||= {})[a] ||= [0, 0]; y[0]++; y[1] += 1 - w0;
+      }
+    }
     b.teams.forEach((team, i) => {
       const w = (i === myTeam) === win ? 1 : 0;
       for (const p of team) {
@@ -443,13 +455,17 @@ function harvest(items, ownTag, ctx) {
         inc(A.b ||= {}, name);
         inc((A.m ||= {})[mode] ||= {}, name);
         if (map) { inc((A.p ||= {})[map] ||= {}, name); (A.pm ||= {})[map] = mode; }
+        if (isBot(p)) continue;
         if (ty === "r") ctx.foundR.add(p.tag); else if ((p.brawler?.trophies ?? 0) >= 750) ctx.found.add(p.tag);
       }
     });
   }
 }
 async function crawl(cfg, seedLogs) {
-  const per = cfg.crawlPerRun ?? 300, conc = cfg.crawlConcurrency ?? 6;
+  const stF = join(CRAWL, "state.json"), st = await readJSON(stF, { per: cfg.crawlPerRun ?? 300 });
+  const maxPer = cfg.crawlMax ?? 1500, minPer = cfg.crawlMin ?? 100;
+  const per = Math.max(minPer, Math.min(maxPer, st.per || cfg.crawlPerRun || 300)), conc = cfg.crawlConcurrency ?? 6;
+  let limited = 0;
   const poolF = join(CRAWL, "pool.json"), seenF = join(CRAWL, "seen.json");
   const pool = await readJSON(poolF, {}); // tag → último rastreo (ms) o 0
   const seenD = await readJSON(seenF, {}); // día → [claves]
@@ -465,7 +481,7 @@ async function crawl(cfg, seedLogs) {
     while (i < queue.length) {
       const tag = queue[i++], id = normTag(tag);
       try { const log = await api(`/players/${enc(id)}/battlelog`); const before = ctx.foundR.size; harvest(log.items, id, ctx); const rankedPlayer = (log.items || []).some(x => x.battle?.type === "soloRanked"); pool[tag] = Date.now() - (rankedPlayer ? 6 * 3600e3 : 0); ok++; }
-      catch (e) { pool[tag] = Date.now(); fail++; if (/HTTP 404/.test(e.message)) delete pool[tag]; if (/HTTP 429|HTTP 403/.test(e.message)) await sleep(3000); }
+      catch (e) { pool[tag] = Date.now(); fail++; if (/HTTP 404/.test(e.message)) delete pool[tag]; if (/HTTP 429|HTTP 403|HTTP 503/.test(e.message)) { limited++; await sleep(3000 * Math.min(limited, 5)); if (limited >= 25) i = queue.length; } }
       addFound();
     }
   };
@@ -479,6 +495,11 @@ async function crawl(cfg, seedLogs) {
     if (extra) for (const [t] of Object.entries(pool).filter(([, v]) => v > 0).sort((a, b) => a[1] - b[1]).slice(0, extra)) delete pool[t];
   }
   seenD[today] = [...(seenD[today] || []), ...ctx.newSeen];
+  // ritmo adaptativo: si la API empieza a limitar, se baja a la mitad; si todo va bien, se sube un 10 %
+  const rate = (ok + fail) ? fail / (ok + fail) : 0;
+  st.per = limited >= 5 || rate > 0.05 ? Math.round(per / 2) : rate < 0.01 ? Math.round(per * 1.1) : per;
+  st.per = Math.max(minPer, Math.min(maxPer, st.per)); st.last = { at: new Date().toISOString(), per, ok, fail, limited };
+  await writeJSON(stF, st);
   await writeJSON(poolF, pool); await writeJSON(seenF, seenD);
   // suma los agregados nuevos a los ficheros por día
   const merge = (dst, src) => { for (const [k, v] of Object.entries(src)) { if (Array.isArray(v)) { const x = dst[k] ||= [0, 0]; x[0] += v[0]; x[1] += v[1]; } else if (typeof v === "object") merge(dst[k] ||= {}, v); else if (k === "n") dst.n = (dst.n || 0) + v; else dst[k] = v; } };
@@ -486,7 +507,7 @@ async function crawl(cfg, seedLogs) {
   // borra días viejos
   const { readdir, unlink } = await import("node:fs/promises");
   for (const f of await readdir(CRAWL)) { const m = f.match(/^agg-(\d{4}-\d{2}-\d{2})\.json$/); if (m && Date.now() - new Date(m[1]) > 8 * 864e5) await unlink(join(CRAWL, f)); }
-  return { ok, fail, pool: Object.keys(pool).length, matches: ctx.newSeen.length };
+  return { ok, fail, limited, per, next: st.per, pool: Object.keys(pool).length, matches: ctx.newSeen.length };
 }
 // Junta los últimos 7 días del rastreo en stats.json (mismo formato que usa la web).
 async function crawlStats() {
@@ -503,6 +524,9 @@ async function crawlStats() {
     maps: Object.fromEntries(Object.entries(A.p || {}).map(([k, o]) => [k, { mode: A.pm?.[k] || null, n: A.pn?.[k] || 0, top: list(o).slice(0, 40) }]))
   });
   const all = { n: (tot.r.n || 0) + (tot.t.n || 0) }; for (const ty of ['r', 't']) merge(all, { b: tot[ty].b || {}, m: tot[ty].m || {}, p: tot[ty].p || {}, pm: tot[ty].pm || {}, mn: tot[ty].mn || {}, pn: tot[ty].pn || {} });
+  for (const ty of ['r', 't']) merge(all, { v: tot[ty].v || {} });
+  const mu = V => Object.fromEntries(Object.entries(V || {}).map(([a, o]) => [a, Object.fromEntries(Object.entries(o).filter(([, x]) => x[0] >= 20))]).filter(([, o]) => Object.keys(o).length));
+  await writeJSON(join(DATA, "matchups.json"), { updatedAt: new Date().toISOString(), days: files.length, all: mu(all.v), trophy: mu(tot.t.v), ranked: mu(tot.r.v) });
   return { all: build(all), trophy: build(tot.t), ranked: build(tot.r), days: files.length };
 }
 
