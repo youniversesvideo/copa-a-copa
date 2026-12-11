@@ -71,7 +71,7 @@ const brawlerExtras = b => ({
 });
 function slimPlayer(player) {
   return {
-    tag: player.tag, name: player.name, nameColor: player.nameColor || null,
+    tag: player.tag, name: player.name, nameColor: player.nameColor || null, icon: player.icon?.id ?? null,
     trophies: player.trophies, highestTrophies: player.highestTrophies, expLevel: player.expLevel,
     wins3v3: player["3vs3Victories"] ?? null, soloWins: player.soloVictories ?? null, duoWins: player.duoVictories ?? null,
     club: player.club?.name ? { tag: player.club.tag, name: player.club.name } : null,
@@ -112,8 +112,8 @@ async function updateClub(clubTag, cfg) {
   const ct = normTag(clubTag);
   const c = await api(`/clubs/${enc(ct)}`);
   const club = {
-    tag: c.tag, name: c.name, description: c.description || "", type: c.type || null, trophies: c.trophies, requiredTrophies: c.requiredTrophies ?? null,
-    members: (c.members || []).map(m => ({ tag: m.tag, name: m.name, role: m.role, trophies: m.trophies, nameColor: m.nameColor || null }))
+    tag: c.tag, name: c.name, badge: c.badgeId ?? null, description: c.description || "", type: c.type || null, trophies: c.trophies, requiredTrophies: c.requiredTrophies ?? null,
+    members: (c.members || []).map(m => ({ tag: m.tag, name: m.name, role: m.role, trophies: m.trophies, nameColor: m.nameColor || null, icon: m.icon?.id ?? null }))
   };
   await writeJSON(join(DATA, "clubs", ct + ".json"), club);
   const hp = join(DATA, "clubs", ct + "-history.json");
@@ -136,7 +136,7 @@ async function updatePros(cfg) {
   const pm = join(DATA, "pros", "meta.json");
   const last = await readJSON(pm, { lastRun: null });
   if (!process.env.FORCE_PROS && last.lastRun && Date.now() - new Date(last.lastRun) < 110 * 60e3) return "skip";
-  const slimRank = r => (r.items || []).map(p => ({ rank: p.rank, tag: p.tag, name: p.name, trophies: p.trophies, club: p.club?.name || null }));
+  const slimRank = r => (r.items || []).map(p => ({ rank: p.rank, tag: p.tag, name: p.name, trophies: p.trophies, club: p.club?.name || null, icon: p.icon?.id ?? null }));
   const global = slimRank(await api("/rankings/global/players?limit=200"));
   await writeJSON(join(DATA, "rankings", "global.json"), global);
   let local = [];
