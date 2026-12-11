@@ -859,8 +859,9 @@ function suggestions(limit = 3) {
   cand.sort((a, b) => b.score - a.score);
   const out = [], usedB = new Set(), usedE = new Map();
   for (const c of cand) {
-    if (usedB.has(c.b.id) || (usedE.get(c.e.ev.id) || 0) >= 2) continue;
-    out.push(c); usedB.add(c.b.id); usedE.set(c.e.ev.id, (usedE.get(c.e.ev.id) || 0) + 1);
+    const mk = c.e.ev.mode;
+    if (usedB.has(c.b.id) || (usedE.get(mk) || 0) >= 1) continue;
+    out.push(c); usedB.add(c.b.id); usedE.set(mk, (usedE.get(mk) || 0) + 1);
     if (out.length >= limit) break;
   }
   return out;
