@@ -380,11 +380,110 @@ async function updateStats(cfg) {
   // formato real de cada evento (equipos x jugadores), útil para modos poco documentados
   const formats = {};
   for (const b of all) { const m = b.ev?.mode; if (!m || !b.ts) continue; formats[m] ??= {}; formats[m][b.ts] = (formats[m][b.ts] || 0) + 1; }
+  const cs = await crawlStats().catch(() => null);
+  const pool = Object.keys(await readJSON(join(CRAWL, "pool.json"), {})).length;
+  if (cs && cs.all.games >= 500) {
+    await writeJSON(join(DATA, "stats.json"), { updatedAt: new Date().toISOString(), days: cs.days, source: "crawl", players: pool, ...cs.all, split: { trophy: cs.trophy, ranked: cs.ranked }, formats });
+    return cs.all.games;
+  }
   await writeJSON(join(DATA, "stats.json"), {
     updatedAt: new Date().toISOString(), days: 7, players: players.size,
     ...build(all), split: { trophy: build(all.filter(b => b.type === "ranked")), ranked: build(all.filter(b => b.type === "soloRanked")) }, formats
   });
   return all.length;
+}
+
+
+// ───────── Rastreo de partidas (estadísticas de la comunidad) ─────────
+// De cada partida por equipos con resultado se sacan los brawlers de los dos equipos (ganadores y perdedores),
+// así un solo historial da hasta 6 (o 10) datos. Los jugadores de esas partidas se añaden a una cola para seguir rastreando.
+const CRAWL = join(DATA, "crawl");
+const h32 = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+function teamMatch(raw) {
+  const b = raw.battle; if (!b?.teams || !b.result || b.result === "draw") return null;
+  const ty = b.type === "soloRanked" ? "r" : b.type === "ranked" ? "t" : null; if (!ty) return null;
+  return { ty, b };
+}
+function harvest(items, ownTag, ctx) {
+  for (const raw of items || []) {
+    const tm = teamMatch(raw); if (!tm) continue;
+    const { ty, b } = tm;
+    const t = parseBT(raw.battleTime); if (Date.now() - t.getTime() > 7 * 864e5) continue;
+    const tags = b.teams.flat().map(p => p.tag).sort();
+    const key = h32(raw.battleTime + tags.join(""));
+    if (ctx.seen.has(key)) continue;
+    ctx.seen.add(key); ctx.newSeen.push(key);
+    const myTeam = b.teams.findIndex(team => team.some(p => p.tag === "#" + ownTag));
+    if (myTeam < 0) continue;
+    const win = b.result === "victory";
+    const day = dayIn(t, "UTC");
+    const mode = b.mode || raw.event?.mode || "unknown", map = raw.event?.map || null;
+    const A = (ctx.agg[day] ??= { r: { n: 0 }, t: { n: 0 } })[ty];
+    A.n++; const mn = A.mn ||= {}; mn[mode] = (mn[mode] || 0) + 1; if (map) { const pn = A.pn ||= {}; pn[map] = (pn[map] || 0) + 1; }
+    b.teams.forEach((team, i) => {
+      const w = (i === myTeam) === win ? 1 : 0;
+      for (const p of team) {
+        const name = p.brawler?.name; if (!name) continue;
+        const inc = (o, k) => { const x = o[k] ||= [0, 0]; x[0]++; x[1] += w; };
+        inc(A.b ||= {}, name);
+        inc((A.m ||= {})[mode] ||= {}, name);
+        if (map) { inc((A.p ||= {})[map] ||= {}, name); (A.pm ||= {})[map] = mode; }
+        if (ty === "r" || (p.brawler?.trophies ?? 0) >= 750) ctx.found.add(p.tag);
+      }
+    });
+  }
+}
+async function crawl(cfg, seedLogs) {
+  const per = cfg.crawlPerRun ?? 300, conc = cfg.crawlConcurrency ?? 6;
+  const poolF = join(CRAWL, "pool.json"), seenF = join(CRAWL, "seen.json");
+  const pool = await readJSON(poolF, {}); // tag → último rastreo (ms) o 0
+  const seenD = await readJSON(seenF, {}); // día → [claves]
+  const today = new Date().toISOString().slice(0, 10);
+  for (const d of Object.keys(seenD)) if (Date.now() - new Date(d) > 8 * 864e5) delete seenD[d];
+  const ctx = { seen: new Set(Object.values(seenD).flat()), newSeen: [], agg: {}, found: new Set() };
+  for (const [tag, items] of seedLogs) harvest(items, tag, ctx);
+  for (const t of ctx.found) if (!(t in pool)) pool[t] = 0;
+  const queue = Object.entries(pool).sort((a, b) => a[1] - b[1]).slice(0, per).map(([t]) => t);
+  let ok = 0, fail = 0, i = 0;
+  const worker = async () => {
+    while (i < queue.length) {
+      const tag = queue[i++], id = normTag(tag);
+      try { const log = await api(`/players/${enc(id)}/battlelog`); harvest(log.items, id, ctx); pool[tag] = Date.now(); ok++; }
+      catch (e) { pool[tag] = Date.now(); fail++; if (/HTTP 404/.test(e.message)) delete pool[tag]; if (/HTTP 429|HTTP 403/.test(e.message)) await sleep(3000); }
+      for (const t of ctx.found) if (!(t in pool)) pool[t] = 0;
+      ctx.found.clear();
+    }
+  };
+  await Promise.all(Array.from({ length: conc }, worker));
+  // limita la cola: quita los más antiguos ya rastreados si pasa del máximo
+  const max = cfg.crawlPool ?? 20000, ent = Object.entries(pool);
+  if (ent.length > max) { ent.sort((a, b) => b[1] - a[1]); for (const [t] of ent.slice(max)) delete pool[t]; }
+  seenD[today] = [...(seenD[today] || []), ...ctx.newSeen];
+  await writeJSON(poolF, pool); await writeJSON(seenF, seenD);
+  // suma los agregados nuevos a los ficheros por día
+  const merge = (dst, src) => { for (const [k, v] of Object.entries(src)) { if (Array.isArray(v)) { const x = dst[k] ||= [0, 0]; x[0] += v[0]; x[1] += v[1]; } else if (typeof v === "object") merge(dst[k] ||= {}, v); else if (k === "n") dst.n = (dst.n || 0) + v; else dst[k] = v; } };
+  for (const [day, a] of Object.entries(ctx.agg)) { const f = join(CRAWL, "agg-" + day + ".json"); const cur = await readJSON(f, {}); merge(cur, a); await writeJSON(f, cur); }
+  // borra días viejos
+  const { readdir, unlink } = await import("node:fs/promises");
+  for (const f of await readdir(CRAWL)) { const m = f.match(/^agg-(\d{4}-\d{2}-\d{2})\.json$/); if (m && Date.now() - new Date(m[1]) > 8 * 864e5) await unlink(join(CRAWL, f)); }
+  return { ok, fail, pool: Object.keys(pool).length, matches: ctx.newSeen.length };
+}
+// Junta los últimos 7 días del rastreo en stats.json (mismo formato que usa la web).
+async function crawlStats() {
+  const { readdir } = await import("node:fs/promises");
+  const tot = { r: { n: 0 }, t: { n: 0 } };
+  const merge = (dst, src) => { for (const [k, v] of Object.entries(src)) { if (Array.isArray(v)) { const x = dst[k] ||= [0, 0]; x[0] += v[0]; x[1] += v[1]; } else if (typeof v === "object") merge(dst[k] ||= {}, v); else if (k === "n") dst.n = (dst.n || 0) + v; else dst[k] = v; } };
+  let files = [];
+  try { files = (await readdir(CRAWL)).filter(f => /^agg-/.test(f)).sort().slice(-7); } catch {}
+  for (const f of files) { const a = await readJSON(join(CRAWL, f), {}); for (const ty of ["r", "t"]) if (a[ty]) merge(tot[ty], a[ty]); }
+  const list = o => Object.entries(o || {}).map(([name, [n, w]]) => ({ name, n, w })).sort((a, b) => b.n - a.n);
+  const build = A => ({
+    games: A.n || 0, brawlers: list(A.b),
+    modes: Object.fromEntries(Object.entries(A.m || {}).map(([m, o]) => [m, { n: A.mn?.[m] || 0, top: list(o).slice(0, 40) }])),
+    maps: Object.fromEntries(Object.entries(A.p || {}).map(([k, o]) => [k, { mode: A.pm?.[k] || null, n: A.pn?.[k] || 0, top: list(o).slice(0, 40) }]))
+  });
+  const all = { n: (tot.r.n || 0) + (tot.t.n || 0) }; for (const ty of ['r', 't']) merge(all, { b: tot[ty].b || {}, m: tot[ty].m || {}, p: tot[ty].p || {}, pm: tot[ty].pm || {}, mn: tot[ty].mn || {}, pn: tot[ty].pn || {} });
+  return { all: build(all), trophy: build(tot.t), ranked: build(tot.r), days: files.length };
 }
 
 // Seguimiento de los miembros del club: partidas de la última semana (cada ~2 h).
@@ -397,7 +496,7 @@ async function updateClubMembers(ct, cfg) {
   const out = {};
   for (const m of club.members) {
     const tag = normTag(m.tag);
-    try { const log = await api(`/players/${enc(tag)}/battlelog`); out[m.tag] = mergeBattles(store[m.tag] || [], log.items, tag, 8); }
+    try { const log = await api(`/players/${enc(tag)}/battlelog`); SEEDS.push([tag, log.items]); out[m.tag] = mergeBattles(store[m.tag] || [], log.items, tag, 8); }
     catch (e) { out[m.tag] = store[m.tag] || []; }
   }
   await writeJSON(fp, out);
@@ -413,6 +512,7 @@ async function updateClubMembers(ct, cfg) {
 }
 
 // Rankings y pros: cada ~2 horas para no abusar del proxy gratuito.
+const SEEDS = [];
 async function updatePros(cfg) {
   const pm = join(DATA, "pros", "meta.json");
   const last = await readJSON(pm, { lastRun: null });
@@ -439,6 +539,7 @@ async function updatePros(cfg) {
       let info = rk ? { name: rk.name, trophies: rk.trophies, club: rk.club, rank: rk.local ? null : rk.rank, rankLocal: rk.local ? rk.rank : (local.find(x => normTag(x.tag) === tag)?.rank ?? null) } : null;
       if (!info) { const p = await api(`/players/${enc(tag)}`); info = { name: p.name, trophies: p.trophies, club: p.club?.name || null, rank: global.find(g => normTag(g.tag) === tag)?.rank ?? null }; }
       const log = await api(`/players/${enc(tag)}/battlelog`);
+      SEEDS.push([tag, log.items]);
       const battles = mergeBattles(old.battles || [], log.items, tag, 7);
       let profile = old.profile || null;
       if (!profile || !old.profAt || Date.now() - new Date(old.profAt) > 12 * 3600e3) {
@@ -487,6 +588,29 @@ async function updatePros(cfg) {
   return pros.length;
 }
 
+
+// ───────── estado de las fuentes y copia local de imágenes ─────────
+const STATUS = {};
+const mark = (k, ok, msg) => { STATUS[k] = ok ? { ok: new Date().toISOString() } : { err: String(msg || "error").slice(0, 160), at: new Date().toISOString() }; };
+async function writeStatus() {
+  const f = join(DATA, "status.json"), old = await readJSON(f, {});
+  for (const [k, v] of Object.entries(STATUS)) old[k] = v.ok ? { ok: v.ok, ...(v.info ? { info: v.info } : {}) } : { ...(old[k] || {}), err: v.err, errAt: v.at };
+  await writeJSON(f, old);
+}
+async function mirrorImages() {
+  const { access } = await import("node:fs/promises");
+  const cat = await readJSON(join(DATA, "brawlers.json"), []), gm = await readJSON(join(DATA, "gamemodes.json"), {});
+  const paths = [...cat.map(b => `brawlers/borderless/${b.id}.png`), ...Object.values(gm).map(m => m?.id && `game-modes/regular/${m.id}.png`).filter(Boolean),
+    ...["Bronze", "Silver", "Gold", "Diamond", "Mythic", "Legendary", "Masters", "Pro"].map(n => `ranked/regular/${n}.png`), ...Array.from({ length: 22 }, (_, i) => `ranked/tiered/${58000000 + i}.png`), "game-modes/regular/48000024.png", "game-modes/regular/48000045.png", "game-modes/regular/48000031.png"];
+  let got = 0;
+  for (const p of paths) {
+    const f = join(DATA, "img", p);
+    try { await access(f); continue; } catch {}
+    try { const r = await fetch("https://cdn.brawlify.com/" + p); if (!r.ok) continue; await mkdir(dirname(f), { recursive: true }); await writeFile(f, Buffer.from(await r.arrayBuffer())); got++; } catch {}
+  }
+  return got;
+}
+
 async function main() {
   const cfg = { timezone: "Europe/Madrid", resetHour: 9, country: "ES", topPros: 15, pros: [], battleDays: 21, historyDays: 400, ...(await readJSON(join(ROOT, "config.json"), {})) };
   const meta = await readJSON(join(DATA, "meta.json"), { players: [] });
@@ -505,9 +629,9 @@ async function main() {
   }
   const players = [], errors = [];
   for (const t of tags) {
-    try { players.push(await updatePlayer(t, cfg)); console.log("✓", t); }
+    try { players.push(await updatePlayer(t, cfg)); console.log("✓", t); mark("api", true); }
     catch (e) {
-      console.error("✗", t, e.message);
+      console.error("✗", t, e.message); mark("api", false, e.message);
       errors.push(`${t}: ${e.message}`);
       const prev = meta.players?.find(p => p.tag === "#" + normTag(t));
       if (prev) players.push(prev);
@@ -523,19 +647,23 @@ async function main() {
   } catch (e) { console.error("✗ rotación", e.message); errors.push("rotación: " + e.message); }
   try { await updateCatalogue(); } catch (e) { console.error("✗ catálogo", e.message); }
   try { await updateMaps(); console.log("✓ mapas"); } catch (e) { console.error("✗ mapas", e.message); }
-  const pr = await updatePros(cfg).catch(e => { console.error("✗ pros", e.message); return "error"; });
+  const pr = await updatePros(cfg).catch(e => { console.error("✗ pros", e.message); mark("pros", false, e.message); return "error"; });
+  if (pr !== "error" && pr !== "skip") mark("pros", true);
   console.log("✓ pros", pr);
   if (pr !== "skip") {
     try { await updateInfo(); console.log("✓ fichas de brawlers y modos"); } catch (e) { console.error("✗ fichas", e.message); }
     for (const ct of [...new Set(players.map(p => p.club).filter(Boolean))]) {
       try { console.log("✓ miembros del club", ct, await updateClubMembers(ct, cfg)); } catch (e) { console.error("✗ miembros", ct, e.message); }
     }
-    try { console.log("✓ catálogo de mapas", await updateMapsAll()); } catch (e) { console.error("✗ catálogo de mapas", e.message); }
-    try { console.log("✓ wiki", await updateWiki()); } catch (e) { console.error("✗ wiki", e.message); }
+    try { console.log("✓ catálogo de mapas", await updateMapsAll()); mark("brawlapi", true); } catch (e) { console.error("✗ catálogo de mapas", e.message); mark("brawlapi", false, e.message); }
+    try { const w = await updateWiki(); console.log("✓ wiki", w); if (w !== "skip") mark("wiki", true); } catch (e) { console.error("✗ wiki", e.message); mark("wiki", false, e.message); }
     try { console.log("✓ ranking por brawler", await updateBrawlerRanks()); } catch (e) { console.error("✗ ranking por brawler", e.message); }
+    try { const c = await crawl(cfg, SEEDS); console.log("✓ rastreo", JSON.stringify(c)); mark("crawl", true); STATUS.crawl.info = c; } catch (e) { console.error("✗ rastreo", e.message); mark("crawl", false, e.message); }
+    try { console.log("✓ imágenes copiadas", await mirrorImages()); mark("cdn", true); } catch (e) { mark("cdn", false, e.message); }
     try { console.log("✓ estadísticas propias", await updateStats(cfg)); } catch (e) { console.error("✗ estadísticas", e.message); }
   }
 
+  await writeStatus().catch(() => {});
   await writeJSON(join(DATA, "meta.json"), {
     updatedAt: new Date().toISOString(),
     timezone: cfg.timezone, resetHour: cfg.resetHour, country: cfg.country, api: cfg.api || null,

@@ -57,16 +57,20 @@ const I18N = {
     allMaps: "Todos los mapas", topClubs: "Top de clubes", clubsSoon: "El ranking de clubes llegará con la próxima actualización (~2 h).", myClub: "Mi club", requiredT: "copas para entrar", clubWeekOnlyOwn: "El resumen semanal solo está disponible para los clubes que sigue la web.",
     moreData: "Más datos del jugador", fame: "Fama", recRobo: "Récord Robo Rumble", recBig: "Récord como Gran Brawler", champ: "Clasificado al Championship", yes: "sí", no: "no", nameColor: "Color del nombre", brawlersMax: "Brawlers al nivel 11", trophiesAvg: "Copas de media por brawler",
     allOpt: "Todos", modeL: "Modo", mapL: "Mapa", clearF: "Quitar filtros", by_br: "Por brawler", by_mode: "Por modo", by_map: "Por mapa",
-    envL: "Entorno", mapBest2: "Mejores brawlers aquí", srcPros: "Pros", srcCom: "Todos (app)", comMapNote: "Calculado con {n} partidas de este mapa que ha recogido la app (pros, clubes y jugadores de la web, 7 días).", comModeNote: "Pocos datos de este mapa: se usan {n} partidas de todo el modo.", mapData: "Datos del mapa", proGamesMap: "Partidas de pros en este mapa (7 días)", comGamesMap: "Partidas recogidas por la app (7 días)", pickTop: "Brawler más fuerte aquí", mapOnBrawlify: "Ver el mapa en Brawlify", mapDataNote: "Estadísticas propias de la app, no oficiales. Mejoran cuantos más jugadores la usan.",
+    envL: "Entorno", mapBest2: "Mejores brawlers aquí", srcPros: "Pros", srcCom: "Comunidad", comMapNote: "Calculado con {n} partidas de este mapa que ha recogido la app (pros, clubes y jugadores de la web, 7 días).", comModeNote: "Pocos datos de este mapa: se usan {n} partidas de todo el modo.", mapData: "Datos del mapa", proGamesMap: "Partidas de pros en este mapa (7 días)", comGamesMap: "Partidas recogidas por la app (7 días)", pickTop: "Brawler más fuerte aquí", mapOnBrawlify: "Ver el mapa en Brawlify", mapDataNote: "Estadísticas propias de la app, no oficiales. Mejoran cuantos más jugadores la usan.",
     sortHint: "Toca una cabecera para ordenar (otra vez para invertir).", missingS: "Faltan",
     favEmpty: "Aún no tienes favoritos. Pulsa la ☆ junto a cualquier jugador (rankings, tu club, su perfil… o el tuyo propio) para seguirlo aquí y compararte con él en Análisis.",
-    patchTitle: "Último parche: quién sube y quién baja", k_buff: "Mejora", k_nerf: "Nerfeo", k_mix: "Cambio", trendTitle: "Tendencia entre los pros", trendSoon: "Las tendencias aparecerán cuando la web lleve unos días guardando datos.", trendFew: "Llevamos {n} días de datos; en cuanto haya 4 se verá la tendencia.", goingUp: "▲ Se juegan más", goingDown: "▼ Se juegan menos", trendNote: "Cambio en la cuota de uso entre los pros respecto a hace 4 días (ventanas de 7 días; pp = puntos porcentuales).", comTop: "Más ganadores según la app ({n} partidas)", comTopNote: "Estadística propia con partidas de pros, clubes y jugadores de la web (7 días, mínimo 30 partidas).",
+    patchTitle: "Último parche: quién sube y quién baja", k_buff: "Mejora", k_nerf: "Nerfeo", k_mix: "Cambio", trendTitle: "Tendencia entre los pros", trendSoon: "Las tendencias aparecerán cuando la web lleve unos días guardando datos.", trendFew: "Llevamos {n} días de datos; en cuanto haya 4 se verá la tendencia.", goingUp: "▲ Se juegan más", goingDown: "▼ Se juegan menos", trendNote: "Cambio en la cuota de uso entre los pros respecto a hace 4 días (ventanas de 7 días; pp = puntos porcentuales).", comTop: "Más ganadores en la comunidad ({n} partidas)", comTopNote: "Estadística propia con partidas de pros, clubes y jugadores de la web (7 días, mínimo 30 partidas).",
     openMap: "Abrir el mapa", openBrawler: "Abrir la ficha del brawler", streamsTitle: "Directos", allStreams: "Todos los directos de Brawl Stars en Twitch", noLive: "Ahora mismo no hay ningún canal de tu lista en directo.", followedChannels: "Canales que sigues ({n} sin emitir)", addChannel: "Añadir canal de Twitch (nombre o enlace)", streamsNote: "Se comprueba cada pocos minutos si están en directo (Twitch, vía decapi.me). Puedes añadir el canal de cualquier jugador; en la página de un pro puedes enlazarlo con su perfil.", liveNow: "En directo", offline: "Sin emitir", proNotFound: "No se ha podido cargar este jugador.", fullProfile: "Perfil completo", proPlays: "Lo que juega ({n} partidas recientes)", proTopBrawlers: "Sus brawlers con más copas", proTopSoon: "Disponible para los pros que sigue la web (se actualiza cada ~2 h).", linkStream: "¿Hace directos?", twitchUser: "Usuario de Twitch", save: "Guardar", saved: "Guardado", linkStreamNote: "Si sabes que este jugador emite en Twitch, pon su usuario y te avisaremos aquí y en Pros cuando esté en directo. Se guarda solo en tu dispositivo.", clubOfNone: "Este jugador no está en ningún club o no se ha podido consultar.", allMapsT: "Todos los mapas", allMapsIntro: "Catálogo de {n} mapas ({a} activos) con su modo, entorno y la última vez que se vieron.", searchMap: "Buscar mapa…", onlyActive: "Solo activos", nMaps: "{n} mapas", inRotation: "En rotación", mapOff: "Retirado", lastSeen: "Visto por última vez: {d}", mapsSrc: "Datos de mapas: BrawlAPI (Brawlify) y el historial de rotación que guarda la web. Los nombres en español son traducción propia, no oficial.", notInRotation: "No está en rotación ahora", seeFullMap: "Ver mapa completo", tagTeamNote: "«Tag Team» es el nombre que da la API oficial de Supercell a este evento; ni Brawlify ni la wiki tienen todavía una ficha de sus reglas. Sus mapas son de Duelos y usa ese icono.", statsTitle: "Estadísticas", lvl1: "Nivel 1", lvl11: "Nivel 11", mainAttack: "Ataque", superL: "Súper", rangeL: "Alcance del ataque", superRangeL: "Alcance del súper", reloadL: "Recarga", speedL: "Velocidad", superChargeL: "Carga de súper por golpe", hyperMultL: "Velocidad de carga de la hipercarga", cooldownL: "Recarga del gadget", statsNote: "Valores base según la", statsNote2: "Cada nivel suma un 10 % de la vida y el daño base (nivel 11 = el doble que el nivel 1). Por defecto ves el nivel de tu brawler. Datos de la", topWorldBr: "Mejores del mundo con este brawler", topProsBr: "Pros que lo juegan (7 días)", topProsBrNote: "Partidas y % de victorias de los mejores jugadores que sigue la web.", topProsNone: "Ningún pro de los que sigue la web lo ha jugado esta semana.", rkSoon: "El ranking por brawler llegará con la próxima actualización.", withBuffie: "Con buffie", dN: "{n} días", tipMapBest: "Tu mejor mapa: {m} ({p} % en {n} partidas).", tipMapWorst: "En {m} solo ganas el {p} % ({n} partidas): mira en su página qué juegan los pros.", tipTilt: "Después de perder 2 seguidas ganas solo el {a} % (tu media es {p} %). Tras dos derrotas, descansa unos minutos o cambia de modo.", tipLowPower: "Juegas mucho con {b} y está a nivel {p}: subirlo a 11 te dará más vida y daño (y lo necesitas para clasificatoria).", tipFatigue: "En sesiones largas tu % de victorias baja del {a} % al {z} % al final. Mejor partidas más cortas.", tipBetter: "Vas {d} puntos mejor de % de victorias que en los {n} días anteriores. ¡Sigue así!", tipWorse: "Vas {d} puntos peor de % de victorias que en los {n} días anteriores: revisa por modo y por brawler qué ha cambiado.", tipHiddenMode: "En {m} llevas un {p} % con pocas partidas ({n}): puede ser un buen modo para subir copas.",
     newVersion: "Hay una versión nueva de Copa a Copa.", updateNow: "Actualizar",
     evUnplayed: "{n} de {t} sin jugar hoy",
     ptypeLbl: "Tipo de partida", pt_trophy: "Copas", pt_ranked: "Clasificatoria", pt_all: "Todo", ptn_trophy: "Partidas de copas (camino de trofeos). Los pros suelen jugarlas con brawlers de pocas copas, así que sus % de victorias salen muy altos.", ptn_ranked: "Partidas de clasificatoria: con selección y vetos, el meta más competitivo. Hay menos partidas, así que los % pueden variar más.", ptn_all: "Todas las partidas juntas (copas, clasificatoria, amistosas y torneos).", ptypeEmpty: "Todavía no hay partidas de este tipo registradas esta semana.",
     ttTitle: "¿Qué es Tag Team?", fmt1v1: "1 contra 1", fmtSolo: "{n} jugadores, todos contra todos", fmtTeams: "{x} equipos de {y}", ttFormat: "Según las partidas que ha registrado la web, se juega con {f} ({n} partidas).", ttNoData: "Cuando la web registre partidas de este evento te diremos su formato (equipos y jugadores).",
     langT: "Idioma",
+    srcCom2: "Comunidad", tierComNote: "Calculada con {g} partidas de {p} jugadores rastreados (los 6 brawlers de cada partida). Mínimo {n} apariciones; el % se ajusta hacia la media cuando hay pocos datos.", updatedOn: "actualizada el {d}", mayBeOld: "puede estar desfasada", patchAge: "Publicado hace {n} días. Si ha salido otro ajuste de equilibrio después, esto puede no estar al día.",
+    comUseLine: "de victorias en la comunidad · {n} partidas · aparece en el {p} % de las partidas",
+    srcStatus: "Estado de las fuentes de datos", srcStatusNote: "Si una fuente falla, la web sigue usando lo último que se guardó de ella. Las imágenes principales tienen copia propia por si Brawlify no responde.", lastOk: "bien {a}", lastErr: "fallo {a}", daysAgo: "hace {n} días", crawlInfo: "{p} jugadores en cola, {m} partidas nuevas en la última pasada",
+    howShort: "¿Primera vez? Así funciona", howT: "Copa a Copa en 30 segundos", how1t: "1. Pon tu tag", how1: "Arriba, con la lupa (o en Ajustes). Lo ves en tu perfil del juego, empieza por #.", how2t: "2. Elige metas", how2: "En Metas pon objetivos de copas por brawler o para todos, y ve cuántas partidas te faltan.", how3t: "3. Mira qué jugar", how3: "Hoy te sugiere brawler y mapa según tus partidas, tus metas y lo que funciona en los eventos de ahora.", how4t: "4. Explora", how4: "Toca cualquier brawler, mapa, jugador o club para ver su ficha. En Meta tienes lo más fuerte del momento.", gotIt: "Entendido",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
     viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
     welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
@@ -168,16 +172,20 @@ const I18N = {
     allMaps: "All maps", topClubs: "Top clubs", clubsSoon: "The club leaderboard arrives with the next update (~2 h).", myClub: "My club", requiredT: "trophies to join", clubWeekOnlyOwn: "The weekly summary is only available for clubs the site follows.",
     moreData: "More player info", fame: "Fame", recRobo: "Robo Rumble record", recBig: "Big Brawler record", champ: "Championship qualified", yes: "yes", no: "no", nameColor: "Name colour", brawlersMax: "Brawlers at power 11", trophiesAvg: "Average trophies per brawler",
     allOpt: "All", modeL: "Mode", mapL: "Map", clearF: "Clear filters", by_br: "By brawler", by_mode: "By mode", by_map: "By map",
-    envL: "Environment", mapBest2: "Best brawlers here", srcPros: "Pros", srcCom: "Everyone (app)", comMapNote: "Based on {n} games on this map collected by the app (pros, clubs and site players, 7 days).", comModeNote: "Little data on this map: using {n} games from the whole mode.", mapData: "Map data", proGamesMap: "Pro games on this map (7 days)", comGamesMap: "Games collected by the app (7 days)", pickTop: "Strongest brawler here", mapOnBrawlify: "View the map on Brawlify", mapDataNote: "The app's own stats, not official. They get better the more players use it.",
+    envL: "Environment", mapBest2: "Best brawlers here", srcPros: "Pros", srcCom: "Community", comMapNote: "Based on {n} games on this map collected by the app (pros, clubs and site players, 7 days).", comModeNote: "Little data on this map: using {n} games from the whole mode.", mapData: "Map data", proGamesMap: "Pro games on this map (7 days)", comGamesMap: "Games collected by the app (7 days)", pickTop: "Strongest brawler here", mapOnBrawlify: "View the map on Brawlify", mapDataNote: "The app's own stats, not official. They get better the more players use it.",
     sortHint: "Tap a header to sort (again to reverse).", missingS: "Missing",
     favEmpty: "No favourites yet. Tap the ☆ next to any player (rankings, your club, their profile… or your own) to follow them here and compare yourself in Analysis.",
-    patchTitle: "Latest patch: who goes up and down", k_buff: "Buff", k_nerf: "Nerf", k_mix: "Change", trendTitle: "Trend among pros", trendSoon: "Trends will show once the site has a few days of saved data.", trendFew: "{n} days of data so far; the trend shows from 4.", goingUp: "▲ Played more", goingDown: "▼ Played less", trendNote: "Change in pick share among pros vs 4 days ago (7-day windows; pp = percentage points).", comTop: "Top winners according to the app ({n} games)", comTopNote: "Own stats from pro, club and site-player games (7 days, at least 30 games).",
+    patchTitle: "Latest patch: who goes up and down", k_buff: "Buff", k_nerf: "Nerf", k_mix: "Change", trendTitle: "Trend among pros", trendSoon: "Trends will show once the site has a few days of saved data.", trendFew: "{n} days of data so far; the trend shows from 4.", goingUp: "▲ Played more", goingDown: "▼ Played less", trendNote: "Change in pick share among pros vs 4 days ago (7-day windows; pp = percentage points).", comTop: "Top winners in the community ({n} matches)", comTopNote: "Own stats from pro, club and site-player games (7 days, at least 30 games).",
     openMap: "Open the map", openBrawler: "Open the brawler page", streamsTitle: "Live streams", allStreams: "All Brawl Stars streams on Twitch", noLive: "No channel on your list is live right now.", followedChannels: "Channels you follow ({n} offline)", addChannel: "Add a Twitch channel (name or link)", streamsNote: "Live status is checked every few minutes (Twitch, via decapi.me). You can add any player's channel; on a pro's page you can link it to their profile.", liveNow: "Live", offline: "Offline", proNotFound: "This player couldn't be loaded.", fullProfile: "Full profile", proPlays: "What they play ({n} recent games)", proTopBrawlers: "Their highest-trophy brawlers", proTopSoon: "Available for the pros the site follows (updated every ~2 h).", linkStream: "Do they stream?", twitchUser: "Twitch username", save: "Save", saved: "Saved", linkStreamNote: "If you know this player streams on Twitch, enter their username and you'll see here and in Pros when they're live. Stored only on your device.", clubOfNone: "This player isn't in a club or it couldn't be checked.", allMapsT: "All maps", allMapsIntro: "Catalogue of {n} maps ({a} active) with mode, environment and when they were last seen.", searchMap: "Search map…", onlyActive: "Active only", nMaps: "{n} maps", inRotation: "In rotation", mapOff: "Retired", lastSeen: "Last seen: {d}", mapsSrc: "Map data: BrawlAPI (Brawlify) and the rotation history this site keeps.", notInRotation: "Not in rotation now", seeFullMap: "See full map", tagTeamNote: "“Tag Team” is the name Supercell's official API gives this event; neither Brawlify nor the wiki document its rules yet. Its maps are Duels maps and it uses that icon.", statsTitle: "Stats", lvl1: "Power 1", lvl11: "Power 11", mainAttack: "Attack", superL: "Super", rangeL: "Attack range", superRangeL: "Super range", reloadL: "Reload", speedL: "Speed", superChargeL: "Super charge per hit", hyperMultL: "Hypercharge charge rate", cooldownL: "Gadget cooldown", statsNote: "Base values from the", statsNote2: "Each level adds 10% of base health and damage (Power 11 = double Power 1). By default you see your brawler's level. Data from the", topWorldBr: "World's best with this brawler", topProsBr: "Pros who play it (7 days)", topProsBrNote: "Games and win rate of the top players the site follows.", topProsNone: "None of the pros the site follows played it this week.", rkSoon: "The per-brawler ranking arrives with the next update.", withBuffie: "With buffie", dN: "{n} days", tipMapBest: "Your best map: {m} ({p}% over {n} games).", tipMapWorst: "On {m} you only win {p}% ({n} games): check its page to see what pros play.", tipTilt: "After losing 2 in a row you only win {a}% (your average is {p}%). After two losses, take a short break or switch mode.", tipLowPower: "You play {b} a lot and it's Power {p}: getting it to 11 gives more health and damage (and you need it for Ranked).", tipFatigue: "In long sessions your win rate drops from {a}% to {z}% at the end. Shorter sessions work better.", tipBetter: "Your win rate is {d} points better than the previous {n} days. Keep it up!", tipWorse: "Your win rate is {d} points worse than the previous {n} days: check by mode and by brawler what changed.", tipHiddenMode: "In {m} you're at {p}% with few games ({n}): it could be a good mode to push.",
     newVersion: "A new version of Cup by Cup is available.", updateNow: "Update",
     evUnplayed: "{n} of {t} not played today",
     ptypeLbl: "Match type", pt_trophy: "Trophies", pt_ranked: "Ranked", pt_all: "All", ptn_trophy: "Trophy-road matches. Pros often play them with low-trophy brawlers, so their win rates look very high.", ptn_ranked: "Ranked matches: with picks and bans, the most competitive meta. Fewer games, so win rates can swing more.", ptn_all: "All matches together (trophies, ranked, friendly and tournaments).", ptypeEmpty: "No matches of this type recorded this week yet.",
     ttTitle: "What is Tag Team?", fmt1v1: "1 vs 1", fmtSolo: "{n} players, free-for-all", fmtTeams: "{x} teams of {y}", ttFormat: "Based on the matches this site recorded, it's played as {f} ({n} matches).", ttNoData: "Once the site records matches of this event, its format (teams and players) will show here.",
     langT: "Language",
+    srcCom2: "Community", tierComNote: "Based on {g} matches from {p} tracked players (all 6 brawlers of each match). At least {n} appearances; win rate is pulled toward the average when data is thin.", updatedOn: "updated {d}", mayBeOld: "may be outdated", patchAge: "Released {n} days ago. If another balance change came out since, this may be out of date.",
+    comUseLine: "win rate in the community · {n} matches · appears in {p}% of matches",
+    srcStatus: "Data source status", srcStatusNote: "If a source fails, the site keeps using the last data saved from it. Key images have their own copy in case Brawlify is down.", lastOk: "ok {a}", lastErr: "failed {a}", daysAgo: "{n} days ago", crawlInfo: "{p} players queued, {m} new matches last pass",
+    howShort: "First time? How it works", howT: "Cup by Cup in 30 seconds", how1t: "1. Enter your tag", how1: "At the top, with the magnifier (or in Settings). It's in your in-game profile and starts with #.", how2t: "2. Set goals", how2: "In Goals set trophy targets per brawler or for all, and see how many games you need.", how3t: "3. See what to play", how3: "Today suggests a brawler and map based on your games, your goals and what works in current events.", how4t: "4. Explore", how4: "Tap any brawler, map, player or club to open its page. Meta shows what's strongest right now.", gotIt: "Got it",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
     viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
     welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
@@ -253,7 +261,8 @@ const when = d => d.toLocaleString(loc(), { weekday: "short", hour: "2-digit", m
 // ───────── imágenes del juego (CDN público de Brawlify, sin modificar) ─────────
 const CDN = "https://cdn.brawlify.com";
 const imgs = () => settings.images !== false;
-const img = (path, size, cls = "") => imgs() ? `<img class="gi ${cls}" src="${CDN}/${path}" width="${size}" height="${size}" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : "";
+const MIRROR = /^(brawlers\/borderless|game-modes\/regular|ranked\/regular|ranked\/tiered)\//;
+const img = (path, size, cls = "") => imgs() ? `<img class="gi ${cls}" src="${CDN}/${path}" width="${size}" height="${size}" loading="lazy" decoding="async" alt="" onerror="${MIRROR.test(path) ? `if(!this.dataset.m){this.dataset.m=1;this.src='data/img/${path}'}else this.remove()` : "this.remove()"}">` : "";
 let ID_BY_NAME = {};
 const brId = x => x?.id ?? ID_BY_NAME[String(x?.name || x || "").toUpperCase()];
 const ENV = { bbarena: "Estadio de Balón Brawl", airhockey: "Hockey", mine: "Mina", grassfield: "Pradera", scrapyard: "Desguace", hub: "Ciudad", rooftop: "Azotea", deathmatch5v5: "Arena 5c5" };
@@ -339,7 +348,7 @@ function vHoy() {
   const mapsInfo = got("maps", "data/maps.json", {}) || {};
   const updM = meta?.updatedAt ? Math.round((Date.now() - new Date(meta.updatedAt)) / 60000) : null;
   const evN = settings.evN || 5, unplayed = evs.filter(e => !e.done).length;
-  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<h2>${t("tabs.hoy")}</h2><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}${liveAt ? " · ● " + t("live") : updM != null ? " · " + (updM < 1 ? t("updNow") : updM < 60 ? t("updMin", { n: updM }) : t("updH", { n: Math.round(updM / 60) })) : ""}</p>
+  return `${!settings.welcomed && !viewTag ? findBox(true) : ""}<div class="row" style="align-items:center"><h2 style="margin:0">${t("tabs.hoy")}</h2><button class="howbtn${settings.howSeen ? "" : " new"}" id="howBtn">${settings.howSeen ? "?" : "👋 " + t("howShort")}</button></div><p class="sub">${esc(t("dayStarts", { h: String(rh()).padStart(2, "0") + ":00" }))}${liveAt ? " · ● " + t("live") : updM != null ? " · " + (updM < 1 ? t("updNow") : updM < 60 ? t("updMin", { n: updM }) : t("updH", { n: Math.round(updM / 60) })) : ""}</p>
   <div class="stats">
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
     <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
@@ -849,14 +858,17 @@ function vMeta() {
   const sum = got("proSum", "data/pros/summary.json", null), stats = got("stats", "data/stats.json", null);
   if (sum === undefined) return `<h2>${t("tabs.meta")}</h2>` + loadingBox();
   if (!sum || !(sum.picks || []).length) return `<h2>${t("tabs.meta")}</h2><div class="row" style="justify-content:flex-start">${ptypeSeg()}</div><div class="empty">${sum?.split ? t("ptypeEmpty") : t("prosSoon")}</div>`;
-  const all = sum.picks, games = all.reduce((a, x) => a + x.n, 0) || 1;
-  const mu = all.reduce((a, x) => a + x.w, 0) / games;
-  const minN = Math.max(4, Math.round(games * 0.006));
-  const scored = all.filter(x => x.n >= minN).map(x => ({ ...x, s: (x.w + 10 * mu) / (x.n + 10), share: x.n / games })).sort((a, b) => b.s - a.s);
+  const all = sum.picks;
+  const tsrc = settings.tierSrc || (stats?.source === "crawl" ? "com" : "pros"), useCom = tsrc === "com" && (stats?.brawlers || []).length;
+  const base = useCom ? stats.brawlers : all, games = base.reduce((a, x) => a + x.n, 0) || 1;
+  const mu = base.reduce((a, x) => a + x.w, 0) / games;
+  const minN = useCom ? Math.max(30, Math.round(games * 0.002)) : Math.max(4, Math.round(games * 0.006));
+  const scored = base.filter(x => x.n >= minN).map(x => ({ ...x, s: (x.w + 10 * mu) / (x.n + 10), share: x.n / games })).sort((a, b) => b.s - a.s);
   const cut = [0.08, 0.28, 0.6].map(f => Math.max(1, Math.round(scored.length * f)));
   const tiers = { S: scored.slice(0, cut[0]), A: scored.slice(cut[0], cut[1]), B: scored.slice(cut[1], cut[2]), C: scored.slice(cut[2]) };
   const chip = x => brLink(x, `<span class="bchip">${brImg(x, 34)}<span><b>${esc(pretty(x.name))}</b><small>${Math.round(x.w / x.n * 100)} % · ${x.n}</small></span></span>`);
   const cur8 = window.CONTENT?.tierlist, curated = cur8 && Object.values(cur8.tiers || {}).some(a => a.length);
+  const curAge = cur8?.updated ? (Date.now() - new Date(cur8.updated)) / 864e5 : 99;
   const now = Date.now();
   const active = rotation.filter(r => parseBT(r.start).getTime() <= now && parseBT(r.end).getTime() > now);
   const evRows = active.map(r => {
@@ -869,14 +881,14 @@ function vMeta() {
   const pt = window.CONTENT?.patch, tr = trends(sum);
   const chg = c => `<li class="chg ${c.k}">${brLink({ name: c.br }, brImg({ name: c.br }, 34))}<div><b>${brLink({ name: c.br }, esc(pretty(c.br)))} <span class="tag ${c.k}">${t("k_" + c.k)}</span></b><small>${esc(c[L()] || c.es)}</small></div></li>`;
   const trow = x => `<li>${brLink({ name: x.name }, `<span class="cell-i">${brImg({ name: x.name }, 26)}${esc(pretty(x.name))}</span>`)}<span class="${x.d > 0 ? "up" : "down"}">${x.d > 0 ? "▲" : "▼"} ${Math.abs(x.d).toFixed(1)} pp</span></li>`;
-  const comTop = (stats?.brawlers || []).filter(x => x.n >= 30).map(x => ({ ...x, wr: Math.round(x.w / x.n * 100) })).sort((a, b) => b.wr - a.wr).slice(0, 8);
+  const comTop = (stats?.brawlers || []).filter(x => x.n >= Math.max(30, Math.round((stats.games || 0) * 0.01))).map(x => ({ ...x, wr: Math.round(x.w / x.n * 100) })).sort((a, b) => b.wr - a.wr).slice(0, 8);
   return `<h2>${t("tabs.meta")}</h2>
   <p class="sub">${t("metaIntro", { g: fmt(sum.games || games), p: sum.pros?.length || 0, d: sum.days || 7 })}</p>
   <div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:14px">${ptypeSeg()}</div>${ptypeNote()}
   <div class="box" style="margin-bottom:20px"><h3>${t("forEvents")}</h3>
     ${evRows ? `<div class="scroll"><table class="tbl evt"><tbody>${evRows}</tbody></table></div>` : `<p class="muted">${t("noRotation")}</p>`}</div>
   <div class="cols" style="margin-bottom:20px">
-    <div class="box"><h3>${t("patchTitle")}</h3>${pt ? `<p class="muted small">${esc(pt.name[L()])} · ${esc(pt.note[L()])}</p>
+    <div class="box"><h3>${t("patchTitle")}</h3>${pt ? `<p class="muted small">${esc(pt.name[L()])} · ${esc(pt.note[L()])}${pt.date ? " " + t("patchAge", { n: Math.round((Date.now() - new Date(pt.date)) / 864e5) }) : ""}</p>
       <ul class="chgl">${pt.changes.map(chg).join("")}</ul>
       <details class="mt"><summary>${esc(pt.older[L()])}</summary><ul class="chgl">${pt.olderChanges.map(chg).join("")}</ul></details>` : `<p class="muted">—</p>`}</div>
     <div class="box"><h3>${t("trendTitle")}</h3>
@@ -885,11 +897,11 @@ function vMeta() {
       ${comTop.length ? `<h4 style="margin-top:16px">${t("comTop", { n: fmt(stats.games) })}</h4>${comTop.map(x => hbar(pretty(x.name), x.wr, x.wr + " %", x.n, brLink({ name: x.name }, brImg({ name: x.name }, 22)))).join("")}<p class="muted small">${t("comTopNote")}</p>` : ""}
     </div>
   </div>
-  ${curated ? `<div class="box" style="margin-bottom:20px"><h3>${t("tierCurated")}${cur8.patch ? " · " + esc(cur8.patch) : ""}</h3>${cur8.note?.[L()] ? `<p class="muted small">${esc(cur8.note[L()])}</p>` : ""}
-    ${["S", "A", "B", "C"].map(k => (cur8.tiers[k] || []).length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${cur8.tiers[k].map(n => brLink({ name: n }, `<span class="bchip">${brImg({ name: n }, 34)}<span><b>${esc(pretty(n))}</b></span></span>`)).join("")}</div></div>` : "").join("")}</div>` : ""}
-  <div class="box" style="margin-bottom:20px"><h3>${t("tierAuto")}</h3>
+  <div class="box" style="margin-bottom:20px"><div class="row"><h3 style="margin:0">${t("tierAuto")}</h3><div class="seg"><button class="chip" data-tsrc="com" aria-pressed="${!!useCom}">${t("srcCom2")}</button><button class="chip" data-tsrc="pros" aria-pressed="${!useCom}">${t("srcPros")}</button></div></div>
     ${["S", "A", "B", "C"].map(k => tiers[k].length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${tiers[k].map(chip).join("")}</div></div>` : "").join("")}
-    <p class="muted small">${t("tierAutoNote", { n: minN })}</p></div>
+    <p class="muted small">${useCom ? t("tierComNote", { g: fmt(stats.games), p: fmt(stats.players || 0), n: minN }) : t("tierAutoNote", { n: minN })}</p></div>
+  ${curated ? `<details class="box" style="margin-bottom:20px" ${curAge < 21 ? "open" : ""}><summary><h3 style="display:inline">${t("tierCurated")}</h3> <span class="tag">${t("updatedOn", { d: fmtDate(cur8.updated) })}</span>${curAge >= 21 ? ` <span class="tag hot">${t("mayBeOld")}</span>` : ""}</summary>${cur8.note?.[L()] ? `<p class="muted small">${esc(cur8.note[L()])}</p>` : ""}
+    ${["S", "A", "B", "C"].map(k => (cur8.tiers[k] || []).length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${cur8.tiers[k].map(n => brLink({ name: n }, `<span class="bchip">${brImg({ name: n }, 34)}<span><b>${esc(pretty(n))}</b></span></span>`)).join("")}</div></div>` : "").join("")}</details>` : ""}
   <div class="box"><h3>${t("mostPicked")}</h3>${all.slice(0, 12).map(x => hbar(pretty(x.name), Math.round(x.n / all[0].n * 100), Math.round(x.n / games * 1000) / 10 + " %", x.n, brLink(x, brImg(x, 22)))).join("")}<p class="muted small">${t("mostPickedNote")}</p></div>`;
 }
 
@@ -936,6 +948,7 @@ function vAjustes() {
   const a = sdAvg();
   const mine = settings.player, mineName = !viewTag && P ? clean(P.name) : ((meta?.players || []).find(p => p.tag === mine)?.name || "");
   return `<h2>${t("settings")}</h2><div class="form">
+    ${statusBox()}
     <div class="box"><h3>${t("langT")}</h3><div class="lang lang2" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="${L() === "es"}">Español</button><button data-lang="en" aria-pressed="${L() === "en"}">English</button></div></div>
     <form class="box myprof" id="myProfForm"><h3>${t("myProfile")}</h3>
       <p class="small" style="margin:0 0 8px">${mine ? t("myProfileNow", { n: esc(clean(mineName) || mine), t: esc(mine) }) : t("myProfileNone")}</p>
@@ -1104,6 +1117,7 @@ function topWithBrawler(id, name) {
 }
 function vBrawler() {
   if (!("info" in D)) need("info", "data/brawlers-info.json", []);
+  if (!("stats" in D)) need("stats", "data/stats.json", null);
   const WK = got("wiki", "data/wiki.json", { b: {} });
   if (!("proSum" in D)) need("proSum", "data/pros/summary.json", null);
   const b = brawlers().find(x => String(x.id) === String(selBr));
@@ -1152,6 +1166,7 @@ function vBrawler() {
     </div>
     <div class="box"><div class="row"><h3 style="margin:0">${t("proUse")}</h3>${ptypeSeg()}</div>
       ${px ? `<div class="league"><b class="big2">${Math.round(px.w / px.n * 100)} %</b><span>${t("proUseLine", { n: px.n })}</span></div>` : `<p class="muted">${t("proNone")}</p>`}
+      ${(() => { const cb = (D.stats?.brawlers || []).find(x => String(x.name).toUpperCase() === String(inf?.name || b?.name || cat?.name).toUpperCase()); const tot = (D.stats?.brawlers || []).reduce((a, x) => a + x.n, 0) || 1; return cb && D.stats?.source === "crawl" ? `<div class="league" style="margin-top:8px"><b class="big2">${Math.round(cb.w / cb.n * 100)} %</b><span>${t("comUseLine", { n: fmt(cb.n), p: (cb.n / tot * 600).toFixed(1) })}</span></div>` : ""; })()}
       ${maps.length ? `<h3 style="margin-top:12px">${t("bestMaps")}</h3>` + maps.map(z => hbar(z.m, Math.round(z.x.w / z.x.n * 100), Math.round(z.x.w / z.x.n * 100) + " %", z.x.n, modeIcon(z.mode, 20))).join("") : ""}
       ${b ? `<h3 style="margin-top:16px">${t("yourGames")}</h3>${mine.length ? `<p class="muted small">${t("yourGamesLine", { n: mine.length, p: winPct(mine) })}</p>` + byM.map(z => hbar(modeName(z.m), z.wr, z.wr + " %", z.a.length, modeIcon(z.m, 20))).join("") : `<p class="muted">${t("noGamesBr")}</p>`}` : ""}
     </div>
@@ -1542,6 +1557,25 @@ setTimeout(checkVersion, 20e3);
 // cabecera compacta al bajar (móvil)
 { let mini = false; const onSc = () => { const m = window.scrollY > 60; if (m !== mini) { mini = m; document.querySelector(".top")?.classList.toggle("mini", m); } }; window.addEventListener("scroll", onSc, { passive: true }); }
 
+
+// ───────── estado de las fuentes ─────────
+const SRC = { api: "API oficial de Brawl Stars (vía RoyaleAPI)", pros: "Rankings y partidas de pros", crawl: "Rastreo de partidas (comunidad)", brawlapi: "BrawlAPI (mapas y modos)", wiki: "Brawl Stars Wiki (estadísticas y textos)", cdn: "Imágenes (Brawlify, con copia local)" };
+const SRC_EN = { api: "Official Brawl Stars API (via RoyaleAPI)", pros: "Pro rankings and matches", crawl: "Match crawl (community)", brawlapi: "BrawlAPI (maps and modes)", wiki: "Brawl Stars Wiki (stats and texts)", cdn: "Images (Brawlify, with local copy)" };
+function statusBox() {
+  const st = got("status", "data/status.json", {});
+  if (st === undefined) return "";
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? t("updMin", { n: m }) : m < 2880 ? t("updH", { n: Math.round(m / 60) }) : t("daysAgo", { n: Math.round(m / 1440) }); };
+  const rows = Object.keys(SRC).filter(k => st[k]).map(k => { const x = st[k], bad = x.err && (!x.ok || new Date(x.errAt) > new Date(x.ok)), old = x.ok && Date.now() - new Date(x.ok) > (k === "wiki" || k === "brawlapi" ? 3 : 0.5) * 864e5; return `<li><span class="dot ${bad ? "bad" : old ? "warn" : "on2"}"></span><b>${(L() === "es" ? SRC : SRC_EN)[k]}</b><small class="muted">${x.ok ? t("lastOk", { a: ago(x.ok) }) : ""}${bad ? " · " + t("lastErr", { a: ago(x.errAt) }) : ""}${k === "crawl" && x.info ? " · " + t("crawlInfo", { p: fmt(x.info.pool), m: fmt(x.info.matches) }) : ""}</small></li>`; }).join("");
+  return rows ? `<div class="box"><h3>${t("srcStatus")}</h3><ul class="srcl">${rows}</ul><p class="muted small">${t("srcStatusNote")}</p></div>` : "";
+}
+
+// ───────── cómo funciona (aviso discreto) ─────────
+function howTo() {
+  const box = $("sharebox"); box.hidden = false;
+  box.innerHTML = `<div class="sharein howto"><h3>${t("howT")}</h3><ol class="steps">${[1, 2, 3, 4].map(i => `<li><b>${t("how" + i + "t")}</b><span>${t("how" + i)}</span></li>`).join("")}</ol><div class="row" style="justify-content:flex-end"><button id="closeShare" class="pri">${t("gotIt")}</button></div></div>`;
+  if (!settings.howSeen) { settings.howSeen = true; saveSettings(); render(); }
+}
+
 // ───────── subpestañas ─────────
 const GROUPS = { mapas: ["mapas", "mapasall"], mapasall: ["mapas", "mapasall"], perfil: ["perfil", "historial"], historial: ["perfil", "historial"], brawlers: ["brawlers", "coleccion"], coleccion: ["brawlers", "coleccion"], meta: ["meta", "guias"], guias: ["meta", "guias"] };
 const subnav = v => GROUPS[v] ? `<nav class="subnav">${GROUPS[v].map(k => `<a href="#${k}" aria-current="${k === v ? "page" : "false"}">${t("sub." + k)}</a>`).join("")}</nav>` : "";
@@ -1611,7 +1645,9 @@ document.addEventListener("click", e => {
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
   if (b.id === "lastMore") { lastN += 10; render(); return; }
+  if (b.id === "howBtn" || b.id === "howBtn2") { howTo(); return; }
   if (d.ptype) { setPtype(d.ptype); return; }
+  if (d.tsrc) { settings.tierSrc = d.tsrc; saveSettings(); render(); return; }
   if (d.evn) { settings.evN = +d.evn; saveSettings(); render(); return; }
   if (d.sdel) { settings.streams = (settings.streams || []).filter(x => x.ch !== d.sdel); saveSettings(); render(); return; }
   if (d.mapalln) { settings.mapAllN = +d.mapalln; saveSettings(); render(); return; }

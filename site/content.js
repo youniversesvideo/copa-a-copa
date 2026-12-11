@@ -266,6 +266,7 @@ window.CONTENT.streams = [
 ];
 
 window.CONTENT.patch = {
+  date: "2026-11-11",
   name: { es: "Parche de equilibrio · 11 nov 2026", en: "Balance patch · Nov 11, 2026" },
   note: { es: "Resumen propio de las notas publicadas. Los números pueden cambiar con parches rápidos.", en: "Own summary of the published notes. Numbers may change with hotfixes." },
   changes: [
