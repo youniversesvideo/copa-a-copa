@@ -499,6 +499,7 @@ async function crawl(cfg, seedLogs) {
     let extra = ent.length - max;
     for (const [t, v] of ent) { if (!extra) break; if (v === 0) { delete pool[t]; extra--; } }
     if (extra) for (const [t] of Object.entries(pool).filter(([, v]) => v > 0).sort((a, b) => a[1] - b[1]).slice(0, extra)) delete pool[t];
+    if (Object.keys(pool).length > max) { let more = Object.keys(pool).length - max; for (const [t, v] of Object.entries(pool)) { if (!more) break; if (v === -1) { delete pool[t]; more--; } } }
   }
   seenD[today] = [...(seenD[today] || []), ...ctx.newSeen];
   // ritmo adaptativo: si la API empieza a limitar, se baja a la mitad; si todo va bien, se sube un 10 %
