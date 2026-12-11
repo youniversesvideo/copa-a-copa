@@ -191,3 +191,16 @@ a.lnk span{font-size:.8em;color:var(--p)}
 .big2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.05}
 .hotline{margin:14px 0 0;font-weight:700;background:var(--track);border-radius:12px;padding:8px 12px}
 .tags{display:flex;gap:6px}.tag.hot{background:#ffe1c2;color:#8a3b00}
+.morebar{display:flex;gap:8px;margin-top:10px}.morebar button{flex:1}
+.star.big{font-size:15px;min-height:40px;padding:0 12px;background:var(--y);color:var(--n);border-radius:12px}
+.star.big.on{background:#fff3c4}
+.viewing .star.big{background:var(--y);color:var(--n)}
+td .star{min-height:32px;font-size:18px;padding:0 4px;vertical-align:middle}
+.pcard{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.pid h2{font-size:clamp(32px,5vw,46px);margin:0}.pid p{margin:6px 0 0;font-weight:700;color:var(--mute)}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+.tagchip{min-height:34px;padding:0 10px;background:var(--track);font-weight:800}
+.league{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.league span{color:var(--mute);font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-weight:700}.kv:last-child{border-bottom:0}
+.gicon{width:44px;height:44px;flex:none}
+.guide summary{gap:14px}

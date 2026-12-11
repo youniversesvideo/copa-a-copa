@@ -1,5 +1,15 @@
 // Contenido editable de Copa a Copa: guías (ES/EN) y tier list manual.
 // Las guías son texto propio. Para añadir una, copia un bloque y cambia id, título y cuerpo.
+// Iconos propios de las guías (mismo estilo que el logo: ficha amarilla, trazo azul noche y acento rosa).
+const ICON = inner => `<svg class="gicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#ffc21a"/><g fill="none" stroke="#141b3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+const ICONS = {
+  prestigio: ICON('<path d="M16 13h16v7c0 6.5-3.6 10-8 10.8-4.4-.8-8-4.3-8-10.8z"/><path d="M16 16h-3c0 4 1.8 6.3 4.6 6.8M32 16h3c0 4-1.8 6.3-4.6 6.8M24 30.8V35M19 37.5h10"/><path d="M24 6.8l1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.4-2.6 1.4.5-3-2.2-2 3-.4z" fill="#ff3d7f" stroke="#ff3d7f" stroke-width="1.2"/>'),
+  supervivencia: ICON('<circle cx="24" cy="24" r="14" stroke="#ff3d7f" stroke-dasharray="3 4.5"/><circle cx="24" cy="24" r="7.5"/><path d="M24 20.5v7M20.5 24h7"/><path d="M8.5 24h3.5M36 24h3.5M24 8.5V12M24 36v3.5" stroke="#ff3d7f"/>'),
+  modos: ICON('<circle cx="24" cy="24" r="12.5"/><path d="M24 7.5v7M24 33.5v7M7.5 24h7M33.5 24h7"/><circle cx="24" cy="24" r="3.2" fill="#ff3d7f" stroke="#ff3d7f"/>'),
+  nuevos: ICON('<path d="M24 39V22"/><path d="M24 25c-1-6.5-6-9.5-12.5-9.2.2 6.7 5 10 12.5 9.2z"/><path d="M24 22c1-6.5 6-9.5 12.5-9.2-.2 6.7-5 10-12.5 9.2z" stroke="#ff3d7f"/><path d="M17 39h14"/>'),
+  app: ICON('<rect x="15" y="7" width="18" height="34" rx="4"/><path d="M21.5 36.5h5"/><path d="M19.5 19.5l3.2 3.2 6-6.2" stroke="#ff3d7f"/>')
+};
+
 window.CONTENT = {
   // Tier list manual (opcional). Déjala vacía para usar solo la calculada con datos de los pros.
   // Ejemplo: tiers: { S: ["MELODIE", "KENJI"], A: ["LOU"], B: [], C: [] }
@@ -8,7 +18,7 @@ window.CONTENT = {
   guides: {
     es: [
       {
-        id: "prestigio", icon: "🏆", title: "Copas y prestigios: cómo funcionan",
+        id: "prestigio", icon: ICONS.prestigio, title: "Copas y prestigios: cómo funcionan",
         body: `
 <p>Cada brawler tiene sus propias copas. Desde febrero de 2026 ya no hay reinicio de temporada: en su lugar existen los <b>prestigios</b>.</p>
 <ul>
@@ -19,7 +29,7 @@ window.CONTENT = {
 <p><b>Estrategia:</b> en vez de subir uno solo muy alto, lleva a varios brawlers cerca de 1000 y remátalos de uno en uno. En la pestaña <b>Metas</b>, «Meta para todos» con 1000 te dice cuántas partidas te faltan para cada uno.</p>`
       },
       {
-        id: "supervivencia", icon: "🌵", title: "Subir copas en supervivencia",
+        id: "supervivencia", icon: ICONS.supervivencia, title: "Subir copas en supervivencia",
         body: `
 <ul>
 <li><b>Empieza por los bordes.</b> Las cajas de los extremos suelen estar menos disputadas. Coge cubos de poder sin meterte en peleas al principio.</li>
@@ -31,7 +41,7 @@ window.CONTENT = {
 </ul>`
       },
       {
-        id: "modos", icon: "🎯", title: "Consejos rápidos por modo",
+        id: "modos", icon: ICONS.modos, title: "Consejos rápidos por modo",
         body: `
 <ul>
 <li><b>Atrapagemas:</b> quien lleva las gemas no debe ir delante. Si tu equipo tiene ventaja, retroceded juntos y cuidad la cuenta atrás.</li>
@@ -44,7 +54,7 @@ window.CONTENT = {
 <p>Mira en <b>Meta</b> qué brawlers usan los mejores jugadores en cada modo y en el mapa de hoy.</p>`
       },
       {
-        id: "nuevos", icon: "🌱", title: "Primeros pasos para jugadores nuevos",
+        id: "nuevos", icon: ICONS.nuevos, title: "Primeros pasos para jugadores nuevos",
         body: `
 <ul>
 <li><b>Céntrate en pocos brawlers.</b> Repartir recursos entre todos te deja con muchos brawlers flojos. Elige 3 o 4 que te gusten y súbelos primero.</li>
@@ -55,7 +65,7 @@ window.CONTENT = {
 </ul>`
       },
       {
-        id: "app", icon: "📱", title: "Cómo sacarle partido a Copa a Copa",
+        id: "app", icon: ICONS.app, title: "Cómo sacarle partido a Copa a Copa",
         body: `
 <ul>
 <li><b>Hoy:</b> victorias del día, eventos que aún no has jugado y tu lista de tareas (se reinicia a la hora que elijas en Ajustes).</li>
@@ -69,7 +79,7 @@ window.CONTENT = {
     ],
     en: [
       {
-        id: "prestigio", icon: "🏆", title: "Trophies and prestige: how they work",
+        id: "prestigio", icon: ICONS.prestigio, title: "Trophies and prestige: how they work",
         body: `
 <p>Every brawler has its own trophies. Since February 2026 there are no more season resets: <b>prestige</b> replaced them.</p>
 <ul>
@@ -80,7 +90,7 @@ window.CONTENT = {
 <p><b>Strategy:</b> instead of pushing one brawler very high, get several close to 1000 and finish them one by one. In <b>Goals</b>, “Goal for everyone” set to 1000 shows how many games each one needs.</p>`
       },
       {
-        id: "supervivencia", icon: "🌵", title: "Pushing trophies in Showdown",
+        id: "supervivencia", icon: ICONS.supervivencia, title: "Pushing trophies in Showdown",
         body: `
 <ul>
 <li><b>Start on the edges.</b> Boxes at the sides are usually less contested. Grab power cubes without early fights.</li>
@@ -92,7 +102,7 @@ window.CONTENT = {
 </ul>`
       },
       {
-        id: "modos", icon: "🎯", title: "Quick tips by mode",
+        id: "modos", icon: ICONS.modos, title: "Quick tips by mode",
         body: `
 <ul>
 <li><b>Gem Grab:</b> the gem carrier shouldn't lead. When your team is ahead, fall back together and protect the countdown.</li>
@@ -105,7 +115,7 @@ window.CONTENT = {
 <p>Check <b>Meta</b> to see what the top players pick in each mode and on today's maps.</p>`
       },
       {
-        id: "nuevos", icon: "🌱", title: "First steps for new players",
+        id: "nuevos", icon: ICONS.nuevos, title: "First steps for new players",
         body: `
 <ul>
 <li><b>Focus on a few brawlers.</b> Spreading resources across everyone leaves you with many weak brawlers. Pick 3 or 4 you enjoy and level them first.</li>
@@ -116,7 +126,7 @@ window.CONTENT = {
 </ul>`
       },
       {
-        id: "app", icon: "📱", title: "Getting the most out of Cup by Cup",
+        id: "app", icon: ICONS.app, title: "Getting the most out of Cup by Cup",
         body: `
 <ul>
 <li><b>Today:</b> wins of the day, events you haven't played yet and your task list (it resets at the time you choose in Settings).</li>
