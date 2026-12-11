@@ -52,7 +52,7 @@ const I18N = {
     bufGd: "Mejora extra del gadget de este brawler.", bufSd: "Mejora extra de su habilidad estelar.", bufHd: "Mejora extra de su hipercarga.", xNote: "Las «x» de las descripciones son valores que cambian con el nivel del brawler.",
     mapsIntro: "{n} mapas activos ahora mismo. Toca uno para ver los mejores brawlers, tus partidas y qué te conviene jugar.", hLeft: "quedan {h} h {m} min", mLeft: "quedan {m} min", mapGone: "Este mapa ya no está en la rotación.",
     mapBest: "Mejores brawlers aquí (pros)", onMapNote: "Partidas de los mejores jugadores en este mapa (7 días).", onModeNote: "Pocos datos en este mapa: se muestran los de todo el modo.", forYou: "Para ti en este mapa", yourMapGames: "Tus partidas en este mapa", noMapGames: "Aún no has jugado este mapa en los últimos 21 días.",
-    sub: { perfil: "Resumen", historial: "Historial", brawlers: "Lista", coleccion: "Colección", meta: "Meta", guias: "Guías y consejos" }, install2: "Instalar app", installed: "App instalada.", legalLink: "Legal, privacidad y fuentes",
+    sub: { mapas: "En rotación", mapasall: "Todos los mapas", perfil: "Resumen", historial: "Historial", brawlers: "Lista", coleccion: "Colección", meta: "Meta", guias: "Guías y consejos" }, install2: "Instalar app", installed: "App instalada.", legalLink: "Legal, privacidad y fuentes",
     installTitle: "Instalar Copa a Copa", installIOS: "En iPhone o iPad: abre esta web en Safari, pulsa el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio».", installOther: "Abre el menú del navegador (⋮ o ⋯) y elige «Instalar app» o «Añadir a pantalla de inicio». Si no aparece, puede que ya esté instalada.",
     allMaps: "Todos los mapas", topClubs: "Top de clubes", clubsSoon: "El ranking de clubes llegará con la próxima actualización (~2 h).", myClub: "Mi club", requiredT: "copas para entrar", clubWeekOnlyOwn: "El resumen semanal solo está disponible para los clubes que sigue la web.",
     moreData: "Más datos del jugador", fame: "Fama", recRobo: "Récord Robo Rumble", recBig: "Récord como Gran Brawler", champ: "Clasificado al Championship", yes: "sí", no: "no", nameColor: "Color del nombre", brawlersMax: "Brawlers al nivel 11", trophiesAvg: "Copas de media por brawler",
@@ -61,6 +61,7 @@ const I18N = {
     sortHint: "Toca una cabecera para ordenar (otra vez para invertir).", missingS: "Faltan",
     favEmpty: "Aún no tienes favoritos. Pulsa la ☆ junto a cualquier jugador (rankings, tu club, su perfil… o el tuyo propio) para seguirlo aquí y compararte con él en Análisis.",
     patchTitle: "Último parche: quién sube y quién baja", k_buff: "Mejora", k_nerf: "Nerfeo", k_mix: "Cambio", trendTitle: "Tendencia entre los pros", trendSoon: "Las tendencias aparecerán cuando la web lleve unos días guardando datos.", trendFew: "Llevamos {n} días de datos; en cuanto haya 4 se verá la tendencia.", goingUp: "▲ Se juegan más", goingDown: "▼ Se juegan menos", trendNote: "Cambio en la cuota de uso entre los pros respecto a hace 4 días (ventanas de 7 días; pp = puntos porcentuales).", comTop: "Más ganadores según la app ({n} partidas)", comTopNote: "Estadística propia con partidas de pros, clubes y jugadores de la web (7 días, mínimo 30 partidas).",
+    openMap: "Abrir el mapa", openBrawler: "Abrir la ficha del brawler", streamsTitle: "Directos", allStreams: "Todos los directos de Brawl Stars en Twitch", noLive: "Ahora mismo no hay ningún canal de tu lista en directo.", followedChannels: "Canales que sigues ({n} sin emitir)", addChannel: "Añadir canal de Twitch (nombre o enlace)", streamsNote: "Se comprueba cada pocos minutos si están en directo (Twitch, vía decapi.me). Puedes añadir el canal de cualquier jugador; en la página de un pro puedes enlazarlo con su perfil.", liveNow: "En directo", offline: "Sin emitir", proNotFound: "No se ha podido cargar este jugador.", fullProfile: "Perfil completo", proPlays: "Lo que juega ({n} partidas recientes)", proTopBrawlers: "Sus brawlers con más copas", proTopSoon: "Disponible para los pros que sigue la web (se actualiza cada ~2 h).", linkStream: "¿Hace directos?", twitchUser: "Usuario de Twitch", save: "Guardar", saved: "Guardado", linkStreamNote: "Si sabes que este jugador emite en Twitch, pon su usuario y te avisaremos aquí y en Pros cuando esté en directo. Se guarda solo en tu dispositivo.", clubOfNone: "Este jugador no está en ningún club o no se ha podido consultar.", allMapsT: "Todos los mapas", allMapsIntro: "Catálogo de {n} mapas ({a} activos) con su modo, entorno y la última vez que se vieron.", searchMap: "Buscar mapa…", onlyActive: "Solo activos", nMaps: "{n} mapas", inRotation: "En rotación", mapOff: "Retirado", lastSeen: "Visto por última vez: {d}", mapsSrc: "Datos de mapas: BrawlAPI (Brawlify) y el historial de rotación que guarda la web. Los nombres en español son traducción propia, no oficial.", notInRotation: "No está en rotación ahora", seeFullMap: "Ver mapa completo", tagTeamNote: "«Relevos» es como traducimos «Tag Team», el nombre que da la API oficial a este evento. Sus mapas son los de Duelos (BrawlAPI no tiene icono propio para él, así que se usa el de Duelos).", statsTitle: "Estadísticas", lvl1: "Nivel 1", lvl11: "Nivel 11", mainAttack: "Ataque", superL: "Súper", rangeL: "Alcance del ataque", superRangeL: "Alcance del súper", reloadL: "Recarga", speedL: "Velocidad", superChargeL: "Carga de súper por golpe", hyperMultL: "Velocidad de carga de la hipercarga", cooldownL: "Recarga del gadget", statsNote: "Valores base según la", topWorldBr: "Mejores del mundo con este brawler", topProsBr: "Pros que lo juegan (7 días)", topProsBrNote: "Partidas y % de victorias de los mejores jugadores que sigue la web.", topProsNone: "Ningún pro de los que sigue la web lo ha jugado esta semana.", rkSoon: "El ranking por brawler llegará con la próxima actualización.", withBuffie: "Con buffie", dN: "{n} días", tipMapBest: "Tu mejor mapa: {m} ({p} % en {n} partidas).", tipMapWorst: "En {m} solo ganas el {p} % ({n} partidas): mira en su página qué juegan los pros.", tipTilt: "Después de perder 2 seguidas ganas solo el {a} % (tu media es {p} %). Tras dos derrotas, descansa unos minutos o cambia de modo.", tipLowPower: "Juegas mucho con {b} y está a nivel {p}: subirlo a 11 te dará más vida y daño (y lo necesitas para clasificatoria).", tipFatigue: "En sesiones largas tu % de victorias baja del {a} % al {z} % al final. Mejor partidas más cortas.", tipBetter: "Vas {d} puntos mejor de % de victorias que en los {n} días anteriores. ¡Sigue así!", tipWorse: "Vas {d} puntos peor de % de victorias que en los {n} días anteriores: revisa por modo y por brawler qué ha cambiado.", tipHiddenMode: "En {m} llevas un {p} % con pocas partidas ({n}): puede ser un buen modo para subir copas.",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
     viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
     welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
@@ -157,7 +158,7 @@ const I18N = {
     bufGd: "Extra upgrade for this brawler's gadget.", bufSd: "Extra upgrade for their Star Power.", bufHd: "Extra upgrade for their Hypercharge.", xNote: "The “x” values in descriptions change with the brawler's level.",
     mapsIntro: "{n} maps live right now. Tap one to see the best brawlers, your games and what you should play.", hLeft: "{h} h {m} min left", mLeft: "{m} min left", mapGone: "This map is no longer in the rotation.",
     mapBest: "Best brawlers here (pros)", onMapNote: "Top players' games on this map (7 days).", onModeNote: "Little data on this map: showing the whole mode.", forYou: "For you on this map", yourMapGames: "Your games on this map", noMapGames: "You haven't played this map in the last 21 days.",
-    sub: { perfil: "Overview", historial: "History", brawlers: "List", coleccion: "Collection", meta: "Meta", guias: "Guides and tips" }, install2: "Install app", installed: "App installed.", legalLink: "Legal, privacy and sources",
+    sub: { mapas: "In rotation", mapasall: "All maps", perfil: "Overview", historial: "History", brawlers: "List", coleccion: "Collection", meta: "Meta", guias: "Guides and tips" }, install2: "Install app", installed: "App installed.", legalLink: "Legal, privacy and sources",
     installTitle: "Install Cup by Cup", installIOS: "On iPhone or iPad: open this site in Safari, tap Share (the square with the arrow) and choose “Add to Home Screen”.", installOther: "Open the browser menu (⋮ or ⋯) and choose “Install app” or “Add to Home Screen”. If it isn't there, it may already be installed.",
     allMaps: "All maps", topClubs: "Top clubs", clubsSoon: "The club leaderboard arrives with the next update (~2 h).", myClub: "My club", requiredT: "trophies to join", clubWeekOnlyOwn: "The weekly summary is only available for clubs the site follows.",
     moreData: "More player info", fame: "Fame", recRobo: "Robo Rumble record", recBig: "Big Brawler record", champ: "Championship qualified", yes: "yes", no: "no", nameColor: "Name colour", brawlersMax: "Brawlers at power 11", trophiesAvg: "Average trophies per brawler",
@@ -166,6 +167,7 @@ const I18N = {
     sortHint: "Tap a header to sort (again to reverse).", missingS: "Missing",
     favEmpty: "No favourites yet. Tap the ☆ next to any player (rankings, your club, their profile… or your own) to follow them here and compare yourself in Analysis.",
     patchTitle: "Latest patch: who goes up and down", k_buff: "Buff", k_nerf: "Nerf", k_mix: "Change", trendTitle: "Trend among pros", trendSoon: "Trends will show once the site has a few days of saved data.", trendFew: "{n} days of data so far; the trend shows from 4.", goingUp: "▲ Played more", goingDown: "▼ Played less", trendNote: "Change in pick share among pros vs 4 days ago (7-day windows; pp = percentage points).", comTop: "Top winners according to the app ({n} games)", comTopNote: "Own stats from pro, club and site-player games (7 days, at least 30 games).",
+    openMap: "Open the map", openBrawler: "Open the brawler page", streamsTitle: "Live streams", allStreams: "All Brawl Stars streams on Twitch", noLive: "No channel on your list is live right now.", followedChannels: "Channels you follow ({n} offline)", addChannel: "Add a Twitch channel (name or link)", streamsNote: "Live status is checked every few minutes (Twitch, via decapi.me). You can add any player's channel; on a pro's page you can link it to their profile.", liveNow: "Live", offline: "Offline", proNotFound: "This player couldn't be loaded.", fullProfile: "Full profile", proPlays: "What they play ({n} recent games)", proTopBrawlers: "Their highest-trophy brawlers", proTopSoon: "Available for the pros the site follows (updated every ~2 h).", linkStream: "Do they stream?", twitchUser: "Twitch username", save: "Save", saved: "Saved", linkStreamNote: "If you know this player streams on Twitch, enter their username and you'll see here and in Pros when they're live. Stored only on your device.", clubOfNone: "This player isn't in a club or it couldn't be checked.", allMapsT: "All maps", allMapsIntro: "Catalogue of {n} maps ({a} active) with mode, environment and when they were last seen.", searchMap: "Search map…", onlyActive: "Active only", nMaps: "{n} maps", inRotation: "In rotation", mapOff: "Retired", lastSeen: "Last seen: {d}", mapsSrc: "Map data: BrawlAPI (Brawlify) and the rotation history this site keeps.", notInRotation: "Not in rotation now", seeFullMap: "See full map", tagTeamNote: "“Tag Team” is the name the official API gives this event. Its maps are Duels maps (BrawlAPI has no icon for it, so the Duels one is used).", statsTitle: "Stats", lvl1: "Power 1", lvl11: "Power 11", mainAttack: "Attack", superL: "Super", rangeL: "Attack range", superRangeL: "Super range", reloadL: "Reload", speedL: "Speed", superChargeL: "Super charge per hit", hyperMultL: "Hypercharge charge rate", cooldownL: "Gadget cooldown", statsNote: "Base values from the", topWorldBr: "World's best with this brawler", topProsBr: "Pros who play it (7 days)", topProsBrNote: "Games and win rate of the top players the site follows.", topProsNone: "None of the pros the site follows played it this week.", rkSoon: "The per-brawler ranking arrives with the next update.", withBuffie: "With buffie", dN: "{n} days", tipMapBest: "Your best map: {m} ({p}% over {n} games).", tipMapWorst: "On {m} you only win {p}% ({n} games): check its page to see what pros play.", tipTilt: "After losing 2 in a row you only win {a}% (your average is {p}%). After two losses, take a short break or switch mode.", tipLowPower: "You play {b} a lot and it's Power {p}: getting it to 11 gives more health and damage (and you need it for Ranked).", tipFatigue: "In long sessions your win rate drops from {a}% to {z}% at the end. Shorter sessions work better.", tipBetter: "Your win rate is {d} points better than the previous {n} days. Keep it up!", tipWorse: "Your win rate is {d} points worse than the previous {n} days: check by mode and by brawler what changed.", tipHiddenMode: "In {m} you're at {p}% with few games ({n}): it could be a good mode to push.",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
     viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
     welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
@@ -341,12 +343,12 @@ function vHoy() {
       <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("events")}</h3><a class="small" href="#mapas">${t("allMaps")} →</a></div>
         ${evs.length ? `<ul class="evl">${evs.map(e => `<li><a class="evrow" href="#map-${esc(e.ev.id)}" style="--mc:${esc(modeMeta(e.ev.mode)?.color || "#ffc21a")}">
           <span class="evthumb">${mapImg(e.ev.id)}</span>
-          <span class="evtxt"><b class="bn">${modeIcon(e.ev.mode, 22)}<span>${esc(e.ev.map || "")}</span></b><small class="muted">${esc(modeName(e.ev.mode))}${mapsInfo[e.ev.id]?.env ? " · " + esc(envName(mapsInfo[e.ev.id].env)) : ""} · ${esc(timeLeft(e))}</small></span>
+          <span class="evtxt"><b class="bn">${modeIcon(e.ev.mode, 22)}<span>${esc(mapNm(e.ev.map || ""))}</span></b><small class="muted">${esc(modeName(e.ev.mode))}${mapsInfo[e.ev.id]?.env ? " · " + esc(envName(mapsInfo[e.ev.id].env)) : ""} · ${esc(timeLeft(e))}</small></span>
           <span class="pill ${e.done ? "si" : "no"}">${e.done ? t("playedToday") : t("notPlayed")}</span></a></li>`).join("")}</ul>` : `<p class="muted">${t("noRotation")}</p>`}
       </div>
     </div>
     <div class="box"><h3>${t("lastGames")}</h3>
-      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => `<li><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.br ? brLink(b.br, esc(pretty(b.br.name))) : "—"} · ${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.ev?.map ? " · " + esc(b.ev.map) : ""}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>
+      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => `<li><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.br ? brLink(b.br, esc(pretty(b.br.name))) : "—"} · ${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.ev?.map ? " · " + (b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))) : ""}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>
       <div class="morebar">${battles.length > lastN ? `<button id="lastMore">${t("seeMore", { n: Math.min(10, battles.length - lastN) })}</button>` : ""}${lastN > 8 ? `<button id="lastLess">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("noGames")}</p>`}
     </div>
   </div>`;
@@ -492,7 +494,7 @@ const avgTc = arr => { const v = arr.filter(b => typeof b.tc === "number"); retu
 function group(arr, keyFn) { const m = new Map(); for (const b of arr) { const k = keyFn(b); if (k == null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(b); } return m; }
 function inPeriod(list) {
   if (settings.period === "all") return list;
-  const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() - 6);
+  const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() - ((+settings.period || 7) - 1));
   return list.filter(b => parseBT(b.t) >= from);
 }
 function summary(list) {
@@ -506,7 +508,7 @@ const hbar = (label, p, val, n, pre = "") => `<div class="hb"><span class="l" ti
 function vAnalisis() {
   const all = battles, sel = inPeriod(all);
   const spanDays = all.length ? Math.max(1, Math.round((Date.now() - parseBT(all[all.length - 1].t)) / 864e5)) : 0;
-  const head = `<div class="row"><h2 style="margin:0">${t("analysis")}</h2><div class="seg" role="group" aria-label="${t("period")}"><button class="chip" data-per="7" aria-pressed="${settings.period !== "all"}">${t("d7")}</button><button class="chip" data-per="all" aria-pressed="${settings.period === "all"}">${esc(t("dAll", { n: spanDays }))}</button></div></div>`;
+  const head = `<div class="row"><h2 style="margin:0">${t("analysis")}</h2><div class="seg" role="group" aria-label="${t("period")}">${[7, 14, 30].map(n => `<button class="chip" data-per="${n}" aria-pressed="${String(settings.period || 7) === String(n)}">${t("dN", { n })}</button>`).join("")}<button class="chip" data-per="all" aria-pressed="${settings.period === "all"}">${esc(t("dAll", { n: spanDays }))}</button></div></div>`;
   if (!sel.length) return head + `<div class="empty">${t("noBattles")}</div>`;
   const s = summary(sel);
   const modes = [...group(sel, modeOf)].filter(([, a]) => a.length >= 3).map(([m, a]) => ({ m, a, wr: winPct(a) })).sort((x, y) => y.a.length - x.a.length);
@@ -532,6 +534,28 @@ function vAnalisis() {
   const hb = blocks.filter(x => x.a.length >= 5).sort((a, b) => b.wr - a.wr)[0];
   if (hb) tips.push(t("tipHour", { h: hb.h, p: hb.wr }));
   if (s.top4 != null) tips.push(t("tipTop4", { p: s.top4 }));
+  // por mapa
+  const maps5 = [...group(sel, b => b.ev?.map)].filter(([, a]) => a.length >= 4).map(([m, a]) => ({ m, a, id: a[0].ev?.id, wr: winPct(a) })).sort((x, y) => y.wr - x.wr);
+  if (maps5.length > 1) { const bm = maps5[0], wm = maps5[maps5.length - 1]; tips.push(t("tipMapBest", { m: `<a class="blink" href="#map-${esc(bm.id)}">${esc(mapNm(bm.m))}</a>`, p: bm.wr, n: bm.a.length })); if (wm.wr < 45) tips.push(t("tipMapWorst", { m: `<a class="blink" href="#map-${esc(wm.id)}">${esc(mapNm(wm.m))}</a>`, p: wm.wr, n: wm.a.length })); }
+  // racha negativa: ¿cómo juegas después de perder 2 seguidas?
+  const chrono = [...sel].sort((a, b) => parseBT(a.t) - parseBT(b.t));
+  let afterL = [], prevL = 0;
+  for (const b of chrono) { if (prevL >= 2) afterL.push(b); prevL = isWin(b) ? 0 : prevL + 1; }
+  if (afterL.length >= 6) { const wa = winPct(afterL); if (wa < s.wr - 8) tips.push(t("tipTilt", { a: wa, p: s.wr })); }
+  // brawlers sin nivel máximo que usas mucho
+  const lowP = brs.filter(x => x.a.length >= 5).map(x => ({ x, b: brawlers().find(y => y.name === x.n) })).filter(z => z.b && z.b.power < 11).sort((a, b) => b.x.a.length - a.x.a.length)[0];
+  if (lowP) tips.push(t("tipLowPower", { b: esc(lowP.b.nice), p: lowP.b.power }));
+  // sesiones largas
+  const sess = []; let curS = [];
+  for (const b of chrono) { if (curS.length && parseBT(b.t) - parseBT(curS[curS.length - 1].t) > 30 * 60e3) { sess.push(curS); curS = []; } curS.push(b); }
+  if (curS.length) sess.push(curS);
+  const longS = sess.filter(x => x.length >= 16);
+  if (longS.length >= 2) { const first = longS.flatMap(x => x.slice(0, 8)), last = longS.flatMap(x => x.slice(-8)); const a = winPct(first), z = winPct(last); if (a - z >= 8) tips.push(t("tipFatigue", { a, z })); }
+  // compara con la semana anterior
+  if (settings.period !== "all") { const nP = +settings.period || 7, to = new Date(); to.setHours(0, 0, 0, 0); to.setDate(to.getDate() - (nP - 1)); const fr = new Date(to); fr.setDate(fr.getDate() - nP); const prevP = all.filter(b => { const d = parseBT(b.t); return d >= fr && d < to; }); if (prevP.length >= 10) { const dW = s.wr - winPct(prevP); if (Math.abs(dW) >= 4) tips.push(t(dW > 0 ? "tipBetter" : "tipWorse", { d: Math.abs(dW), n: nP })); } }
+  // modo con poca muestra pero buen resultado
+  const hidden = modes.filter(x => x.a.length >= 3 && x.a.length < 8 && x.wr >= 70)[0];
+  if (hidden) tips.push(t("tipHiddenMode", { m: esc(modeName(hidden.m)), p: hidden.wr, n: hidden.a.length }));
   // comparar
   const seen = new Set([P.tag]), pool = [];
   const addP = (tag, name) => { if (!tag || seen.has(tag)) return; seen.add(tag); pool.push({ tag, name: clean(name) }); };
@@ -645,6 +669,7 @@ function clubTop() {
 }
 const clubLink = (c, inner) => c?.tag ? `<a class="blink" href="#club-${esc(String(c.tag).replace("#", ""))}">${inner}</a>` : inner;
 function vClub() {
+  if (selClubOf) { const k = "clubof:" + selClubOf; if (!D[k]) { D[k] = "busy"; resolveClubOf(selClubOf); } return `<a class="back" href="#club">← ${t("myClub")}</a>` + (D[k] === "none" ? `<div class="empty">${API() ? t("clubOfNone") : t("clickNeedsApi")}</div>` : loadingBox()); }
   const ct = selClub ? "#" + selClub : P.club?.tag;
   if (!ct) return `<h2>${t("tabs.club")}</h2><div class="empty">${t("noClub")}</div>${clubTop()}`;
   const id = ct.replace("#", ""), own = ct === P.club?.tag;
@@ -760,8 +785,9 @@ function vPros() {
   const modeSel = settings.proMode && sum?.byMode?.[settings.proMode] ? settings.proMode : "";
   const pn = settings.proN || 10, pall = modeSel ? sum.byMode[modeSel] : picks, plist = pall.slice(0, pn);
   return `<h2>${t("tabs.pros")}</h2>
-  <div class="box" style="margin-bottom:20px"><h3>★ ${t("following")}</h3>${fol.length ? `<div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: favName(tag) }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3>${nameBtn(p.tag, p.name)}</h3>${star(p)}</div>
-      <div class="meta"><span>${p.rank ? "#" + p.rank + " · " : ""}<b>${fmt(p.trophies)}</b> ${t("trophies")}</span><span>${esc(clean(p.club))}</span></div>
+  ${streamsBox()}
+  <div class="box" style="margin-bottom:20px"><h3>★ ${t("following")}</h3>${fol.length ? `<div class="grid">${fol.map(tag => { const p = findP(tag) || { tag, name: favName(tag) }; const s = sumBy.get(tag); return `<div class="b"><div class="r1"><h3><a class="blink" href="#pro-${esc(String(p.tag).replace("#", ""))}">${esc(clean(p.name))}</a></h3>${star(p)}</div>
+      <div class="meta"><span>${p.rank ? "#" + p.rank + " · " : ""}<b>${fmt(p.trophies)}</b> ${t("trophies")}</span><span>${p.club ? clubOfLink({ tag: p.tag, club: p.club, clubTag: s?.clubTag }, esc(clean(p.club))) : ""}</span></div>
       ${s ? `<div class="meta"><span>${t("winRate")}: <b>${s.wr ?? "—"} %</b> · ${s.games} ${t("gamesN")}</span><span>${t("plays")}: <b>${esc(pretty(s.fav) || "—")}</b></span></div>` : `<p class="muted small">${t("noProBattles")}</p>`}
     </div>`; }).join("")}</div>` : `<p class="muted">${t("favEmpty")}</p>`}</div>
   <div class="cols">
@@ -769,7 +795,7 @@ function vPros() {
       <div class="tools"><input type="search" id="proq" placeholder="${esc(t("searchPro"))}" value="${esc(settings.proQ || "")}">
         ${q ? "" : `<div class="seg"><button class="chip" data-scope="global" aria-pressed="${scope !== "local"}">${t("global")}</button><button class="chip" data-scope="local" aria-pressed="${scope === "local"}">${esc(t("country", { c: cc }))}</button></div>`}</div>
       <table class="tbl"><thead><tr><th>#</th><th>${t("player")}</th><th class="n">${t("trophiesCap")}</th><th></th></tr></thead><tbody>
-      ${res.map(p => `<tr><td>${p.rank}</td><td><span class="cell-i">${pIcon(p.icon, 30)}<span>${nameBtn(p.tag, p.name)}<br><small class="muted">${esc(clean(p.club))}</small></span></span></td><td class="n">${fmt(p.trophies)}</td><td class="n">${star(p)}</td></tr>`).join("") || `<tr><td colspan="4">${t("noMatch")}</td></tr>`}
+      ${res.map(p => { const sp = sumBy.get(p.tag); return `<tr><td>${p.rank}</td><td><span class="cell-i">${pIcon(p.icon, 30)}<span><a class="blink" href="#pro-${esc(p.tag.replace("#", ""))}"><b>${esc(clean(p.name))}</b></a> <a class="lnk" href="${esc(profileUrl(p.tag))}" target="_blank" rel="noopener" title="${esc(t("openNewTab"))}" aria-label="${esc(t("openNewTab"))}">↗</a><br><small class="muted">${p.club ? clubOfLink({ tag: p.tag, club: p.club, clubTag: sp?.clubTag }, esc(clean(p.club))) : ""}</small></span></span></td><td class="n">${fmt(p.trophies)}</td><td class="n">${star(p)}</td></tr>`; }).join("") || `<tr><td colspan="4">${t("noMatch")}</td></tr>`}
       </tbody></table>
       <p class="muted small">${t("rankNote")}</p>
     </div>
@@ -814,7 +840,7 @@ function vMeta() {
     const useMap = mp && mpN >= 6, list = (useMap ? mp.top : sum.byMode?.[r.ev.mode] || []).filter(x => x.n >= 3).slice(0, 4);
     return { r, useMap, list };
   }).sort((a, b) => b.list.length - a.list.length).map(({ r, useMap, list }) => `<tr>
-    <td><a class="evmini" href="#map-${esc(r.ev.id)}"><span class="evthumb sm">${mapImg(r.ev.id)}</span><span><b class="bn">${modeIcon(r.ev.mode, 18)}<span>${esc(r.ev.map || "")}</span></b><small class="muted">${esc(modeName(r.ev.mode))} · ${useMap ? t("onMap") : t("onMode")}</small></span></a></td>
+    <td><a class="evmini" href="#map-${esc(r.ev.id)}"><span class="evthumb sm">${mapImg(r.ev.id)}</span><span><b class="bn">${modeIcon(r.ev.mode, 18)}<span>${esc(mapNm(r.ev.map || ""))}</span></b><small class="muted">${esc(modeName(r.ev.mode))} · ${useMap ? t("onMap") : t("onMode")}</small></span></a></td>
     <td><div class="picks">${list.length ? list.map(x => brLink(x, `<span class="pk" title="${esc(pretty(x.name))} · ${Math.round(x.w / x.n * 100)} % · ${x.n}">${brImg(x, 34)}<small>${Math.round(x.w / x.n * 100)}%</small></span>`)).join("") : `<span class="muted small">${t("noPicks")}</span>`}</div></td></tr>`).join("");
   const pt = window.CONTENT?.patch, tr = trends(sum);
   const chg = c => `<li class="chg ${c.k}">${brLink({ name: c.br }, brImg({ name: c.br }, 34))}<div><b>${brLink({ name: c.br }, esc(pretty(c.br)))} <span class="tag ${c.k}">${t("k_" + c.k)}</span></b><small>${esc(c[L()] || c.es)}</small></div></li>`;
@@ -914,7 +940,8 @@ const GEAR_ES = { "DAMAGE": "Daño", "SPEED": "Velocidad", "SHIELD": "Escudo", "
 const gearName = g => L() === "es" ? (GEAR_ES[String(g).toUpperCase()] || pretty(g)) : pretty(g);
 const infoOf = id => (D.info || []).find(x => String(x.id) === String(id));
 const modeMeta = m => D.modes?.[String(m || "").toLowerCase()] || null;
-const modeIcon = (m, size = 24) => { const x = modeMeta(m); return x ? img(`game-modes/regular/${x.id}.png`, size, "mi") : ""; };
+const MODE_ALIAS = { tagteam: 48000024, airhockey: 48000045, deathmatch5v5: 48000031 };
+const modeIcon = (m, size = 24) => { const x = modeMeta(m), id = x?.id || MODE_ALIAS[String(m || "").toLowerCase()]; return id ? img(`game-modes/regular/${id}.png`, size, "mi") : ""; };
 const mapImg = (id, cls = "mapimg") => id && imgs() ? `<img class="${cls}" src="${CDN}/maps/regular/${id}.png" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : "";
 const brLink = (b, inner) => { const id = b?.id ?? brId(b); return id != null ? `<a class="blink" href="#brawler-${esc(id)}">${inner}</a>` : inner; };
 
@@ -995,17 +1022,46 @@ function playCard() {
   const s = suggestions(3);
   if (!s.length) return "";
   return `<div class="box play"><div class="row"><h3 style="margin:0">${t("whatNow")}</h3><span class="muted small">${t("whatNowSub")}</span></div>
-    <div class="playg">${s.map((c, i) => `<a class="pcard2" href="#brawler-${c.b.id}">
-      <div class="pmap">${mapImg(c.e.ev.id)}<span class="pmode">${modeIcon(c.e.ev.mode, 22)}${esc(modeName(c.e.ev.mode))}</span></div>
-      <div class="pbody">${brImg(c.b, 52)}<div><b class="pn">${i + 1}. ${esc(c.b.nice)}</b><small class="muted">${esc(c.e.ev.map || "")}</small></div></div>
-      <ul class="why">${c.why.slice(0, 3).map(w => `<li>${esc(w)}</li>`).join("")}</ul></a>`).join("")}</div></div>`;
+    <div class="playg">${s.map((c, i) => `<div class="pcard2">
+      <a class="pmap" href="#map-${esc(c.e.ev.id)}" title="${esc(t("openMap"))}">${mapImg(c.e.ev.id)}<span class="pmode">${modeIcon(c.e.ev.mode, 22)}${esc(modeName(c.e.ev.mode))}</span></a>
+      <div class="pbody"><a href="#brawler-${c.b.id}" title="${esc(t("openBrawler"))}">${brImg(c.b, 52)}</a><div><a class="pn" href="#brawler-${c.b.id}"><b>${i + 1}. ${esc(c.b.nice)}</b></a><a class="small blink" href="#map-${esc(c.e.ev.id)}">${esc(mapNm(c.e.ev.map || ""))}</a></div></div>
+      <ul class="why">${c.why.slice(0, 3).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
 }
 
 const inkOn = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "")); if (!m) return "#141b3a"; const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#141b3a" : "#ffffff"; };
 // ───────── vista: ficha de brawler ─────────
 let selBr = null;
+const STAT_ES = { "Health": "Vida", "Damage": "Daño", "Damage per shell": "Daño por perdigón", "Damage per bullet": "Daño por bala", "Damage per explosion": "Daño por explosión", "Damage per rocket": "Daño por cohete", "Damage per second": "Daño por segundo", "Damage per projectile": "Daño por proyectil", "Damage per hit": "Daño por golpe", "Damage per tick": "Daño por tic", "Damage on hit": "Daño al impactar", "Heal": "Curación", "Healing": "Curación", "Heal per second": "Curación por segundo", "Shield": "Escudo", "Pet Health": "Vida de la mascota", "Turret Health": "Vida de la torreta", "Base Health": "Vida de la base", "Lawrie Health": "Vida de Lawrie", "Fire damage": "Daño de fuego", "Area damage": "Daño en área", "Explosion damage": "Daño de la explosión", "Contact damage": "Daño por contacto", "Damage per wave": "Daño por onda", "Damage per pellet": "Daño por perdigón", "Damage per spike": "Daño por púa", "Damage per tile": "Daño por casilla", "Damage per bounce": "Daño por rebote", "Damage per slash": "Daño por tajo", "Damage per punch": "Daño por puñetazo", "Damage per orb": "Daño por orbe", "Damage per arrow": "Daño por flecha", "Damage per bomb": "Daño por bomba", "Damage per missile": "Daño por misil", "Damage per laser": "Daño por láser", "Damage per kunai": "Daño por kunai", "Damage per card": "Daño por carta", "Damage per bubble": "Daño por burbuja", "Damage per ball": "Daño por bola", "Damage per blade": "Daño por hoja", "Damage per swing": "Daño por golpe", "Damage per frog": "Daño por rana", "Damage (max)": "Daño (máx.)", "Damage (min)": "Daño (mín.)" };
+const statLbl = l => { if (!l) return ""; if (L() !== "es") return l; return STAT_ES[l] || ES()?.tx?.[l] || l.replace(/^Damage per /, "Daño por ").replace(/^Damage/, "Daño").replace(/Health$/, "vida").replace(/^Heal/, "Curación"); };
+const statVal = v => { if (!v) return ""; let x = String(v); if (L() === "es") x = x.replace(/seconds?/g, "s").replace(/\(Very Long\)/g, "(muy largo)").replace(/\(Long\)/g, "(largo)").replace(/\(Normal\)/g, "(normal)").replace(/\(Short\)/g, "(corto)").replace(/\(Very Short\)/g, "(muy corto)").replace(/\(Very Fast\)/g, "(muy rápido)").replace(/\(Fast\)/g, "(rápido)").replace(/\(Slow\)/g, "(lento)").replace(/\(Very Slow\)/g, "(muy lento)").replace(/\(with ([^)]+)\)/g, (m, a) => "(con " + trA(a) + ")").replace(/ · /g, " · "); return esc(x); };
+const lv11 = v => { const n = parseFloat(String(v || "").replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? fmt(Math.round(n * 2)) : null; };
+function wikiBox(w, name) {
+  if (!w) return "";
+  const S = w.stats || {};
+  const row = (lbl, base, scale) => base ? `<tr><td>${esc(lbl)}</td><td class="n">${statVal(base)}</td>${scale ? `<td class="n"><b>${(String(base).match(/^[0-9.]+/) && lv11(base)) || "—"}</b></td>` : `<td></td>`}</tr>` : "";
+  return `<div class="box" style="margin-top:20px"><h3>${t("statsTitle")}</h3>
+    <div class="scroll"><table class="tbl stt"><thead><tr><th></th><th class="n">${t("lvl1")}</th><th class="n">${t("lvl11")}</th></tr></thead><tbody>
+    ${row(statLbl(S.HealthLabel || "Health"), S.Health, true)}
+    ${row(`${t("mainAttack")}${w.attack ? " · " + trA(w.attack) : ""} — ${statLbl(S.AttackLabel || "Damage")}${S.AttackBullets ? ` ×${S.AttackBullets.split(" ")[0]}` : ""}`, S.Attack, true)}
+    ${row(`${t("superL")}${w.super ? " · " + trA(w.super) : ""} — ${statLbl(S.SuperLabel || "Damage")}${S.SuperBullets && /^\d+$/.test(S.SuperBullets.split(" ")[0]) ? ` ×${S.SuperBullets.split(" ")[0]}` : ""}`, S.Super, true)}
+    ${row(t("rangeL"), S.AttackRange)}${row(t("superRangeL"), S.SuperRange)}${row(t("reloadL"), S.Reload)}${row(t("speedL"), S.MovementSpeed)}
+    ${row(t("superChargeL"), S.AttackSuperCharge)}${row(t("hyperMultL"), S.HyperchargeMultiplier)}
+    ${S.Gadget1Name ? row(`${t("cooldownL")}: ${trA(S.Gadget1Name)}`, S.Gadget1Cooldown) : ""}${S.Gadget2Name ? row(`${t("cooldownL")}: ${trA(S.Gadget2Name)}`, S.Gadget2Cooldown) : ""}
+    </tbody></table></div>
+    <p class="muted small">${t("statsNote")} <a href="https://brawlstars.fandom.com/wiki/${encodeURIComponent(w.page || name)}" target="_blank" rel="noopener">Brawl Stars Wiki ↗</a> (CC BY-SA).</p></div>`;
+}
+function topWithBrawler(id, name) {
+  const rk = got("rkB", "data/rankings/brawlers.json", { b: {} }), sum = D.proSum;
+  const world = rk?.b?.[id] || [], pros = sum?.byBrawler?.[String(name).toUpperCase()] || [];
+  if (rk === undefined) return "";
+  return `<div class="cols" style="margin-top:20px">
+    <div class="box"><h3>${t("topWorldBr")}</h3>${world.length ? `<table class="tbl"><tbody>${world.slice(0, 10).map(p => `<tr><td>${p.rank}</td><td><span class="cell-i">${pIcon(p.icon, 28)}<span><a class="blink" href="#pro-${esc(p.tag.replace("#", ""))}"><b>${esc(clean(p.name))}</b></a><br><small class="muted">${p.club ? clubOfLink({ tag: p.tag, club: p.club }, esc(clean(p.club))) : ""}</small></span></span></td><td class="n"><b>${fmt(p.trophies)}</b></td></tr>`).join("")}</tbody></table>` : `<p class="muted">${t("rkSoon")}</p>`}</div>
+    <div class="box"><h3>${t("topProsBr")}</h3>${pros.length ? `<table class="tbl"><tbody>${pros.map(p => `<tr><td><a class="blink" href="#pro-${esc(p.tag.replace("#", ""))}"><b>${esc(clean(p.name))}</b></a></td><td class="n">${p.n} ${t("gamesN")}</td><td class="n"><b>${Math.round(p.w / p.n * 100)} %</b></td></tr>`).join("")}</tbody></table><p class="muted small">${t("topProsBrNote")}</p>` : `<p class="muted">${t("topProsNone")}</p>`}</div>
+  </div>`;
+}
 function vBrawler() {
   if (!("info" in D)) need("info", "data/brawlers-info.json", []);
+  const WK = got("wiki", "data/wiki.json", { b: {} });
   if (!("proSum" in D)) need("proSum", "data/pros/summary.json", null);
   const b = brawlers().find(x => String(x.id) === String(selBr));
   const inf = infoOf(selBr), cat = (D.cat || []).find(x => String(x.id) === String(selBr));
@@ -1018,9 +1074,11 @@ function vBrawler() {
   const mine = b ? battles.filter(x => x.br?.id === b.id) : [];
   const byM = [...group(mine, modeOf)].map(([m, a]) => ({ m, a, wr: winPct(a) })).sort((x, y) => y.a.length - x.a.length);
   const days = Object.keys(hist.days || {}).sort().filter(d => hist.days[d].b?.[b?.id] != null);
-  const abil = (title, list, owned, folder) => list?.length ? `<h3 style="margin-top:16px">${title}</h3><ul class="abil">${list.map(a => { const o = has(owned, a.name); return `<li class="${o ? "own" : ""}">${img(`${folder}/regular/${a.id}.png`, 44, "ab") || `<span class="abph"></span>`}<div><b>${esc(a.name)} <span class="ck ${o ? "" : "no"}">${o ? "✓ " + t("owned") : t("notOwned")}</span></b>${a.desc ? `<p>${esc(trT(a.id, a.desc))}</p>` : ""}</div></li>`; }).join("")}</ul>` : "";
+  const abil = (title, list, owned, folder, bk) => list?.length ? `<h3 style="margin-top:16px">${title}</h3><ul class="abil">${list.map(a => { const o = has(owned, a.name), bf = WK?.b ? (WK.b[String(inf?.name || b?.name || "").toUpperCase()]?.abil?.[a.name.toLowerCase()]?.buff) : null, bo = b?.buffies?.[bk]; return `<li class="${o ? "own" : ""}">${img(`${folder}/regular/${a.id}.png`, 44, "ab") || `<span class="abph"></span>`}<div><b>${esc(trA(a.name))}${trA(a.name) !== a.name ? ` <small class="muted">(${esc(a.name)})</small>` : ""} <span class="ck ${o ? "" : "no"}">${o ? "✓ " + t("owned") : t("notOwned")}</span></b>${a.desc ? `<p>${esc(trT(a.id, a.desc))}</p>` : ""}${bf ? `<p class="bufl"><span class="buft ${bk}">${t("withBuffie")}</span> ${esc(trX(bf))}${b?.buffies ? ` <span class="ck ${bo ? "" : "no"}">${bo ? "✓" : t("notOwned")}</span>` : ""}</p>` : ""}</div></li>`; }).join("")}</ul>` : "";
   const ICO = { h: '<svg viewBox="0 0 24 24" class="abico"><rect x="1" y="1" width="22" height="22" rx="6" fill="#7a3cff"/><path d="M13.5 3.5 6.5 13h5l-1 7.5 7-9.5h-5z" fill="#ffc21a" stroke="#141b3a" stroke-width="1.2" stroke-linejoin="round"/></svg>', buf: k => `<svg viewBox="0 0 24 24" class="abico"><rect x="1" y="1" width="22" height="22" rx="6" fill="${k === "g" ? "#1fbf75" : k === "s" ? "#ffc21a" : "#7a3cff"}"/><path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fff" stroke="#141b3a" stroke-width="1.2" stroke-linejoin="round"/></svg>` };
   const rarity = inf?.rarity;
+  const wk = WK?.b?.[String(inf?.name || b?.name || cat?.name || "").toUpperCase()];
+  const ab = wk?.abil || {}, bufOf = n => ab[String(n || "").toLowerCase()]?.buff;
   return `<a class="back" href="#brawlers">← ${t("tabs.brawlers")}</a>
   <div class="bhead">${brImg(b || inf || cat, 120)}<div>
     <h2>${esc(name)}</h2>
@@ -1038,10 +1096,12 @@ function vBrawler() {
     ${b.skin ? `<p class="muted small" style="margin:10px 0 0">🎨 ${esc(pretty(b.skin))}</p>` : ""}</div>` : ""}
   <div class="cols">
     <div class="box"><h3>${t("abilities")}</h3>
-      ${abil(t("cGadgets"), inf?.g, b?.gadgets, "gadgets")}${abil(t("cStar"), inf?.sp, b?.starPowers, "star-powers")}
-      ${b?.hyperCharges?.length ? `<h3 style="margin-top:16px">${t("cHyper")}</h3><ul class="abil">${b.hyperCharges.map(h => `<li class="own">${ICO.h}<div><b>${esc(pretty(h))} <span class="ck">✓ ${t("owned")}</span></b></div></li>`).join("")}</ul>` : ""}
+      ${wk?.attack || wk?.super ? `<ul class="abil">${wk.attack ? `<li class="own"><span class="abph atk">⚔</span><div><b>${t("mainAttack")}: ${esc(trA(wk.attack))}${trA(wk.attack) !== wk.attack ? ` <small class="muted">(${esc(wk.attack)})</small>` : ""}</b></div></li>` : ""}${wk.super ? `<li class="own"><span class="abph sup">★</span><div><b>${t("superL")}: ${esc(trA(wk.super))}${trA(wk.super) !== wk.super ? ` <small class="muted">(${esc(wk.super)})</small>` : ""}</b></div></li>` : ""}</ul>` : ""}
+      ${abil(t("cGadgets"), inf?.g, b?.gadgets, "gadgets", "g")}${abil(t("cStar"), inf?.sp, b?.starPowers, "star-powers", "s")}
+      ${wk?.hyper ? `<h3 style="margin-top:16px">${t("cHyper")}</h3><ul class="abil"><li class="${b?.hyperCharges?.length ? "own" : ""}">${ICO.h}<div><b>${esc(trA(wk.hyper))}${trA(wk.hyper) !== wk.hyper ? ` <small class="muted">(${esc(wk.hyper)})</small>` : ""} ${b ? `<span class="ck ${b.hyperCharges?.length ? "" : "no"}">${b.hyperCharges?.length ? "✓ " + t("owned") : t("notOwned")}</span>` : ""}</b>${wk.hyperDesc ? `<p>${esc(trX(wk.hyperDesc))}</p>` : ""}${wk.hyperBuff ? `<p class="bufl"><span class="buft h">${t("withBuffie")}</span> ${esc(trX(wk.hyperBuff))}${b?.buffies ? ` <span class="ck ${b.buffies.h ? "" : "no"}">${b.buffies.h ? "✓" : t("notOwned")}</span>` : ""}</p>` : ""}</div></li></ul>` : ""}
+      ${!wk?.hyper && b?.hyperCharges?.length ? `<h3 style="margin-top:16px">${t("cHyper")}</h3><ul class="abil">${b.hyperCharges.map(h => `<li class="own">${ICO.h}<div><b>${esc(pretty(h))} <span class="ck">✓ ${t("owned")}</span></b></div></li>`).join("")}</ul>` : ""}
       ${b?.gears?.length ? `<h3 style="margin-top:16px">${t("cGears")}</h3><div class="chips">${b.gears.map((g, i) => `<span class="bchip">${b.gearIds?.[i] ? img(`gears/regular/${b.gearIds[i]}.png`, 34, "ab") : ""}<span><b>${esc(gearName(g))}</b></span></span>`).join("")}</div>` : ""}
-      ${b?.buffies ? `<h3 style="margin-top:16px">${t("buffiesS")}</h3><ul class="abil">${[["g", "cBufG", "bufGd"], ["s", "cBufS", "bufSd"], ["h", "cBufH", "bufHd"]].map(([k, l, dsc]) => `<li class="${b.buffies[k] ? "own" : ""}">${ICO.buf(k)}<div><b>${t(l)} <span class="ck ${b.buffies[k] ? "" : "no"}">${b.buffies[k] ? "✓ " + t("owned") : t("notOwned")}</span></b><p>${t(dsc)}</p></div></li>`).join("")}</ul>` : ""}
+      ${b?.buffies && !Object.values(ab).some(x => x.buff) && !wk?.hyperBuff ? `<h3 style="margin-top:16px">${t("buffiesS")}</h3><ul class="abil">${[["g", "cBufG", "bufGd"], ["s", "cBufS", "bufSd"], ["h", "cBufH", "bufHd"]].map(([k, l, dsc]) => `<li class="${b.buffies[k] ? "own" : ""}">${ICO.buf(k)}<div><b>${t(l)} <span class="ck ${b.buffies[k] ? "" : "no"}">${b.buffies[k] ? "✓ " + t("owned") : t("notOwned")}</span></b><p>${t(dsc)}</p></div></li>`).join("")}</ul>` : ""}
       ${!inf ? `<p class="muted small">${t("infoSoon")}</p>` : `<p class="muted small" style="margin-top:12px">${t("xNote")}</p>`}
       ${inf?.link ? `<p class="small" style="margin-top:14px"><a href="${esc(inf.link)}" target="_blank" rel="noopener">${t("moreInfo")} ↗</a></p>` : ""}
     </div>
@@ -1051,6 +1111,8 @@ function vBrawler() {
       ${b ? `<h3 style="margin-top:16px">${t("yourGames")}</h3>${mine.length ? `<p class="muted small">${t("yourGamesLine", { n: mine.length, p: winPct(mine) })}</p>` + byM.map(z => hbar(modeName(z.m), z.wr, z.wr + " %", z.a.length, modeIcon(z.m, 20))).join("") : `<p class="muted">${t("noGamesBr")}</p>`}` : ""}
     </div>
   </div>
+  ${wikiBox(wk, inf?.name || name)}
+  ${topWithBrawler(selBr, inf?.name || b?.name || cat?.name)}
   ${b ? `<div class="box" style="margin-top:20px"><h3>${t("brHistory")}</h3>${lineChart("br" + b.id, days.map(dayLbl), days.map(d => hist.days[d].b[b.id]))}</div>` : ""}`;
 }
 
@@ -1069,7 +1131,7 @@ function vMapas() {
   return `<h2>${t("tabs.mapas")}</h2><p class="sub">${t("mapsIntro", { n: act.length })}</p>
   ${act.length ? `<div class="mapg">${act.map(r => { const pk = mapPicks(r); return `<a class="mapc" href="#map-${esc(r.ev.id)}" style="--mc:${esc(modeMeta(r.ev.mode)?.color || "#ffc21a")}">
     <div class="mapc-img">${mapImg(r.ev.id)}</div>
-    <div class="mapc-b"><div class="bn">${modeIcon(r.ev.mode, 30)}<div><b>${esc(r.ev.map || "")}</b><small class="muted">${esc(modeName(r.ev.mode))} · ${esc(timeLeft(r))}</small></div></div>
+    <div class="mapc-b"><div class="bn">${modeIcon(r.ev.mode, 30)}<div><b>${esc(mapNm(r.ev.map || ""))}</b><small class="muted">${esc(modeName(r.ev.mode))} · ${esc(timeLeft(r))}</small></div></div>
     <div class="mapc-top">${pk.list.slice(0, 4).map(x => brImg(x, 30)).join("")}</div>
     <span class="pill ${played.has(String(r.ev.id)) ? "si" : "no"}">${played.has(String(r.ev.id)) ? t("playedToday") : t("notPlayed")}</span></div></a>`; }).join("")}</div>` : `<div class="empty">${t("noRotation")}</div>`}`;
 }
@@ -1077,26 +1139,35 @@ let selMap = null;
 function vMap() {
   if (!("proSum" in D)) need("proSum", "data/pros/summary.json", null);
   const stats = got("stats", "data/stats.json", null), mapsInfo = got("maps", "data/maps.json", {}) || {};
-  const r = rotation.find(x => String(x.ev.id) === String(selMap));
-  if (!r) return `<a class="back" href="#mapas">← ${t("tabs.mapas")}</a><div class="empty">${t("mapGone")}</div>`;
-  const pk = mapPicks(r), mm = modeMeta(r.ev.mode), info = mapsInfo[r.ev.id] || {};
+  let r = rotation.find(x => String(x.ev.id) === String(selMap));
+  const inRot = !!r;
+  if (!r) {
+    const all = got("mapsAll", "data/maps-all.json", { list: [] }), rh = got("rotHist", "data/rotation-history.json", {});
+    if (all === undefined || rh === undefined) return `<a class="back" href="#mapasall">← ${t("allMapsT")}</a>` + loadingBox();
+    const m = all.list.find(x => String(x.id) === String(selMap)), h = rh[selMap];
+    if (!m && !h) return `<a class="back" href="#mapasall">← ${t("allMapsT")}</a><div class="empty">${t("mapGone")}</div>`;
+    r = { ev: { id: +selMap, mode: h?.mode || MODE_EN2KEY[m?.mode] || m?.mode, map: h?.name || m?.name }, gm: m?.gm, env: m?.env, off: m?.off, last: h?.last || m?.last, color: m?.color };
+  }
+  const pk = mapPicks(r), mm = modeMeta(r.ev.mode), info = { env: r.env, ...(mapsInfo[r.ev.id] || {}) };
   const mine = battles.filter(b => String(b.ev?.id) === String(r.ev.id) || b.ev?.map === r.ev.map);
   const byB = [...group(mine, b => b.br?.name)].map(([n, a]) => ({ n, a, wr: winPct(a), id: a[0]?.br?.id, tc: a.reduce((x, b) => x + (b.tc || 0), 0) })).sort((x, y) => y.a.length - x.a.length);
-  const sug = suggestions(40).filter(c => String(c.e.ev.id) === String(r.ev.id)).slice(0, 3);
+  const sug = !inRot ? [] : suggestions(40).filter(c => String(c.e.ev.id) === String(r.ev.id)).slice(0, 3);
   const owned = new Set(brawlers().map(b => String(b.name).toUpperCase()));
   const com = stats?.maps?.[r.ev.map], comMode = stats?.modes?.[r.ev.mode];
   const src = settings.mapSrc || "pros", n = settings.mapN || 8;
   const list = src === "com" ? (com?.n >= 20 ? com.top : comMode?.top || []).filter(x => x.n >= 3) : pk.list;
   const sumTc = mine.reduce((x, b) => x + (b.tc || 0), 0);
-  return `<a class="back" href="#mapas">← ${t("tabs.mapas")}</a>
+  const zsrc = `${CDN}/maps/regular/${r.ev.id}.png`;
+  return `<a class="back" href="#${inRot ? "mapas" : "mapasall"}">← ${inRot ? t("tabs.mapas") : t("allMapsT")}</a>
   <div class="maphead" style="--mc:${esc(mm?.color || "#ffc21a")}">
-    <div class="maphead-img">${mapImg(r.ev.id, "mapbig")}</div>
+    <button class="maphead-img zoomable" data-zoom="${esc(zsrc)}" data-alt="${esc(r.ev.map || "")}" title="${esc(t("seeFullMap"))}">${mapImg(r.ev.id, "mapbig")}<span class="zhint">🔍 ${t("seeFullMap")}</span></button>
     <div class="maphead-txt">
-      <span class="bn">${modeIcon(r.ev.mode, 40)}<span class="muted">${esc(modeName(r.ev.mode))}</span></span>
-      <h2>${esc(r.ev.map || "")}</h2>
-      <div class="chips">${info.env ? `<span class="tag">${t("envL")}: ${esc(envName(info.env))}</span>` : ""}<span class="tag hot">${esc(timeLeft(r))}</span><span class="tag">${t("ends")} ${when(parseBT(r.end))}</span></div>
-      <h3 style="margin-top:16px">${t("forYou")}</h3>
-      ${sug.length ? sug.map(c => `<a class="sugrow" href="#brawler-${c.b.id}">${brImg(c.b, 40)}<div><b>${esc(c.b.nice)}</b><small class="muted">${c.why.slice(0, 2).map(esc).join(" · ")}</small></div></a>`).join("") : `<p class="muted">—</p>`}
+      <span class="bn">${r.gm && !modeMeta(r.ev.mode) ? img(`game-modes/regular/${r.gm}.png`, 40, "mi") : modeIcon(r.ev.mode, 40)}<span class="muted">${esc(modeName(r.ev.mode))}</span></span>
+      <h2>${mapNm2(r.ev.map || "")}</h2>
+      ${String(r.ev.mode).toLowerCase() === "tagteam" ? `<p class="muted small">${t("tagTeamNote")}</p>` : ""}
+      <div class="chips">${info.env ? `<span class="tag">${t("envL")}: ${esc(envName(info.env))}</span>` : ""}${inRot ? `<span class="tag hot">${esc(timeLeft(r))}</span><span class="tag">${t("ends")} ${when(parseBT(r.end))}</span>` : `<span class="tag">${r.off ? t("mapOff") : t("notInRotation")}</span>${r.last ? `<span class="tag">${t("lastSeen", { d: fmtDate(r.last) })}</span>` : ""}`}</div>
+      ${inRot ? `<h3 style="margin-top:16px">${t("forYou")}</h3>` : ""}
+      ${!inRot ? "" : sug.length ? sug.map(c => `<a class="sugrow" href="#brawler-${c.b.id}">${brImg(c.b, 40)}<div><b>${esc(c.b.nice)}</b><small class="muted">${c.why.slice(0, 2).map(esc).join(" · ")}</small></div></a>`).join("") : `<p class="muted">—</p>`}
       <h3 style="margin-top:16px">${t("yourMapGames")}</h3>
       ${mine.length ? `<div class="chips"><span class="tag">${mine.length} ${t("gamesN")}</span><span class="tag">${winPct(mine)} % ${t("winRate")}</span><span class="tag ${sumTc > 0 ? "p" : ""}">${sign(sumTc)} ${t("trophies")}</span></div>
         <div style="margin-top:8px">${byB.slice(0, 5).map(z => hbar(pretty(z.n), z.wr, z.wr + " %", z.a.length, brLink({ id: z.id || brId({ name: z.n }) }, brImg({ name: z.n, id: z.id }, 22)))).join("")}</div>` : `<p class="muted">${t("noMapGames")}</p>`}
@@ -1264,16 +1335,142 @@ async function doInstall() {
   box.innerHTML = `<div class="sharein"><h3>${t("installTitle")}</h3><p>${isIOS() ? t("installIOS") : t("installOther")}</p><div class="row" style="justify-content:flex-end"><button id="closeShare">${t("close")}</button></div></div>`;
 }
 
+// ───────── traducciones extra (habilidades, textos de la wiki, mapas) ─────────
+const trA = s => (s && ES()?.ab?.[s]) || s || "";
+const trX = s => (s && ES()?.tx?.[s]) || s || "";
+const mapNm = n => (n && ES()?.maps?.[n]) || n || "";
+const mapNm2 = n => { const e = mapNm(n); return e && e !== n ? `${esc(e)} <small class="muted">(${esc(n)})</small>` : esc(n || ""); };
+
+// ───────── ampliar imagen ─────────
+function zoomImg(src, alt) {
+  let z = $("zoombox");
+  if (!z) { z = document.createElement("div"); z.id = "zoombox"; z.setAttribute("role", "dialog"); z.setAttribute("aria-modal", "true"); document.body.appendChild(z); }
+  z.innerHTML = `<button class="zclose" aria-label="${t("close")}">✕</button><img src="${esc(src)}" alt="${esc(alt || "")}">`;
+  z.hidden = false; z.querySelector(".zclose").focus();
+}
+document.addEventListener("click", e => {
+  const zb = e.target.closest("[data-zoom]");
+  if (zb) { e.preventDefault(); zoomImg(zb.dataset.zoom, zb.dataset.alt); return; }
+  if (e.target.closest("#zoombox")) $("zoombox").hidden = true;
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("zoombox") && !$("zoombox").hidden) $("zoombox").hidden = true; });
+
+// ───────── directos (Twitch, vía decapi.me, sin clave) ─────────
+const LIVE = {};
+const streamList = () => { const seen = new Set(), out = []; for (const s of [...(window.CONTENT?.streams || []), ...(settings.streams || [])]) { const ch = String(s.ch || "").toLowerCase().replace(/^.*twitch\.tv\//, "").replace(/[^a-z0-9_]/g, ""); if (!ch || seen.has(ch)) continue; seen.add(ch); out.push({ ...s, ch }); } return out; };
+async function checkLive(ch) {
+  const c = LIVE[ch]; if (c && Date.now() - c.at < 180e3) return c;
+  LIVE[ch] = { at: Date.now(), busy: true };
+  try {
+    const up = await fetch("https://decapi.me/twitch/uptime/" + ch).then(r => r.text());
+    const live = !/offline|not found|error|no user/i.test(up);
+    let title = "", game = "";
+    if (live) { [title, game] = await Promise.all([fetch("https://decapi.me/twitch/title/" + ch).then(r => r.text()).catch(() => ""), fetch("https://decapi.me/twitch/game/" + ch).then(r => r.text()).catch(() => "")]); }
+    LIVE[ch] = { at: Date.now(), live, up: live ? up : "", title, game };
+  } catch { LIVE[ch] = { at: Date.now(), live: false, err: true }; }
+  const r = route(); if (r === "pros" || r === "pro") render();
+  return LIVE[ch];
+}
+const streamOf = tag => streamList().find(s => s.tag && s.tag === tag);
+function streamsBox() {
+  const list = streamList();
+  list.forEach(s => { if (!LIVE[s.ch] || Date.now() - LIVE[s.ch].at > 180e3) checkLive(s.ch); });
+  const live = list.filter(s => LIVE[s.ch]?.live), off = list.filter(s => !LIVE[s.ch]?.live);
+  const row = s => { const l = LIVE[s.ch]; return `<li class="${l?.live ? "live" : ""}"><a href="https://www.twitch.tv/${esc(s.ch)}" target="_blank" rel="noopener"><span class="dot ${l?.live ? "on" : ""}"></span><b>${esc(s.name || s.ch)}</b>${s.lang ? ` <span class="tag">${esc(s.lang.toUpperCase())}</span>` : ""}</a>
+    <small class="muted">${l?.busy ? t("checking") : l?.live ? `${t("liveNow")} · ${esc(l.game || "")}${l.title ? " · " + esc(l.title) : ""}` : t("offline")}</small>
+    ${(settings.streams || []).some(x => x.ch === s.ch) ? `<button class="mini" data-sdel="${esc(s.ch)}" aria-label="${t("remove")}">✕</button>` : ""}</li>`; };
+  return `<div class="box" style="margin-bottom:20px"><div class="row"><h3 style="margin:0">🔴 ${t("streamsTitle")}</h3><a class="small" href="https://www.twitch.tv/directory/category/brawl-stars" target="_blank" rel="noopener">${t("allStreams")} ↗</a></div>
+    ${live.length ? `<ul class="strl">${live.map(row).join("")}</ul>` : `<p class="muted">${t("noLive")}</p>`}
+    <details class="mt"><summary>${t("followedChannels", { n: off.length })}</summary><ul class="strl">${off.map(row).join("")}</ul></details>
+    <form class="addrow" id="addstream"><input id="streamch" placeholder="${esc(t("addChannel"))}" aria-label="${esc(t("addChannel"))}" autocomplete="off"><button class="pri">${t("add")}</button></form>
+    <p class="muted small">${t("streamsNote")}</p></div>`;
+}
+
+// ───────── club de cualquier jugador (#clubof-TAG) ─────────
+let selClubOf = null;
+async function resolveClubOf(tag) {
+  try {
+    const pros = await getJSON("data/pros/" + tag + ".json").catch(() => null);
+    let ct = pros?.profile?.clubTag || pros?.clubTag;
+    if (!ct && API()) { const p = await apiGet("players/" + tag); ct = p.club?.tag; }
+    if (ct) { location.replace("#club-" + ct.replace("#", "")); return; }
+    D["clubof:" + tag] = "none";
+  } catch { D["clubof:" + tag] = "none"; }
+  render();
+}
+const clubOfLink = (p, inner) => p.clubTag ? `<a class="blink" href="#club-${esc(p.clubTag.replace("#", ""))}">${inner}</a>` : p.club ? `<a class="blink" href="#clubof-${esc(String(p.tag).replace("#", ""))}">${inner}</a>` : inner;
+
+// ───────── vista: página de un pro (#pro-TAG) ─────────
+let selPro = null;
+function vPro() {
+  const id = selPro, tag = "#" + id;
+  const f = got("pro:" + id, null, null, async () => { try { return await getJSON("data/pros/" + id + ".json"); } catch { if (!API()) return null; const L2 = await fetchLive(id); return { tag, name: L2.P.name, trophies: L2.P.trophies, club: L2.P.club?.name || null, clubTag: L2.P.club?.tag || null, battles: L2.battles, profile: { icon: L2.P.icon, top: [...(L2.P.brawlers || [])].sort((a, b) => b.trophies - a.trophies).slice(0, 12).map(b => ({ id: b.id, name: b.name, trophies: b.trophies, power: b.power })) }, live: true }; } });
+  if (f === undefined) return `<a class="back" href="#pros">← ${t("tabs.pros")}</a>` + loadingBox();
+  if (!f) return `<a class="back" href="#pros">← ${t("tabs.pros")}</a><div class="empty">${t("proNotFound")}</div>`;
+  const bs = (f.battles || []).filter(b => b.br);
+  const brs = [...group(bs, b => b.br.name)].map(([n, a]) => ({ n, id: a[0].br.id, a, wr: winPct(a), tr: a[0].br.tr })).sort((x, y) => y.a.length - x.a.length);
+  const modes = [...group(bs, modeOf)].map(([m, a]) => ({ m, a, wr: winPct(a) })).sort((x, y) => y.a.length - x.a.length);
+  const st = streamOf(tag), lv = st ? (LIVE[st.ch] || (checkLive(st.ch), null)) : null;
+  const top = f.profile?.top || [];
+  const clubTag = f.profile?.clubTag || f.clubTag;
+  return `<a class="back" href="#pros">← ${t("tabs.pros")}</a>
+  <div class="bhead">${pIcon(f.profile?.icon ?? (D.rkG || []).find(p => p.tag === tag)?.icon, 96)}<div>
+    <h2>${esc(clean(f.name))}</h2>
+    <div class="chips">${f.rank ? `<span class="tag hot">#${f.rank} ${t("global")}</span>` : ""}<span class="tag">${fmt(f.trophies)} ${t("trophies")}</span>${f.club ? `<span class="tag">${clubOfLink({ tag, club: f.club, clubTag }, esc(clean(f.club)))}</span>` : ""}${f.profile?.ranked ? `<span class="tag">${esc(league(f.profile.ranked))}</span>` : ""}${lv?.live ? `<a class="tag livetag" href="https://www.twitch.tv/${esc(st.ch)}" target="_blank" rel="noopener">● ${t("liveNow")}</a>` : ""}</div>
+    <div class="row" style="justify-content:flex-start;margin-top:10px">${favBtn(tag, f.name, true)}<a class="btn" href="${esc(profileUrl(tag))}" target="_blank" rel="noopener">${t("fullProfile")} ↗</a>${st ? `<a class="btn" href="https://www.twitch.tv/${esc(st.ch)}" target="_blank" rel="noopener">Twitch: ${esc(st.ch)} ↗</a>` : ""}</div>
+  </div></div>
+  <div class="cols">
+    <div class="box"><h3>${t("proPlays", { n: bs.length })}</h3>
+      ${brs.length ? brs.slice(0, 10).map(x => hbar(pretty(x.n), x.wr, x.wr + " %", x.a.length, brLink({ id: x.id }, brImg({ id: x.id, name: x.n }, 24)))).join("") : `<p class="muted">${t("noProBattles")}</p>`}
+      ${modes.length ? `<h3 style="margin-top:16px">${t("byMode")}</h3>` + modes.slice(0, 6).map(x => hbar(modeName(x.m), x.wr, x.wr + " %", x.a.length, modeIcon(x.m, 20))).join("") : ""}
+    </div>
+    <div class="box"><h3>${t("proTopBrawlers")}</h3>
+      ${top.length ? `<div class="chips">${top.map(b => brLink(b, `<span class="bchip">${brImg(b, 34)}<span><b>${esc(pretty(b.name))}</b><small>${fmt(b.trophies)} · P${prest(b.trophies)}</small></span></span>`)).join("")}</div>` : `<p class="muted">${t("proTopSoon")}</p>`}
+      <h3 style="margin-top:16px">${t("lastGames")}</h3>
+      ${bs.length ? `<ul class="ev">${bs.slice(0, 8).map(b => `<li><div class="li-i">${brLink(b.br, brImg(b.br, 30))}<div><b>${brLink(b.br, esc(pretty(b.br.name)))} · ${esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.ev?.map ? ` · ${b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))}` : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>` : `<p class="muted">—</p>`}
+    </div>
+  </div>
+  <div class="box" style="margin-top:20px"><h3>${t("linkStream")}</h3>
+    <form class="addrow" id="linkstream" data-tag="${esc(tag)}" data-name="${esc(clean(f.name))}"><input id="linkch" placeholder="${esc(t("twitchUser"))}" value="${esc(st?.ch || "")}" aria-label="${esc(t("twitchUser"))}" autocomplete="off"><button class="pri">${t("save")}</button></form>
+    <p class="muted small">${t("linkStreamNote")}</p></div>`;
+}
+
+// ───────── vista: todos los mapas (wiki) ─────────
+function vMapasAll() {
+  const all = got("mapsAll", "data/maps-all.json", { list: [] }), hist2 = got("rotHist", "data/rotation-history.json", {});
+  if (all === undefined || hist2 === undefined) return `<h2>${t("allMapsT")}</h2>` + loadingBox();
+  const q = (settings.mapQ || "").toLowerCase(), fm = settings.mapMode || "", act = settings.mapAct !== false;
+  const modes = [...new Set(all.list.map(m => m.mode).filter(Boolean))].sort();
+  const seenById = Object.fromEntries(Object.entries(hist2).map(([k, v]) => [k, v]));
+  let list = all.list.filter(m => (!act || !m.off) && (!fm || m.mode === fm) && (!q || m.name.toLowerCase().includes(q) || mapNm(m.name).toLowerCase().includes(q)));
+  list.sort((a, b) => (seenById[b.id]?.last || b.last || "").localeCompare(seenById[a.id]?.last || a.last || "") || a.name.localeCompare(b.name));
+  const n = settings.mapAllN || 48;
+  const nowIds = new Set(rotation.map(r => String(r.ev.id)));
+  return `<h2>${t("allMapsT")}</h2><p class="sub">${t("allMapsIntro", { n: fmt(all.list.length), a: fmt(all.list.filter(m => !m.off).length) })}</p>
+  <div class="tools"><input type="search" id="mapq" placeholder="${esc(t("searchMap"))}" value="${esc(settings.mapQ || "")}">
+    <select id="mapMode" aria-label="${t("modeL")}"><option value="">${t("allModes")}</option>${modes.map(m => `<option value="${esc(m)}" ${m === fm ? "selected" : ""}>${esc(modeNameEn(m))}</option>`).join("")}</select>
+    <button class="chip" id="mapAct" aria-pressed="${act}">${t("onlyActive")}</button></div>
+  <p class="muted small">${t("nMaps", { n: list.length })}</p>
+  <div class="mapg">${list.slice(0, n).map(m => `<a class="mapc" href="#map-${m.id}" style="--mc:${esc(m.color || "#ffc21a")}"><div class="mapc-img">${mapImg(m.id)}</div>
+    <div class="mapc-b"><div class="bn">${m.gm ? img(`game-modes/regular/${m.gm}.png`, 28, "mi") : ""}<div><b>${esc(mapNm(m.name))}</b><small class="muted">${esc(modeNameEn(m.mode))}${m.env ? " · " + esc(envName(m.env)) : ""}</small></div></div>
+    <small class="muted">${nowIds.has(String(m.id)) ? `<span class="pill si">${t("inRotation")}</span>` : m.off ? t("mapOff") : (seenById[m.id]?.last || m.last) ? t("lastSeen", { d: fmtDate(seenById[m.id]?.last || m.last) }) : ""}</small></div></a>`).join("")}</div>
+  <div class="morebar">${list.length > n ? `<button data-mapalln="${n + 48}">${t("seeMore", { n: Math.min(48, list.length - n) })}</button>` : ""}</div>
+  <p class="muted small">${t("mapsSrc")}</p>`;
+}
+const fmtDate = d => { try { return new Date(d + "T12:00").toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); } catch { return d; } };
+const MODE_EN2KEY = { "Gem Grab": "gemGrab", "Brawl Ball": "brawlBall", "Heist": "heist", "Bounty": "bounty", "Hot Zone": "hotZone", "Knockout": "knockout", "Solo Showdown": "soloShowdown", "Duo Showdown": "duoShowdown", "Trio Showdown": "trioShowdown", "Duels": "duels", "Wipeout": "wipeout", "Basket Brawl": "basketBrawl", "Volley Brawl": "volleyBrawl", "Brawl Hockey": "airHockey", "Wipeout 5v5": "deathmatch5v5", "Brawl Arena": "brawlArena", "Big Game": "bigGame", "Robo Rumble": "roboRumble", "Boss Fight": "bossFight", "Siege": "siege", "Payload": "payload", "Present Plunder": "presentPlunder", "Brawl Ball 5v5": "brawlBall5V5", "Knockout 5v5": "knockout5V5", "Gem Grab 5v5": "gemGrab5V5" };
+const modeNameEn = en => MODE_EN2KEY[en] && t("modes")[MODE_EN2KEY[en]] ? t("modes")[MODE_EN2KEY[en]] : en || "";
+
 // ───────── subpestañas ─────────
-const GROUPS = { perfil: ["perfil", "historial"], historial: ["perfil", "historial"], brawlers: ["brawlers", "coleccion"], coleccion: ["brawlers", "coleccion"], meta: ["meta", "guias"], guias: ["meta", "guias"] };
+const GROUPS = { mapas: ["mapas", "mapasall"], mapasall: ["mapas", "mapasall"], perfil: ["perfil", "historial"], historial: ["perfil", "historial"], brawlers: ["brawlers", "coleccion"], coleccion: ["brawlers", "coleccion"], meta: ["meta", "guias"], guias: ["meta", "guias"] };
 const subnav = v => GROUPS[v] ? `<nav class="subnav">${GROUPS[v].map(k => `<a href="#${k}" aria-current="${k === v ? "page" : "false"}">${t("sub." + k)}</a>`).join("")}</nav>` : "";
 
 // ───────── render y navegación ─────────
-const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal };
+const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal, pro: vPro, mapasall: vMapasAll };
 const TABS = ["hoy", "perfil", "metas", "brawlers", "analisis", "meta", "mapas", "club", "pros"];
-const PARENT = { historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas" };
+const PARENT = { historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas", mapasall: "mapas", pro: "pros" };
 const BNAV = ["hoy", "metas", "brawlers", "analisis"];
-function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); return "club"; } if (v === "club") selClub = null; return VIEWS[v] ? v : "hoy"; }
+function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); selClubOf = null; return "club"; } const co = v.match(/^clubof-([0-9A-Z]+)$/i); if (co) { selClubOf = co[1].toUpperCase(); selClub = null; return "club"; } const pm = v.match(/^pro-([0-9A-Z]+)$/i); if (pm) { selPro = pm[1].toUpperCase(); return "pro"; } if (v === "club") { selClub = null; selClubOf = null; } return VIEWS[v] ? v : "hoy"; }
 function chrome() {
   document.documentElement.lang = L();
   $("brandName").textContent = t("appName"); document.title = t("appName");
@@ -1322,7 +1519,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.lang) { settings.lang = d.lang; saveSettings(); render(); return; }
-  if (d.per) { settings.period = d.per === "all" ? "all" : 7; saveSettings(); render(); return; }
+  if (d.per) { settings.period = d.per === "all" ? "all" : +d.per; saveSettings(); render(); return; }
   if (d.f) { filter = d.f; render(); return; }
   if (d.fol) { const f = new Set(favs()); const on = f.has(d.fol); on ? f.delete(d.fol) : f.add(d.fol); settings.follow = [...f]; settings.favNames = { ...(settings.favNames || {}), [d.fol]: d.fname || favName(d.fol) }; saveSettings(); toast((on ? "☆ " : "★ ") + t(on ? "favRemoved" : "favAdded", { n: d.fname || favName(d.fol) }), on ? "" : "ok"); render(); return; }
   if (d.scope) { settings.rkScope = d.scope; saveSettings(); render(); return; }
@@ -1330,6 +1527,9 @@ document.addEventListener("click", e => {
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
   if (b.id === "lastMore") { lastN += 10; render(); return; }
+  if (d.sdel) { settings.streams = (settings.streams || []).filter(x => x.ch !== d.sdel); saveSettings(); render(); return; }
+  if (d.mapalln) { settings.mapAllN = +d.mapalln; saveSettings(); render(); return; }
+  if (b.id === "mapAct") { settings.mapAct = settings.mapAct === false; settings.mapAllN = 48; saveSettings(); render(); return; }
   if (d.pron) { settings.proN = +d.pron; saveSettings(); render(); return; }
   if (d.csort) { const cs = settings.collSort || { k: "miss", d: -1 }; settings.collSort = cs.k === d.csort ? { k: cs.k, d: -cs.d } : { k: d.csort, d: d.csort === "name" ? 1 : -1 }; saveSettings(); render(); return; }
   if (d.msrc) { settings.mapSrc = d.msrc; saveSettings(); render(); return; }
@@ -1362,6 +1562,7 @@ document.addEventListener("click", e => {
   if (b.id === "rstchk") { my.checklist = DEFAULT_CHECK; saveMy(); $("amsg").textContent = t("tasksRestored"); return; }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "mapMode") { settings.mapMode = e.target.value; settings.mapAllN = 48; saveSettings(); render(); return; }
   const el = e.target, d = el.dataset;
   if (d.chk) { const k = dayKey(), set = new Set(my.done[k] || []); el.checked ? set.add(d.chk) : set.delete(d.chk); my.done = { [k]: [...set] }; saveMy(); render(); }
   else if (d.g) { const v = Math.round(+el.value); if (v > 0) my.goals[d.g] = v; else delete my.goals[d.g]; saveMy(); render(); }
@@ -1378,7 +1579,7 @@ document.addEventListener("change", e => {
   else if (d.ch != null || d.ct != null) { const c = (my.coll || DEFAULT_COLL).map(x => ({ ...x })), i = +(d.ch ?? d.ct), v = Math.max(0, Math.round(+el.value || 0)); if (d.ch != null) c[i].have = v; else c[i].total = v; my.coll = c; saveMy(); render(); }
 });
 document.addEventListener("toggle", e => { const g = e.target.closest?.("details[data-guide]"); if (g && g.open) { settings.guide = g.dataset.guide; saveSettings(); } }, true);
-document.addEventListener("input", e => { if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
+document.addEventListener("input", e => { if (e.target.id === "mapq") { settings.mapQ = e.target.value; settings.mapAllN = 48; const pos = e.target.selectionStart; render(); const q = $("mapq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
   if (e.target.id === "myProfForm") {
     e.preventDefault();
@@ -1401,6 +1602,8 @@ document.addEventListener("submit", e => {
     viewPlayer(id);
     return;
   }
+  if (e.target.id === "addstream") { e.preventDefault(); const v = $("streamch").value.trim().toLowerCase().replace(/^.*twitch\.tv\//, "").replace(/[^a-z0-9_]/g, ""); if (!v) return; settings.streams = [...(settings.streams || []).filter(x => x.ch !== v), { ch: v, name: v }]; saveSettings(); checkLive(v); render(); return; }
+  if (e.target.id === "linkstream") { e.preventDefault(); const tg = e.target.dataset.tag, v = $("linkch").value.trim().toLowerCase().replace(/^.*twitch\.tv\//, "").replace(/[^a-z0-9_]/g, ""); settings.streams = (settings.streams || []).filter(x => x.tag !== tg && x.ch !== v); if (v) settings.streams.push({ ch: v, name: e.target.dataset.name || v, tag: tg }); saveSettings(); if (v) checkLive(v); toast("✓ " + t("saved"), "ok"); render(); return; }
   if (e.target.id === "addcoll") { e.preventDefault(); const v = $("colltxt").value.trim(); if (!v) return; my.coll = [...(my.coll || DEFAULT_COLL), { id: "u" + Date.now(), text: v, have: 0, total: 0 }]; saveMy(); render(); return; }
   if (e.target.id !== "addchk") return;
   e.preventDefault(); const v = $("chktxt").value.trim(); if (!v) return;

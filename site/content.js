@@ -7,6 +7,9 @@ const ICONS = {
   supervivencia: ICON('<circle cx="24" cy="24" r="14" stroke="#ff3d7f" stroke-dasharray="3 4.5"/><circle cx="24" cy="24" r="7.5"/><path d="M24 20.5v7M20.5 24h7"/><path d="M8.5 24h3.5M36 24h3.5M24 8.5V12M24 36v3.5" stroke="#ff3d7f"/>'),
   modos: ICON('<circle cx="24" cy="24" r="12.5"/><path d="M24 7.5v7M24 33.5v7M7.5 24h7M33.5 24h7"/><circle cx="24" cy="24" r="3.2" fill="#ff3d7f" stroke="#ff3d7f"/>'),
   nuevos: ICON('<path d="M24 39V22"/><path d="M24 25c-1-6.5-6-9.5-12.5-9.2.2 6.7 5 10 12.5 9.2z"/><path d="M24 22c1-6.5 6-9.5 12.5-9.2-.2 6.7-5 10-12.5 9.2z" stroke="#ff3d7f"/><path d="M17 39h14"/>'),
+  ligas: ICON('<path d="M24 6l14 6v10c0 9-6 16-14 20-8-4-14-11-14-20V12z"/><path d="M24 15l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" stroke="#ff3d7f"/>'),
+  mejoras: ICON('<path d="M24 40V14"/><path d="M15 23l9-9 9 9"/><path d="M14 40h20" stroke="#ff3d7f"/>'),
+  glosario: ICON('<path d="M12 9h18a6 6 0 0 1 6 6v24H18a6 6 0 0 1-6-6z"/><path d="M18 17h12M18 24h12M18 31h7" stroke="#ff3d7f"/>'),
   app: ICON('<rect x="15" y="7" width="18" height="34" rx="4"/><path d="M21.5 36.5h5"/><path d="M19.5 19.5l3.2 3.2 6-6.2" stroke="#ff3d7f"/>')
 };
 
@@ -64,6 +67,57 @@ window.CONTENT = {
 <li><b>Caza estelar:</b> no regales estrellas. Si vas ganando, juega a distancia y protege al que más estrellas tiene.</li>
 </ul>
 <p>Mira en <b>Meta</b> qué brawlers usan los mejores jugadores en cada modo y en el mapa de hoy.</p>`
+      },
+      {
+        id: "ligas", icon: ICONS.ligas, title: "Clasificatoria: ligas y cómo subir",
+        body: `
+<p>La <b>clasificatoria</b> (Ranked) es el modo competitivo: partidas 3 contra 3 con <b>fase de selección y vetos</b>, mapas fijos de la temporada y puntos de clasificación (<b>elo</b>) en lugar de copas. Las temporadas duran un mes.</p>
+<table class="gtab"><thead><tr><th>Liga</th><th>Escalones</th><th>Elo aprox. para entrar</th></tr></thead><tbody>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Bronze.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Bronce</td><td>I · II · III</td><td>0 · 250 · 500</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Silver.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Plata</td><td>I · II · III</td><td>750 · 1000 · 1250</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Gold.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Oro</td><td>I · II · III</td><td>1500 · 1750 · 2000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Diamond.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Diamante</td><td>I · II · III</td><td>2500 · 3000 · 3500</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Mythic.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Mítico</td><td>I · II · III</td><td>4000 · 4500 · 5000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Legendary.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Legendario</td><td>I · II · III</td><td>5500 · 6250 · 7000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Masters.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Maestros</td><td>I · II · III</td><td>9000 · 10 000 · 11 000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Pro.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Pro</td><td>único</td><td>≈ 11 250</td></tr>
+</tbody></table>
+<p class="muted small">Supercell no publica una tabla oficial de elo: son las cifras que recogen varias guías de la comunidad y pueden variar un poco.</p>
+<ul>
+<li><b>8 ligas y 22 escalones.</b> Cuanto más arriba, más elo hace falta por escalón (250 hasta Oro, 500 en Diamante y Mítico, 750 en Legendario y 1000 en Maestros).</li>
+<li><b>Requisitos (desde la actualización de noviembre de 2026):</b> todos los brawlers que uses en clasificatoria tienen que estar a <b>nivel 11</b>, y desde Diamante necesitas tener <b>12 brawlers a nivel 11</b>. Además, la clasificatoria se desbloquea más tarde que antes.</li>
+<li><b>Reinicio mensual:</b> desde Diamante bajas <b>2 escalones</b> al empezar la temporada (antes eran 6); Oro y Plata vuelven a Plata I y Bronce a Bronce I.</li>
+<li><b>Cómo subir:</b> juega con amigos o tu club, prepara 2 o 3 brawlers por modo de la temporada, aprende qué se suele vetar y elige en función de lo que ya ha cogido el rival.</li>
+</ul>
+<p>Tu liga actual y la mejor que has tenido aparecen en <b>Perfil</b> con su icono.</p>`
+      },
+      {
+        id: "mejoras", icon: ICONS.mejoras, title: "Mejoras: gadgets, estelares, hipercargas, equipamiento y buffies",
+        body: `
+<ul>
+<li><b>Niveles de poder (1–11):</b> cada nivel sube la vida y el daño un 10 % del valor base, así que a nivel 11 un brawler tiene el doble que a nivel 1. En la ficha de cada brawler verás sus números a nivel 1 y a nivel 11.</li>
+<li><b>Gadgets</b> (desde nivel 7): habilidad activa con usos limitados o recarga. Solo puedes llevar uno.</li>
+<li><b>Habilidades estelares</b> (desde nivel 9): efecto pasivo. Solo puedes llevar una.</li>
+<li><b>Hipercarga</b> (desde nivel 11): se carga atacando; al activarla tu súper se vuelve mucho más fuerte durante unos segundos y ganas velocidad, daño y escudo.</li>
+<li><b>Equipamiento (gears):</b> pequeñas mejoras como más velocidad en arbustos o curación más rápida. Se llevan hasta dos.</li>
+<li><b>Buffies</b> (desde diciembre de 2025): mejoran un gadget, una habilidad estelar o la hipercarga de un brawler concreto. Los de gadget y estelar añaden un efecto o refuerzan el que hay; el de hipercarga alarga 2 segundos su duración y mejora también el ataque principal. Se consiguen en la máquina de garra con monedas y puntos de fuerza, con gemas o con llaves de buffie.</li>
+</ul>
+<p><b>Qué mejorar primero:</b> el gadget y la estelar que se usan en el meta suelen cambiar más la partida que un nivel extra. En la ficha de cada brawler ves qué hace cada habilidad, qué añade su buffie y cuáles tienes.</p>`
+      },
+      {
+        id: "glosario", icon: ICONS.glosario, title: "Glosario rápido",
+        body: `
+<ul>
+<li><b>Meta:</b> los brawlers y estrategias que mejor funcionan ahora mismo.</li>
+<li><b>Counter:</b> brawler que gana con facilidad a otro concreto.</li>
+<li><b>Tanque, asesino, francotirador, lanzador, apoyo, controlador:</b> las clases de brawler según su papel.</li>
+<li><b>Peel:</b> proteger a un compañero apartando o frenando al enemigo que va a por él.</li>
+<li><b>Ciclar el súper:</b> cargar y usar el súper una y otra vez, por ejemplo atacando a objetivos fáciles.</li>
+<li><b>Control de arbustos:</b> revisar los arbustos para que no haya nadie escondido.</li>
+<li><b>Racha:</b> victorias seguidas con un brawler; da copas extra.</li>
+<li><b>Elo:</b> puntos de la clasificatoria (no son copas).</li>
+<li><b>Prestigio:</b> nivel que gana un brawler cada 1000 copas.</li>
+</ul>`
       },
       {
         id: "nuevos", icon: ICONS.nuevos, title: "Primeros pasos para jugadores nuevos",
@@ -127,6 +181,57 @@ window.CONTENT = {
 <p>Check <b>Meta</b> to see what the top players pick in each mode and on today's maps.</p>`
       },
       {
+        id: "ligas", icon: ICONS.ligas, title: "Ranked: leagues and how to climb",
+        body: `
+<p><b>Ranked</b> is the competitive mode: 3v3 matches with a <b>pick and ban phase</b>, fixed seasonal maps and ranked points (<b>Elo</b>) instead of trophies. Seasons last one month.</p>
+<table class="gtab"><thead><tr><th>League</th><th>Steps</th><th>Approx. Elo to enter</th></tr></thead><tbody>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Bronze.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Bronze</td><td>I · II · III</td><td>0 · 250 · 500</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Silver.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Silver</td><td>I · II · III</td><td>750 · 1,000 · 1,250</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Gold.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Gold</td><td>I · II · III</td><td>1,500 · 1,750 · 2,000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Diamond.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Diamond</td><td>I · II · III</td><td>2,500 · 3,000 · 3,500</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Mythic.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Mythic</td><td>I · II · III</td><td>4,000 · 4,500 · 5,000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Legendary.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Legendary</td><td>I · II · III</td><td>5,500 · 6,250 · 7,000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Masters.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Masters</td><td>I · II · III</td><td>9,000 · 10,000 · 11,000</td></tr>
+<tr><td><img src="https://cdn.brawlify.com/ranked/regular/Pro.png" alt="" width="28" height="28" loading="lazy" style="vertical-align:middle"> Pro</td><td>single</td><td>≈ 11,250</td></tr>
+</tbody></table>
+<p class="muted small">Supercell doesn't publish an official Elo table: these are the figures several community guides report and may differ slightly.</p>
+<ul>
+<li><b>8 leagues, 22 steps.</b> The higher you go, the more Elo each step needs (250 up to Gold, 500 in Diamond and Mythic, 750 in Legendary and 1,000 in Masters).</li>
+<li><b>Requirements (since the November 2026 update):</b> every brawler you use in Ranked must be <b>Power 11</b>, and from Diamond you need <b>12 brawlers at Power 11</b>. Ranked also unlocks later than before.</li>
+<li><b>Monthly reset:</b> from Diamond up you drop <b>2 steps</b> at the start of the season (it used to be 6); Gold and Silver go back to Silver I, Bronze to Bronze I.</li>
+<li><b>How to climb:</b> play with friends or your club, prepare 2 or 3 brawlers per seasonal mode, learn what usually gets banned and pick based on what the enemy already took.</li>
+</ul>
+<p>Your current league and your best ever show in <b>Profile</b> with their icon.</p>`
+      },
+      {
+        id: "mejoras", icon: ICONS.mejoras, title: "Upgrades: gadgets, Star Powers, Hypercharges, gears and buffies",
+        body: `
+<ul>
+<li><b>Power levels (1–11):</b> each level adds 10% of the base health and damage, so at Power 11 a brawler has double its Power 1 values. Each brawler page shows its numbers at Power 1 and 11.</li>
+<li><b>Gadgets</b> (from Power 7): active ability with limited uses or a cooldown. You equip one.</li>
+<li><b>Star Powers</b> (from Power 9): passive effect. You equip one.</li>
+<li><b>Hypercharge</b> (from Power 11): charges as you attack; when activated your Super gets much stronger for a few seconds and you gain speed, damage and shield.</li>
+<li><b>Gears:</b> small boosts such as speed in bushes or faster healing. Up to two.</li>
+<li><b>Buffies</b> (since December 2025): upgrade a specific brawler's gadget, Star Power or Hypercharge. Gadget and Star buffies add an effect or strengthen the existing one; the Hyper buffie makes the Hypercharge last 2 seconds longer and also boosts the main attack. You get them from the claw machine with coins and power points, with gems or with Buffie keys.</li>
+</ul>
+<p><b>What to upgrade first:</b> the meta gadget and Star Power usually change games more than an extra level. Each brawler page shows what every ability does, what its buffie adds and which ones you own.</p>`
+      },
+      {
+        id: "glosario", icon: ICONS.glosario, title: "Quick glossary",
+        body: `
+<ul>
+<li><b>Meta:</b> the brawlers and strategies that work best right now.</li>
+<li><b>Counter:</b> a brawler that easily beats a specific other one.</li>
+<li><b>Tank, assassin, marksman, artillery, support, controller:</b> brawler classes by role.</li>
+<li><b>Peel:</b> protecting a teammate by pushing back or slowing the enemy chasing them.</li>
+<li><b>Cycling your Super:</b> charging and using your Super again and again, e.g. by hitting easy targets.</li>
+<li><b>Bush control:</b> checking bushes so nobody hides in them.</li>
+<li><b>Streak:</b> consecutive wins with a brawler; gives extra trophies.</li>
+<li><b>Elo:</b> Ranked points (not trophies).</li>
+<li><b>Prestige:</b> level a brawler gains every 1,000 trophies.</li>
+</ul>`
+      },
+      {
         id: "nuevos", icon: ICONS.nuevos, title: "First steps for new players",
         body: `
 <ul>
@@ -154,6 +259,12 @@ window.CONTENT = {
 };
 
 // Último parche de equilibrio (curado a mano). Fuentes públicas de notas del parche.
+window.CONTENT.streams = [
+  { ch: "brawlstars", name: "Brawl Stars (oficial)", lang: "en" },
+  { ch: "trebor", name: "Trebor (Team Heretics)", lang: "es" },
+  { ch: "naruxforall", name: "NaruxForAll", lang: "es" }
+];
+
 window.CONTENT.patch = {
   name: { es: "Parche de equilibrio · 11 nov 2026", en: "Balance patch · Nov 11, 2026" },
   note: { es: "Resumen propio de las notas publicadas. Los números pueden cambiar con parches rápidos.", en: "Own summary of the published notes. Numbers may change with hotfixes." },
