@@ -32,6 +32,20 @@ const parseBT = s => new Date(s.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\
 const dayIn = (date, tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 const names = arr => (arr || []).map(x => x?.name).filter(Boolean);
 
+// Rivales y compañeros de una partida: [brawler, copas (o rango en clasificatoria), nivel de poder].
+function lobbyOf(b, me) {
+  const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
+  const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
+  let mine = null, opp = [], mates = [];
+  if (bt.teams) {
+    const ti = bt.teams.findIndex(t => t.some(p => p.tag === me));
+    bt.teams.forEach((t, i) => t.forEach(p => { if (p.tag === me) mine = p; else (i === ti ? mates : opp).push(p); }));
+  } else if (bt.players) { for (const p of bt.players) { if (p.tag === me) mine = p; else opp.push(p); } }
+  const avg = (list, k) => { const v = list.map(pb).map(x => x?.[k]).filter(x => typeof x === "number"); return v.length ? Math.round(v.reduce((a, c) => a + c, 0) / v.length * 10) / 10 : null; };
+  const out = { pw: pb(mine || {})?.power ?? null, lo: [avg(opp, "trophies"), avg(opp, "power"), opp.length], la: mates.length ? [avg(mates, "trophies"), avg(mates, "power")] : null };
+  if (bt.teams && bt.teams.length === 2) { out.op = opp.map(row).filter(Boolean); out.mt = mates.map(row).filter(Boolean); }
+  return out;
+}
 function slimBattle(b, tag) {
   const me = "#" + tag;
   const all = [...(b.battle?.players || []), ...((b.battle?.teams || []).flat())];
@@ -46,7 +60,8 @@ function slimBattle(b, tag) {
     rank: b.battle?.rank ?? null,
     tc: b.battle?.trophyChange ?? null,
     br: brawler ? { id: brawler.id, name: brawler.name, tr: brawler.trophies ?? null } : null,
-    ts: b.battle?.teams ? b.battle.teams.map(t => t.length).join("v") : b.battle?.players ? "solo" + b.battle.players.length : null
+    ts: b.battle?.teams ? b.battle.teams.map(t => t.length).join("v") : b.battle?.players ? "solo" + b.battle.players.length : null,
+    ...lobbyOf(b, me)
   };
 }
 function isWin(b) {

@@ -454,3 +454,15 @@ a.blink img{transition:transform .15s}a.blink:hover img{transform:scale(1.08)}
 .srcl{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.srcl li{display:grid;grid-template-columns:14px 1fr;gap:2px 10px;align-items:center}.srcl li small{grid-column:2}
 .dot.on2{background:#1fbf75}.dot.warn{background:#ffc21a}.dot.bad{background:#e5484d}
 .gbody{overflow-wrap:break-word}.gbody li,.gbody p{max-height:999999px}
+/* guías sin <details>: evita restos de repintado en Chrome Android */
+.guide{contain:layout paint;isolation:isolate}
+.gsum{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;font-family:"Lilita One",Impact,sans-serif;font-size:22px;color:var(--ink)}
+.gsum:focus-visible{outline:3px solid var(--y);outline-offset:4px;border-radius:8px}
+.gsum>span:first-of-type{flex:1;min-width:0}
+.gpm{font-size:26px;color:var(--p);flex:none;width:24px;text-align:center}
+.guide.open .gsum{margin-bottom:8px}
+@media(max-width:600px){.gsum{font-size:19px;line-height:1.2}.gsum svg{width:34px;height:34px;flex:none}}
+details{contain:layout paint}
+.rivg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+.rivg h4{margin:0 0 6px;font-size:15px}
+.cmpv{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 6px;font-size:14px}.cmpv b{font-size:16px}

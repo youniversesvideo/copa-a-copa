@@ -71,6 +71,7 @@ const I18N = {
     comUseLine: "de victorias en la comunidad · {n} partidas · aparece en el {p} % de las partidas",
     srcStatus: "Estado de las fuentes de datos", srcStatusNote: "Si una fuente falla, la web sigue usando lo último que se guardó de ella. Las imágenes principales tienen copia propia por si Brawlify no responde.", lastOk: "funcionando · {a}", lastErr: "último fallo {a}", agoM: "hace {n} min", agoH: "hace {n} h", daysAgo: "hace {n} días", crawlInfo: "{p} jugadores en cola, {m} partidas nuevas en la última pasada",
     howShort: "¿Primera vez? Así funciona", howT: "Copa a Copa en 30 segundos", how1t: "1. Pon tu tag", how1: "Arriba, con la lupa (o en Ajustes). Lo ves en tu perfil del juego, empieza por #.", how2t: "2. Elige metas", how2: "En Metas pon objetivos de copas por brawler o para todos, y ve cuántas partidas te faltan.", how3t: "3. Mira qué jugar", how3: "Hoy te sugiere brawler y mapa según tus partidas, tus metas y lo que funciona en los eventos de ahora.", how4t: "4. Explora", how4: "Toca cualquier brawler, mapa, jugador o club para ver su ficha. En Meta tienes lo más fuerte del momento.", gotIt: "Entendido",
+    rivT: "Tus rivales", rivSoon: "Desde hoy la web guarda con quién y contra quién juegas. En cuanto tengas partidas nuevas verás aquí el nivel de tus rivales, tus counters y tus mejores compañeros.", rivIntro: "Basado en {n} partidas con datos de rivales (se guardan desde el 11 de diciembre de 2026).", rivTrophy: "Copas de los rivales", rivPower: "Nivel de poder", rivRanked: "Clasificatoria: rango del lobby", rivals: "Rivales", rivStronger: "Más copas que tú", rivEven: "Igualados", rivWeaker: "Menos copas que tú", rivTrophyNote: "Copas medias del brawler de tus rivales frente a las del tuyo (±15 % cuenta como igualado).", rivOutPw: "Te superan en nivel", rivEvenPw: "Mismo nivel", rivUpPw: "Les superas en nivel", rivPowerNote: "Nivel medio de poder de los brawlers rivales frente al tuyo (medio nivel o más de diferencia).", rivHigherR: "Rango superior", rivSameR: "Mismo rango", rivLowerR: "Rango inferior", rivRankedNote: "La API no da el elo de cada jugador, solo su rango; aquí ves la media del lobby.", rivHard: "Contra los que más pierdes (por debajo de tu media)", rivEasy: "Contra los que más ganas", rivMates: "Mejores compañeros", rivCountersNote: "% de victorias en partidas por equipos con ese brawler en el equipo rival o en el tuyo (mínimo {n} partidas).", lobbyVs: "rivales ~{t} copas · nv. {p}",
     checking: "Buscando datos nuevos…", live: "En directo", refLive: "Datos en directo: actualizados ahora mismo.", liveFail: "No se pudo conectar con el servidor en directo. Mostrando los últimos datos guardados.",
     viewing: "Estás viendo a {n}", useAsMine: "Usar como mi perfil", backToMine: "Volver a mi perfil", nowMine: "Ahora este es tu perfil en este dispositivo.",
     welcomeT: "¿Quieres ver tus datos?", findT: "Ver un jugador", findHelp: "Escribe el tag de un jugador (lo ves en su perfil del juego, empieza por #).", tag: "Tag", see: "Ver", badTag: "Ese tag no es válido: debe empezar por # y llevar solo los caracteres 0 2 8 9 P Y L Q G R J C U V.",
@@ -186,6 +187,7 @@ const I18N = {
     comUseLine: "win rate in the community · {n} matches · appears in {p}% of matches",
     srcStatus: "Data source status", srcStatusNote: "If a source fails, the site keeps using the last data saved from it. Key images have their own copy in case Brawlify is down.", lastOk: "working · {a}", lastErr: "last failure {a}", agoM: "{n} min ago", agoH: "{n} h ago", daysAgo: "{n} days ago", crawlInfo: "{p} players queued, {m} new matches last pass",
     howShort: "First time? How it works", howT: "Cup by Cup in 30 seconds", how1t: "1. Enter your tag", how1: "At the top, with the magnifier (or in Settings). It's in your in-game profile and starts with #.", how2t: "2. Set goals", how2: "In Goals set trophy targets per brawler or for all, and see how many games you need.", how3t: "3. See what to play", how3: "Today suggests a brawler and map based on your games, your goals and what works in current events.", how4t: "4. Explore", how4: "Tap any brawler, map, player or club to open its page. Meta shows what's strongest right now.", gotIt: "Got it",
+    rivT: "Your opponents", rivSoon: "From today the site saves who you play with and against. Once you have new games you'll see your opponents' level, your counters and your best teammates here.", rivIntro: "Based on {n} games with opponent data (saved since December 11, 2026).", rivTrophy: "Opponents' trophies", rivPower: "Power level", rivRanked: "Ranked: lobby rank", rivals: "Opponents", rivStronger: "More trophies", rivEven: "Even", rivWeaker: "Fewer trophies", rivTrophyNote: "Average brawler trophies of your opponents vs yours (±15% counts as even).", rivOutPw: "They out-level you", rivEvenPw: "Same level", rivUpPw: "You out-level them", rivPowerNote: "Average power level of enemy brawlers vs yours (half a level or more).", rivHigherR: "Higher rank", rivSameR: "Same rank", rivLowerR: "Lower rank", rivRankedNote: "The API doesn't give each player's Elo, only their rank; this is the lobby average.", rivHard: "Who you lose to most", rivEasy: "Who you beat most", rivMates: "Best teammates", rivCountersNote: "Win rate in team games with that brawler on the enemy team or on yours (at least {n} games).", lobbyVs: "opponents ~{t} trophies · lvl {p}",
     checking: "Checking for new data…", live: "Live", refLive: "Live data: updated just now.", liveFail: "Couldn't reach the live server. Showing the last saved data.",
     viewing: "You're viewing {n}", useAsMine: "Use as my profile", backToMine: "Back to my profile", nowMine: "This is now your profile on this device.",
     welcomeT: "Want to see your own stats?", findT: "Look up a player", findHelp: "Type a player tag (it's on their in-game profile and starts with #).", tag: "Tag", see: "View", badTag: "That tag isn't valid: it starts with # and only uses 0 2 8 9 P Y L Q G R J C U V.",
@@ -372,7 +374,7 @@ function vHoy() {
       </div>
     </div>
     <div class="box"><h3>${t("lastGames")}</h3>
-      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => `<li><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.br ? brLink(b.br, esc(pretty(b.br.name))) : "—"} · ${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.ev?.map ? " · " + (b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))) : ""}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>
+      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => `<li><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.br ? brLink(b.br, esc(pretty(b.br.name))) : "—"} · ${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small>${when(parseBT(b.t))}${b.ev?.map ? " · " + (b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))) : ""}${b.rank != null ? " · " + t("place") + " " + b.rank : ""}${b.lo && b.lo[0] != null && b.type === "ranked" ? " · " + t("lobbyVs", { t: fmt(Math.round(b.lo[0])), p: b.lo[1] ?? "—" }) : b.lo && b.type === "soloRanked" && b.lo[0] <= 22 ? " · " + esc(rankName(b.lo[0])) : ""}</small></div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>
       <div class="morebar">${battles.length > lastN ? `<button id="lastMore">${t("seeMore", { n: Math.min(10, battles.length - lastN) })}</button>` : ""}${lastN > 8 ? `<button id="lastLess">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("noGames")}</p>`}
     </div>
   </div>`;
@@ -529,6 +531,49 @@ function summary(list) {
   return { n: list.length, wr: winPct(list), tc: avgTc(list), perDay: list.length / days, top4: solo.length ? Math.round(solo.filter(b => b.rank <= 4).length / solo.length * 100) : null, mode: modes[0]?.[0], br: brs[0]?.[0] };
 }
 const hbar = (label, p, val, n, pre = "") => { const h = /^<a class="blink" href="(#brawler-[^"]+)"/.exec(pre || ""); return `<div class="hb"><span class="l" title="${esc(label)}">${pre}${h ? `<a class="blink" href="${h[1]}">${esc(label)}</a>` : esc(label)}</span><div class="bar"><i class="${p >= 55 ? "hi" : p >= 45 ? "mid" : "lo"}" style="width:${Math.max(2, p)}%"></i></div><span class="v">${val}${n === "" || n == null ? "" : ` <small>· ${n}</small>`}</span></div>`; };
+
+// ───────── tus rivales: nivel del lobby, counters y compañeros ─────────
+const RANK_NAMES = (() => { const out = []; for (const tr of ["BRONZE", "SILVER", "GOLD", "DIAMOND", "MYTHIC", "LEGENDARY", "MASTERS"]) for (const r of ["I", "II", "III"]) out.push(tr + " " + r); out.push("PRO"); return out; })();
+const rankName = n => n >= 1 && n <= 22 ? league(RANK_NAMES[Math.round(n) - 1]) : "—";
+function rivalsBox(sel) {
+  const withLo = sel.filter(b => b.lo);
+  if (!withLo.length) return `<div class="box" style="margin-top:20px"><h3>${t("rivT")}</h3><p class="muted">${t("rivSoon")}</p></div>`;
+  const bucket = (arr, f) => { const g = { s: [], e: [], w: [] }; for (const b of arr) { const k = f(b); if (k) g[k].push(b); } return g; };
+  const bars = (g, lbls) => ["s", "e", "w"].map(k => g[k].length ? hbar(lbls[k], winPct(g[k]), winPct(g[k]) + " %", g[k].length) : "").join("");
+  // copas (camino de trofeos)
+  const tro = withLo.filter(b => b.type === "ranked" && b.br?.tr > 0 && b.lo[0] != null);
+  const gT = bucket(tro, b => { const r = b.lo[0] / b.br.tr; return r > 1.15 ? "s" : r < 0.87 ? "w" : "e"; });
+  const avgOppT = tro.length ? Math.round(tro.reduce((a, b) => a + b.lo[0], 0) / tro.length) : null, avgMeT = tro.length ? Math.round(tro.reduce((a, b) => a + b.br.tr, 0) / tro.length) : null;
+  // nivel de poder
+  const pwr = withLo.filter(b => b.pw && b.lo[1]);
+  const gP = bucket(pwr, b => { const d = b.lo[1] - b.pw; return d >= 0.5 ? "s" : d <= -0.5 ? "w" : "e"; });
+  const avgOppP = pwr.length ? (pwr.reduce((a, b) => a + b.lo[1], 0) / pwr.length).toFixed(1) : null, avgMeP = pwr.length ? (pwr.reduce((a, b) => a + b.pw, 0) / pwr.length).toFixed(1) : null;
+  // clasificatoria: en estas partidas las "copas" del brawler son el rango (1–22)
+  const rk = withLo.filter(b => b.type === "soloRanked" && b.lo[0] != null && b.lo[0] <= 22 && b.br?.tr != null && b.br.tr <= 22);
+  const gR = bucket(rk, b => { const d = b.lo[0] - b.br.tr; return d >= 1 ? "s" : d <= -1 ? "w" : "e"; });
+  const avgOppR = rk.length ? rk.reduce((a, b) => a + b.lo[0], 0) / rk.length : null, avgMeR = rk.length ? rk.reduce((a, b) => a + b.br.tr, 0) / rk.length : null;
+  // counters y compañeros
+  const vs = new Map(), wi = new Map();
+  for (const b of withLo) { const w = isWin(b) ? 1 : 0; for (const o of b.op || []) { const x = vs.get(o[0]) || { n: 0, w: 0 }; x.n++; x.w += w; vs.set(o[0], x); } for (const m of b.mt || []) { const x = wi.get(m[0]) || { n: 0, w: 0 }; x.n++; x.w += w; wi.set(m[0], x); } }
+  const minN = Math.max(3, Math.round(withLo.length / 60));
+  const lst = m => [...m].filter(([, x]) => x.n >= minN).map(([name, x]) => ({ name, n: x.n, wr: Math.round(x.w / x.n * 100) }));
+  const avgW = winPct(withLo), hard = lst(vs).filter(x => x.wr < avgW).sort((a, b) => a.wr - b.wr || b.n - a.n).slice(0, 6), easy = lst(vs).filter(x => x.wr >= avgW).sort((a, b) => b.wr - a.wr || b.n - a.n).slice(0, 6), mates = lst(wi).sort((a, b) => b.wr - a.wr || b.n - a.n).slice(0, 6);
+  const brRow = x => hbar(pretty(x.name), x.wr, x.wr + " %", x.n, brLink({ name: x.name }, brImg({ name: x.name }, 22)));
+  const L3 = { s: t("rivStronger"), e: t("rivEven"), w: t("rivWeaker") }, P3 = { s: t("rivOutPw"), e: t("rivEvenPw"), w: t("rivUpPw") }, R3 = { s: t("rivHigherR"), e: t("rivSameR"), w: t("rivLowerR") };
+  return `<div class="box" style="margin-top:20px"><h3>${t("rivT")}</h3><p class="muted small">${t("rivIntro", { n: withLo.length })}</p>
+    <div class="rivg">
+      ${tro.length ? `<div><h4>🏆 ${t("rivTrophy")}</h4><p class="cmpv"><span>${t("you")}: <b>${fmt(avgMeT)}</b></span><span>${t("rivals")}: <b>${fmt(avgOppT)}</b></span></p>${bars(gT, L3)}<p class="muted small">${t("rivTrophyNote")}</p></div>` : ""}
+      ${pwr.length ? `<div><h4>⚡ ${t("rivPower")}</h4><p class="cmpv"><span>${t("you")}: <b>${avgMeP}</b></span><span>${t("rivals")}: <b>${avgOppP}</b></span></p>${bars(gP, P3)}<p class="muted small">${t("rivPowerNote")}</p></div>` : ""}
+      ${rk.length ? `<div><h4>🎖 ${t("rivRanked")}</h4><p class="cmpv"><span>${t("you")}: <b>${esc(rankName(avgMeR))}</b></span><span>${t("rivals")}: <b>${esc(rankName(avgOppR))}</b></span></p>${bars(gR, R3)}<p class="muted small">${t("rivRankedNote")}</p></div>` : ""}
+    </div>
+    ${hard.length || mates.length ? `<div class="rivg" style="margin-top:14px">
+      ${hard.length ? `<div><h4>😖 ${t("rivHard")}</h4>${hard.map(brRow).join("")}</div>` : ""}
+      ${easy.length ? `<div><h4>😎 ${t("rivEasy")}</h4>${easy.map(brRow).join("")}</div>` : ""}
+      ${mates.length ? `<div><h4>🤝 ${t("rivMates")}</h4>${mates.map(brRow).join("")}</div>` : ""}
+    </div><p class="muted small">${t("rivCountersNote", { n: minN })}</p>` : ""}
+  </div>`;
+}
+
 function vAnalisis() {
   const all = battles, sel = inPeriod(all);
   const spanDays = all.length ? Math.max(1, Math.round((Date.now() - parseBT(all[all.length - 1].t)) / 864e5)) : 0;
@@ -650,6 +695,7 @@ function vAnalisis() {
       <div class="vb" style="height:auto;padding:0">${dl.map((x, i) => `<div><span>${i % 2 ? "" : x.d.getDate()}</span></div>`).join("")}</div>
     </div>
   </div>
+  ${rivalsBox(sel)}
   <div class="box" style="margin-top:20px"><h3>${t("compareTitle")}</h3>${cmp}</div>`;
 }
 async function loadOther(tag) {
@@ -908,9 +954,9 @@ function vMeta() {
 // ───────── vista: guías ─────────
 function vGuias() {
   const g = window.CONTENT?.guides?.[L()] || window.CONTENT?.guides?.es || [];
-  const open = settings.guide || g[0]?.id;
+  const open = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]);
   return `<h2>${t("tabs.guias")}</h2><p class="sub">${t("guidesIntro")}</p>
-  <div class="guides">${g.map(x => `<details class="box guide" ${x.id === open ? "open" : ""} data-guide="${esc(x.id)}"><summary>${x.icon || ""}<span>${esc(x.title)}</span></summary><div class="gbody">${x.body}</div></details>`).join("")}</div>`;
+  <div class="guides">${g.map(x => { const o = open.has(x.id); return `<section class="box guide${o ? " open" : ""}" id="guide-${esc(x.id)}"><button class="gsum" data-gtoggle="${esc(x.id)}" aria-expanded="${o}" aria-controls="gb-${esc(x.id)}">${x.icon || ""}<span>${esc(x.title)}</span><span class="gpm" aria-hidden="true">${o ? "−" : "+"}</span></button>${o ? `<div class="gbody" id="gb-${esc(x.id)}">${x.body}</div>` : ""}</section>`; }).join("")}</div>`;
 }
 
 // ───────── vista: historial ─────────
@@ -1648,6 +1694,7 @@ document.addEventListener("click", e => {
   if (b.id === "collAll") { settings.collAll = !settings.collAll; saveSettings(); render(); return; }
   if (b.id === "refresh") { refresh(); return; }
   if (b.id === "lastMore") { lastN += 10; render(); return; }
+  if (d.gtoggle) { const g = window.CONTENT?.guides?.[L()] || []; const o = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]); o.has(d.gtoggle) ? o.delete(d.gtoggle) : o.add(d.gtoggle); settings.guidesOpen = [...o]; saveSettings(); const y = b.getBoundingClientRect().top; render(); const nb = document.querySelector(`[data-gtoggle="${CSS.escape(d.gtoggle)}"]`); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - y); nb.focus({ preventScroll: true }); } return; }
   if (b.id === "howBtn" || b.id === "howBtn2") { howTo(); return; }
   if (d.ptype) { setPtype(d.ptype); return; }
   if (d.tsrc) { settings.tierSrc = d.tsrc; saveSettings(); render(); return; }
@@ -1755,10 +1802,24 @@ function slimApiPlayer(p) {
     brawlers: (p.brawlers || []).map(b => ({ id: b.id, name: b.name, power: b.power, rank: b.rank, trophies: b.trophies, highestTrophies: b.highestTrophies, gadgets: itemNames(b.gadgets), starPowers: itemNames(b.starPowers), gears: itemNames(b.gears), hyperCharges: b.hyperCharges ? itemNames(b.hyperCharges) : null, gearIds: (b.gears || []).map(g => g.id), hcIds: (b.hyperCharges || []).map(h => h.id),
       prestige: b.prestigeLevel ?? null, streak: b.currentWinStreak ?? null, maxStreak: b.maxWinStreak ?? null, skin: b.skin?.name || null, buffies: b.buffies ? { g: !!b.buffies.gadget, s: !!b.buffies.starPower, h: !!b.buffies.hyperCharge } : null })) };
 }
+// Rivales y compañeros de una partida: [brawler, copas (o rango en clasificatoria), nivel de poder].
+function lobbyOf(b, me) {
+  const bt = b.battle || {}, pb = p => p.brawler || p.brawlers?.[0];
+  const row = p => { const x = pb(p); return x ? [x.name, x.trophies ?? null, x.power ?? null] : null; };
+  let mine = null, opp = [], mates = [];
+  if (bt.teams) {
+    const ti = bt.teams.findIndex(t => t.some(p => p.tag === me));
+    bt.teams.forEach((t, i) => t.forEach(p => { if (p.tag === me) mine = p; else (i === ti ? mates : opp).push(p); }));
+  } else if (bt.players) { for (const p of bt.players) { if (p.tag === me) mine = p; else opp.push(p); } }
+  const avg = (list, k) => { const v = list.map(pb).map(x => x?.[k]).filter(x => typeof x === "number"); return v.length ? Math.round(v.reduce((a, c) => a + c, 0) / v.length * 10) / 10 : null; };
+  const out = { pw: pb(mine || {})?.power ?? null, lo: [avg(opp, "trophies"), avg(opp, "power"), opp.length], la: mates.length ? [avg(mates, "trophies"), avg(mates, "power")] : null };
+  if (bt.teams && bt.teams.length === 2) { out.op = opp.map(row).filter(Boolean); out.mt = mates.map(row).filter(Boolean); }
+  return out;
+}
 function slimApiBattle(b, tag) {
   const all = [...(b.battle?.players || []), ...((b.battle?.teams || []).flat())];
   const me = all.find(x => x.tag === "#" + tag), br = me?.brawler || me?.brawlers?.[0];
-  return { t: b.battleTime, ev: { id: b.event?.id ?? null, mode: b.event?.mode || b.battle?.mode || null, map: b.event?.map || null }, mode: b.battle?.mode || b.event?.mode || null, type: b.battle?.type || null, result: b.battle?.result || null, rank: b.battle?.rank ?? null, tc: b.battle?.trophyChange ?? null, br: br ? { id: br.id, name: br.name, tr: br.trophies ?? null } : null };
+  return { t: b.battleTime, ev: { id: b.event?.id ?? null, mode: b.event?.mode || b.battle?.mode || null, map: b.event?.map || null }, mode: b.battle?.mode || b.event?.mode || null, type: b.battle?.type || null, result: b.battle?.result || null, rank: b.battle?.rank ?? null, tc: b.battle?.trophyChange ?? null, br: br ? { id: br.id, name: br.name, tr: br.trophies ?? null } : null, ...lobbyOf(b, "#" + tag) };
 }
 const slimApiClub = c => ({ tag: c.tag, name: c.name, badge: c.badgeId ?? null, description: c.description || "", type: c.type || null, trophies: c.trophies, requiredTrophies: c.requiredTrophies ?? null, members: (c.members || []).map(m => ({ tag: m.tag, name: m.name, role: m.role, trophies: m.trophies, icon: m.icon?.id ?? null })) });
 function mergeB(a, b) { const m = new Map(); for (const x of [...a, ...b]) if (x?.t) m.set(x.t, x); const cut = Date.now() - 21 * 864e5; return [...m.values()].filter(x => parseBT(x.t).getTime() >= cut).sort((x, y) => y.t.localeCompare(x.t)); }
