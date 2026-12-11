@@ -110,6 +110,19 @@ async function updatePlayer(rawTag, cfg) {
   const dir = join(DATA, tag);
   const [player, log] = await Promise.all([api(`/players/${enc(tag)}`), api(`/players/${enc(tag)}/battlelog`)]);
   await writeJSON(join(DATA, "debug", "raw-" + tag + ".json"), (log.items || []).slice(0, 25)).catch(() => {});
+  try { // comprobación puntual: ¿los jugadores llamados "Brawler" existen de verdad?
+    const seen = new Set(), out = [];
+    for (const it of log.items || []) for (const p of [...(it.battle?.players || []), ...((it.battle?.teams || []).flat())]) {
+      if (out.length >= 14 || seen.has(p.tag) || p.tag === "#" + tag) continue; seen.add(p.tag);
+      const named = p.name === "Brawler"; if (!named && out.filter(x => !x.named).length >= 4) continue; if (named && out.filter(x => x.named).length >= 10) continue;
+      let r;
+      try { const pp = await api(`/players/${enc(normTag(p.tag))}`); const bl = await api(`/players/${enc(normTag(p.tag))}/battlelog`).catch(e => ({ err: e.message }));
+        r = { tag: p.tag, named, exists: true, exp: pp.expLevel, trophies: pp.trophies, highest: pp.highestTrophies, brawlers: pp.brawlers?.length, club: !!pp.club?.tag, icon: pp.icon?.id, wins3: pp["3vs3Victories"], solo: pp.soloVictories, log: bl.items ? bl.items.length : bl.err, last: bl.items?.[0]?.battleTime };
+      } catch (e) { r = { tag: p.tag, named, exists: false, err: e.message }; }
+      out.push(r);
+    }
+    await writeJSON(join(DATA, "debug", "botcheck.json"), out);
+  } catch {}
   const sp = slimPlayer(player);
   await writeJSON(join(dir, "player.json"), sp);
 
@@ -473,8 +486,10 @@ async function crawl(cfg, seedLogs) {
   for (const d of Object.keys(seenD)) if (Date.now() - new Date(d) > 8 * 864e5) delete seenD[d];
   const ctx = { seen: new Set(Object.values(seenD).flat()), newSeen: [], agg: {}, found: new Set(), foundR: new Set() };
   for (const [tag, items] of seedLogs) harvest(items, tag, ctx);
-  const addFound = () => { for (const t of ctx.foundR) if (!(t in pool) || pool[t] === 0) pool[t] = -1; for (const t of ctx.found) if (!(t in pool)) pool[t] = 0; ctx.found.clear(); ctx.foundR.clear(); };
+  const excl = new Set((cfg.crawlExclude || []).map(t => "#" + normTag(t)));
+  const addFound = () => { for (const t of ctx.foundR) if (!excl.has(t) && (!(t in pool) || pool[t] === 0)) pool[t] = -1; for (const t of ctx.found) if (!excl.has(t) && !(t in pool)) pool[t] = 0; ctx.found.clear(); ctx.foundR.clear(); };
   addFound();
+  for (const t of excl) delete pool[t];
   const queue = Object.entries(pool).sort((a, b) => a[1] - b[1]).slice(0, per).map(([t]) => t);
   let ok = 0, fail = 0, i = 0;
   const worker = async () => {

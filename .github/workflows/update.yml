@@ -59,6 +59,9 @@ jobs:
       - name: Versionar archivos (para que el navegador cargue siempre lo último)
         run: sed -i "s/__V__/${GITHUB_SHA::7}-$(date +%s)/g" site/index.html
 
+      - name: No publicar en la web los datos internos del rastreo
+        run: rm -rf site/data/crawl site/data/debug
+
       - name: Minificar JS y CSS (carga más rápida en móviles)
         run: |
           npx --yes esbuild@0.24.0 site/app.js --minify --target=es2020 --outfile=site/app.js --allow-overwrite

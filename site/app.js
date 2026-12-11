@@ -1399,13 +1399,18 @@ const LEGAL = {
     <li><b>API oficial de Brawl Stars</b> (Supercell): perfiles, brawlers, partidas, clubes, rankings y rotación de eventos. Son datos públicos del juego.</li>
     <li><b>Proxy de RoyaleAPI</b>: intermediario con IP fija para poder usar la API oficial.</li>
     <li><b>BrawlAPI y CDN de Brawlify</b>: descripciones de brawlers, gadgets y habilidades, información de mapas y modos, e imágenes del juego.</li>
-    <li><b>Estadísticas propias</b>: la tier list, el meta y los porcentajes se calculan con las partidas que recoge la web (mejores jugadores del ranking, miembros de clubes seguidos y jugadores de la web). No son cifras oficiales.</li>
+    <li><b>Estadísticas propias</b>: la tier list, el meta, los counters y los porcentajes se calculan con las partidas que recoge la web (mejores jugadores del ranking, miembros de clubes seguidos, jugadores de la web y el rastreo de partidas de la comunidad). Se descartan los bots. No son cifras oficiales.</li>
+    <li><b>Brawl Stars Wiki</b> (Fandom, en inglés y en español): estadísticas de los brawlers y nombres y textos oficiales en español. Su contenido tiene licencia CC BY-SA.</li>
+    <li><b>decapi.me</b>: comprueba si un canal de Twitch está en directo.</li>
     <li>La tier list del parche resume tier lists públicas de terceros, citadas en la pestaña Meta. El resumen de mejoras y nerfeos es de elaboración propia a partir de las notas del parche publicadas.</li></ul></div>
   <div class="box legal"><h3>Privacidad</h3><ul>
     <li>No hay registro, cuentas, cookies de seguimiento, publicidad ni analítica.</li>
     <li>Tus metas, tareas, favoritos, coleccionables, idioma y ajustes se guardan <b>solo en tu dispositivo</b> (almacenamiento local del navegador). Puedes borrarlos limpiando los datos del sitio.</li>
     <li>Al buscar un tag, la web pide sus datos públicos a la API a través del servidor de la app (Cloudflare), que guarda la respuesta 1 minuto en memoria para ahorrar peticiones. No guarda quién la pidió.</li>
     <li>Los tags configurados en el proyecto se descargan automáticamente y sus datos públicos se publican en esta web (perfil, partidas e historial de copas).</li>
+    <li><b>Rastreo de partidas:</b> para las estadísticas de la comunidad, la web consulta historiales públicos de jugadores que aparecen en otras partidas. De esas partidas solo se guardan <b>totales anónimos</b> (qué brawlers se jugaron, en qué modo y mapa, y si ganaron). Los tags solo se guardan en una lista interna de pendientes (en el almacén de datos del proyecto en GitHub) para no repetir consultas; la web no muestra perfiles ni nombres de esos jugadores. Las partidas se borran a los 8 días.</li>
+    <li>Las partidas que se guardan de los jugadores seguidos incluyen los brawlers, copas y nivel de sus compañeros y rivales, sin sus tags ni nombres.</li>
+    <li>Si eres jugador y quieres que tu tag no se rastree, escríbelo en el repositorio de GitHub del proyecto y se excluirá.</li>
     <li>GitHub (alojamiento), Cloudflare (servidor) y Brawlify (imágenes) pueden registrar datos técnicos como tu IP según sus propias políticas de privacidad.</li></ul></div>
   <div class="box legal"><h3>Condiciones de uso</h3><ul>
     <li>La web se ofrece tal cual, gratis y sin garantías: los datos pueden tener retrasos o errores y las estimaciones (partidas que faltan, sugerencias, tier list) son orientativas.</li>
@@ -1418,13 +1423,18 @@ const LEGAL = {
     <li><b>Official Brawl Stars API</b> (Supercell): profiles, brawlers, battles, clubs, rankings and event rotation. Public game data.</li>
     <li><b>RoyaleAPI proxy</b>: fixed-IP relay needed to use the official API.</li>
     <li><b>BrawlAPI and the Brawlify CDN</b>: brawler, gadget and Star Power descriptions, map and mode info, and game images.</li>
-    <li><b>Our own stats</b>: tier list, meta and percentages are calculated from the battles this site collects (top-ranked players, members of followed clubs and the site's players). They are not official figures.</li>
+    <li><b>Our own stats</b>: tier list, meta, counters and percentages are calculated from the battles this site collects (top-ranked players, members of followed clubs, the site's players and the community match crawl). Bots are excluded. They are not official figures.</li>
+    <li><b>Brawl Stars Wiki</b> (Fandom, English and Spanish): brawler stats and official Spanish names and texts. Its content is licensed CC BY-SA.</li>
+    <li><b>decapi.me</b>: checks whether a Twitch channel is live.</li>
     <li>The patch tier list summarises third-party public tier lists, credited in the Meta tab. The buffs and nerfs summary is our own, based on the published patch notes.</li></ul></div>
   <div class="box legal"><h3>Privacy</h3><ul>
     <li>No sign-up, accounts, tracking cookies, ads or analytics.</li>
     <li>Your goals, tasks, favourites, collectibles, language and settings are stored <b>only on your device</b> (browser local storage). Clearing the site's data removes them.</li>
     <li>When you look up a tag, the site requests its public data through the app's server (Cloudflare), which keeps the response in memory for 1 minute. It doesn't store who asked.</li>
     <li>Tags configured in the project are downloaded automatically and their public data is published on this site (profile, battles and trophy history).</li>
+    <li><b>Match crawl:</b> for community stats, the site reads public battle logs of players who appear in other matches. Only <b>anonymous totals</b> are kept (which brawlers were played, in which mode and map, and whether they won). Tags are only kept in an internal queue (in the project's data store on GitHub) to avoid repeat requests; the site shows no profiles or names of those players. Matches are deleted after 8 days.</li>
+    <li>Saved battles of followed players include their teammates' and opponents' brawlers, trophies and power level, without their tags or names.</li>
+    <li>If you're a player and don't want your tag crawled, say so in the project's GitHub repository and it will be excluded.</li>
     <li>GitHub (hosting), Cloudflare (server) and Brawlify (images) may log technical data such as your IP under their own privacy policies.</li></ul></div>
   <div class="box legal"><h3>Terms of use</h3><ul>
     <li>The site is provided as is, for free and without warranty: data can be delayed or wrong, and estimates (games left, suggestions, tier list) are guidance only.</li>
