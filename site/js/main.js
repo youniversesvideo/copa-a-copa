@@ -5,11 +5,11 @@ const GROUPS = { mapas: ["mapas", "mapasall"], mapasall: ["mapas", "mapasall"], 
 const subnav = v => GROUPS[v] ? `<nav class="subnav">${GROUPS[v].map(k => `<a href="#${k}" aria-current="${k === v ? "page" : "false"}">${t("sub." + k)}</a>`).join("")}</nav>` : "";
 
 // ───────── render y navegación ─────────
-const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal, pro: vPro, mapasall: vMapasAll };
+const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal, pro: vPro, mapasall: vMapasAll, guia: vGuia };
 const TABS = ["hoy", "perfil", "metas", "brawlers", "analisis", "meta", "mapas", "club", "pros"];
-const PARENT = { historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas", mapasall: "mapas", pro: "pros" };
+const PARENT = { guia: "meta", historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas", mapasall: "mapas", pro: "pros" };
 const BNAV = ["hoy", "metas", "brawlers", "analisis"];
-function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); selClubOf = null; return "club"; } const co = v.match(/^clubof-([0-9A-Z]+)$/i); if (co) { selClubOf = co[1].toUpperCase(); selClub = null; return "club"; } const pm = v.match(/^pro-([0-9A-Z]+)$/i); if (pm) { selPro = pm[1].toUpperCase(); return "pro"; } if (v === "club") { selClub = null; selClubOf = null; } return VIEWS[v] ? v : "hoy"; }
+function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); selClubOf = null; return "club"; } const co = v.match(/^clubof-([0-9A-Z]+)$/i); if (co) { selClubOf = co[1].toUpperCase(); selClub = null; return "club"; } const gm = v.match(/^guia-([a-z0-9-]+)$/); if (gm) { selGuide = gm[1]; return "guia"; } const pm = v.match(/^pro-([0-9A-Z]+)$/i); if (pm) { selPro = pm[1].toUpperCase(); return "pro"; } if (v === "club") { selClub = null; selClubOf = null; } return VIEWS[v] ? v : "hoy"; }
 function paintChrome() {
   document.documentElement.lang = L();
   $("brandName").textContent = t("appName"); document.title = t("appName");
@@ -39,12 +39,8 @@ function paintChrome() {
   $("whoRest").innerHTML = P ? ` · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + clubLink(P.club, esc(clean(P.club.name))) : ""}` : "";
   $("player").hidden = !!viewTag || (meta?.players || []).length < 2;
 }
-// Al cambiar de pestaña se fuerza un repintado completo del contenido (evita restos de la página anterior en algunos Android)
-let lastView = null;
-const repaint = () => { const m = document.querySelector("main"); if (!m) return; m.style.opacity = ".999"; requestAnimationFrame(() => requestAnimationFrame(() => { m.style.opacity = ""; })); };
 function render() {
   const v = route();
-  if (v !== lastView) { lastView = v; repaint(); }
   paintChrome();
   for (const k in VIEWS) { const el = $("v-" + k); el.hidden = k !== v; if (k !== v) el.innerHTML = ""; }
   if (!P) {
@@ -76,11 +72,6 @@ document.addEventListener("click", e => {
   if (b.id === "lastMore") { lastN += 10; render(); return; }
   if (d.patchn) { settings.patchN = +d.patchn; saveSettings(); render(); return; }
   if (b.id === "noBots") { settings.noBots = !settings.noBots; saveSettings(); render(); return; }
-  if (d.gtoggle) { const g = window.CONTENT?.guides?.[L()] || []; const o = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]); o.has(d.gtoggle) ? o.delete(d.gtoggle) : o.add(d.gtoggle); settings.guidesOpen = [...o]; saveSettings(); const y = b.getBoundingClientRect().top;
-    // Solo se redibuja la guía pulsada, no toda la página (menos trabajo para el móvil)
-    const sec = b.closest("section.guide"), x = g.find(z => z.id === d.gtoggle);
-    if (sec && x) sec.outerHTML = guideSec(x, o.has(d.gtoggle)); else render();
-    const nb = document.querySelector(`[data-gtoggle="${CSS.escape(d.gtoggle)}"]`); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - y); nb.focus({ preventScroll: true }); } return; }
   if (b.id === "howBtn" || b.id === "howBtn2") { howTo(); return; }
   if (d.ptype) { setPtype(d.ptype); return; }
   if (d.tsrc) { settings.tierSrc = d.tsrc; saveSettings(); render(); return; }
@@ -142,7 +133,6 @@ document.addEventListener("change", e => {
   else if (el.id === "proMode") { settings.proMode = el.value; saveSettings(); render(); }
   else if (d.ch != null || d.ct != null) { const c = (my.coll || DEFAULT_COLL).map(x => ({ ...x })), i = +(d.ch ?? d.ct), v = Math.max(0, Math.round(+el.value || 0)); if (d.ch != null) c[i].have = v; else c[i].total = v; my.coll = c; saveMy(); render(); }
 });
-document.addEventListener("toggle", e => { const g = e.target.closest?.("details[data-guide]"); if (g && g.open) { settings.guide = g.dataset.guide; saveSettings(); } }, true);
 document.addEventListener("input", e => { if (e.target.id === "mapq") { settings.mapQ = e.target.value; settings.mapAllN = 48; const pos = e.target.selectionStart; render(); const q = $("mapq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "proq") { settings.proQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("proq"); q.focus(); q.setSelectionRange(pos, pos); return; } if (e.target.id === "q") { search = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); } });
 document.addEventListener("submit", e => {
   if (e.target.id === "myProfForm" || (e.target.id === "findForm" && e.target.dataset.welcome)) {

@@ -730,13 +730,24 @@ function vMeta() {
 }
 
 // ───────── vista: guías ─────────
+// Lista de tarjetas: cada guía se abre en su propia página (#guia-ID). Sin paneles que se desplieguen:
+// algunos Android pintaban mal la página al crecer y encoger los desplegables.
+const guideList = () => window.CONTENT?.guides?.[L()] || window.CONTENT?.guides?.es || [];
+const guideDesc = x => { const txt = String(x.body || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); const first = txt.split(/(?<=[.!?])\s/)[0] || txt; return first.length > 110 ? first.slice(0, 107).replace(/\s\S*$/, "").replace(/[\s,;:(]+$/, "") + "…" : first; };
 function vGuias() {
-  const g = window.CONTENT?.guides?.[L()] || window.CONTENT?.guides?.es || [];
-  const open = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]);
-  return `<h2>${t("tabs.guias")}</h2><p class="sub">${t("guidesIntro")}</p>
-  <div class="guides">${g.map(x => guideSec(x, open.has(x.id))).join("")}</div>`;
+  const g = guideList();
+  return `<h2>${t("tabs.guias")}</h2><p class="sub">${L() === "es" ? "Consejos para subir copas y entender el juego." : "Tips to climb trophies and understand the game."}</p>
+  <div class="gcards">${g.map(x => `<a class="box gcard" href="#guia-${esc(x.id)}">${x.icon || ""}<span class="gct"><b>${esc(x.title)}</b><small>${esc(guideDesc(x))}</small></span><span class="garr" aria-hidden="true">›</span></a>`).join("")}</div>`;
 }
-const guideSec = (x, o) => `<section class="box guide${o ? " open" : ""}" id="guide-${esc(x.id)}"><button class="gsum" data-gtoggle="${esc(x.id)}" aria-expanded="${o}" aria-controls="gb-${esc(x.id)}">${x.icon || ""}<span>${esc(x.title)}</span><span class="gpm" aria-hidden="true">${o ? "−" : "+"}</span></button>${o ? `<div class="gbody" id="gb-${esc(x.id)}">${x.body}</div>` : ""}</section>`;
+function vGuia() {
+  const g = guideList(), i = g.findIndex(x => x.id === selGuide), x = g[i];
+  if (!x) return vGuias();
+  const prev = g[i - 1], next = g[i + 1];
+  const nav = (y, lbl) => y ? `<a class="box gnav" href="#guia-${esc(y.id)}"><small class="muted">${lbl}</small><b>${esc(y.title)}</b></a>` : "<span></span>";
+  return `<p class="back"><a href="#guias">‹ ${t("tabs.guias")}</a></p>
+  <article class="box guidepg"><div class="gph">${x.icon || ""}<h2>${esc(x.title)}</h2></div><div class="gbody">${x.body}</div></article>
+  <div class="gnavs">${nav(prev, L() === "es" ? "Anterior" : "Previous")}${nav(next, L() === "es" ? "Siguiente" : "Next")}</div>`;
+}
 
 // ───────── vista: historial ─────────
 function vHistorial() {
