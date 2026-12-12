@@ -39,8 +39,12 @@ function paintChrome() {
   $("whoRest").innerHTML = P ? ` · ${fmt(P.trophies)} ${t("trophies")}${P.club ? " · " + clubLink(P.club, esc(clean(P.club.name))) : ""}` : "";
   $("player").hidden = !!viewTag || (meta?.players || []).length < 2;
 }
+// Al cambiar de pestaña se fuerza un repintado completo del contenido (evita restos de la página anterior en algunos Android)
+let lastView = null;
+const repaint = () => { const m = document.querySelector("main"); if (!m) return; m.style.opacity = ".999"; requestAnimationFrame(() => requestAnimationFrame(() => { m.style.opacity = ""; })); };
 function render() {
   const v = route();
+  if (v !== lastView) { lastView = v; repaint(); }
   paintChrome();
   for (const k in VIEWS) { const el = $("v-" + k); el.hidden = k !== v; if (k !== v) el.innerHTML = ""; }
   if (!P) {

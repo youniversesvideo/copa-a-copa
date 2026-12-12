@@ -21,6 +21,11 @@ input,select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid 
 /* cabecera */
 .top{background:var(--n);color:#fff;position:fixed;left:0;right:0;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
 body{padding-top:var(--toph,128px)}
+/* Fondo pintado también en el contenido (no solo en el lienzo de la página): algunos móviles Android no repintan
+   el lienzo al cambiar de pestaña y dejaban restos de la página anterior o basura en los huecos */
+html{background:var(--bg)}
+main{background:var(--bg);min-height:calc(100vh - var(--toph,128px))}
+.view{background:var(--bg)}
 .hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:14px 8px}
 .hd h1{font-size:clamp(26px,4vw,38px);color:var(--y)}
 .hd p{margin:0;color:#c9cbe6;font-weight:700}
