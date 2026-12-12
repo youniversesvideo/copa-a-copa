@@ -31,8 +31,56 @@
 <link rel="preconnect" href="https://cdn.brawlify.com" crossorigin>
 <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=__V__">
+<style>
+/* Pantalla de carga (va aquí, antes de style.css, para que salga al instante) */
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 35%,#232c63 0%,#141b3a 55%,#0d1230 100%);color:#fff;transition:opacity .35s ease,visibility .35s;font-family:"Lilita One",Impact,sans-serif}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sp{display:grid;justify-items:center;gap:14px;transform:translateY(-4vh)}
+#splash .sp-logo{width:112px;height:112px;position:relative;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) both}
+#splash .sp-logo img{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 0 #0a0f26);animation:spBob 1.6s ease-in-out .7s infinite}
+#splash .sp-logo:after{content:"";position:absolute;inset:0;border-radius:24%;background:linear-gradient(115deg,transparent 35%,#ffffff88 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:spShine 1.8s ease-in-out .8s infinite}
+#splash .sp-t{font-size:34px;color:#ffc21a;letter-spacing:.5px;text-shadow:0 3px 0 #0a0f26;animation:spUp .5s ease .25s both}
+#splash .sp-bar{width:190px;height:14px;border-radius:99px;background:#0a0f26;border:2px solid #ffffff22;overflow:hidden;animation:spUp .5s ease .35s both}
+#splash .sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,#ffc21a 0 10px,#ffd65c 10px 20px);background-size:28px 28px;animation:spFill 2.4s cubic-bezier(.3,.7,.4,1) .4s forwards,spStripes .6s linear infinite}
+#splash .sp-tip{font:800 14px/1.2 Nunito,system-ui,sans-serif;color:#a9add0;min-height:18px;animation:spUp .5s ease .45s both}
+#splash .sp-star{position:absolute;width:10px;height:10px;background:#ff3d7f;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:spTw 1.6s ease-in-out infinite}
+@keyframes spPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spBob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes spShine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+@keyframes spUp{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spFill{0%{width:0}60%{width:72%}100%{width:92%}}
+@keyframes spStripes{to{background-position:28px 0}}
+@keyframes spTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .sp-bar i{width:70%}}
+</style>
 </head>
 <body>
+<div id="splash" role="status" aria-live="polite">
+  <div class="sp">
+    <div class="sp-logo"><img src="icon.svg" alt=""><span class="sp-star" style="left:-14px;top:8px"></span><span class="sp-star" style="right:-12px;top:-6px;animation-delay:.5s"></span><span class="sp-star" style="right:-18px;bottom:16px;animation-delay:1s;background:#ffc21a"></span></div>
+    <div class="sp-t">Copa a Copa</div>
+    <div class="sp-bar"><i></i></div>
+    <div class="sp-tip" id="spTip"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var lang = ""; try { lang = (JSON.parse(localStorage.getItem("mc:settings") || "{}") || {}).lang || ""; } catch (e) {}
+  var es = !/^en/.test((lang || navigator.language || "es").toLowerCase());
+  var tips = es ? ["Contando copas…", "Buscando bots…", "Mirando el mapa de hoy…", "Calculando tus rachas…", "Preguntando a los pros…"]
+                : ["Counting trophies…", "Spotting bots…", "Checking today's map…", "Crunching your streaks…", "Asking the pros…"];
+  var el = document.getElementById("spTip"), i = 0, t0 = Date.now(), done = false;
+  el.textContent = tips[0];
+  var iv = setInterval(function () { i = (i + 1) % tips.length; el.textContent = tips[i]; }, 900);
+  // La app llama a hideSplash() cuando ya ha pintado; se ve al menos 0,9 s y nunca más de 8 s
+  window.hideSplash = function () {
+    if (done) return; done = true;
+    setTimeout(function () { var s = document.getElementById("splash"); if (!s) return; s.classList.add("out"); clearInterval(iv); setTimeout(function () { s.remove(); }, 400); }, Math.max(0, 900 - (Date.now() - t0)));
+  };
+  setTimeout(window.hideSplash, 8000);
+  window.addEventListener("error", function () { window.hideSplash(); });
+})();
+</script>
 <header class="top">
   <div class="wrap hd">
     <div class="brand">

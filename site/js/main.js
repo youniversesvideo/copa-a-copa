@@ -102,6 +102,7 @@ document.addEventListener("click", e => {
     followReq(on ? "POST" : "DELETE").then(() => { settings.follow = on ? cur() : null; settings.followNo = false; saveSettings(); toast("✓ " + t(on ? "followDone" : "followRemoved"), "ok"); render(); }, () => { b.disabled = false; toast(t("followErr"), "bad"); });
     return;
   }
+  if (b.dataset.duelall !== undefined) { window.duelAll = !window.duelAll; render(); return; }
   if (b.id === "followLater") { settings.followNo = true; saveSettings(); render(); return; }
   if (b.id === "welcomeX") { settings.welcomed = true; saveSettings(); render(); return; }
   if (b.id === "findBtn") { const f = $("findbar"); f.hidden = !f.hidden; if (!f.hidden) $("findTag2").focus(); return; }
@@ -315,6 +316,7 @@ async function init() {
   const sel = $("player");
   if (players.length > 1) { sel.hidden = false; sel.innerHTML = players.map(p => `<option value="${esc(p.tag)}" ${p.tag === settings.player ? "selected" : ""}>${esc(p.name)}</option>`).join(""); }
   await loadPlayer();
+  window.hideSplash?.();
   checkFeatures();
 }
 init();

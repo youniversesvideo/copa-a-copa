@@ -341,8 +341,21 @@ function vAnalisis() {
   const blocks = Array.from({ length: 6 }, (_, i) => { const a = sel.filter(b => Math.floor(parseBT(b.t).getHours() / 4) === i); return { h: `${String(i * 4).padStart(2, "0")}–${String(i * 4 + 4).padStart(2, "0")} h`, a, wr: winPct(a) }; });
   // copas por día (últimos 14 días de todo el registro)
   const dayMap = group(all, b => localKey(parseBT(b.t)));
-  const dl = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const k = localKey(d); return { d, v: (dayMap.get(k) || []).reduce((x, b) => x + (b.tc || 0), 0) }; });
-  const mx = Math.max(1, ...dl.map(x => Math.abs(x.v)));
+  const dl = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const k = localKey(d), a = dayMap.get(k) || []; return { d, n: a.length, v: a.reduce((x, b) => x + (b.tc || 0), 0) }; });
+  // Se empieza en el primer día con partidas (mínimo 7 columnas) para no dejar media gráfica vacía
+  const f0 = dl.findIndex(x => x.n), dd = f0 < 0 ? [] : dl.slice(Math.min(f0, dl.length - 7));
+  const played = dd.filter(x => x.n), dTot = played.reduce((a, x) => a + x.v, 0);
+  const dBest = played.length ? played.reduce((a, x) => x.v > a.v ? x : a) : null, dWorst = played.length ? played.reduce((a, x) => x.v < a.v ? x : a) : null;
+  const mxP = Math.max(0, ...dd.map(x => x.v)), mxN = Math.max(0, ...dd.map(x => -x.v)), H = 150;
+  const hP = mxP || mxN ? Math.max(mxN ? 0 : H, Math.round(H * mxP / (mxP + mxN))) : H, hN = H - hP;
+  const dShort = d => d.toLocaleDateString(L() === "es" ? "es-ES" : "en-GB", { weekday: "short" }).replace(".", "").slice(0, 2);
+  const dayChart = !dd.length ? `<p class="muted">—</p>` : `<p class="small" style="margin:0 0 8px"><b class="${dTot >= 0 ? "pos" : "neg"}">${sign(dTot)}</b> ${L() === "es" ? `en ${played.length} ${played.length === 1 ? "día" : "días"} con partidas` : `over ${played.length} ${played.length === 1 ? "day" : "days"} played`}${played.length > 1 ? ` · ${L() === "es" ? "mejor" : "best"} <b class="pos">${sign(dBest.v)}</b> · ${L() === "es" ? "peor" : "worst"} <b class="${dWorst.v >= 0 ? "pos" : "neg"}">${sign(dWorst.v)}</b>` : ""}</p>
+      <div class="tdc">${dd.map(x => `<div class="td${x.n ? "" : " off"}" title="${x.d.getDate()}/${x.d.getMonth() + 1}: ${x.n ? sign(x.v) + " · " + x.n + " " + t("gamesN") : "—"}">
+        <div class="tdp" style="height:${hP}px">${x.v > 0 ? `<b class="pos">${sign(x.v)}</b><i style="height:${Math.max(4, x.v / mxP * (hP - 18))}px"></i>` : x.n && x.v === 0 ? `<b>0</b>` : ""}</div>
+        <div class="tdz"></div>
+        <div class="tdn" style="height:${hN}px">${x.v < 0 ? `<i class="neg" style="height:${Math.max(4, -x.v / mxN * (hN - 18))}px"></i><b class="neg">${sign(x.v)}</b>` : ""}</div>
+        <span>${x.d.getDate()}<small>${dShort(x.d)}</small></span></div>`).join("")}</div>
+      ${played.length < 3 ? `<p class="muted small" style="margin:8px 0 0">${L() === "es" ? "Con más días jugados verás aquí tu tendencia." : "Play more days to see your trend here."}</p>` : ""}`;
   // consejos
   const tips = [];
   const m5 = modes.filter(x => x.a.length >= 5).sort((a, b) => b.wr - a.wr);
@@ -444,8 +457,7 @@ function vAnalisis() {
   <div class="cols" style="margin-top:20px">
     <div class="box"><h3>${t("sdPlaces")}</h3>${soloR.length ? `<p class="muted small">${t("solo")} · ${soloR.length} ${t("gamesN")}</p>` + places(soloR, 10) : ""}${duoR.length ? `<p class="muted small" style="margin-top:14px">${t("duo")} · ${duoR.length} ${t("gamesN")}</p>` + places(duoR, 5) : ""}${!soloR.length && !duoR.length ? `<p class="muted">—</p>` : ""}</div>
     <div class="box"><h3>${t("perDay")}</h3>
-      <div class="vbz">${["pos", "neg"].map(side => `<div class="vb" style="height:100%;padding:0;${side === "neg" ? "align-items:flex-start" : ""}">${dl.map(x => `<div style="justify-content:${side === "neg" ? "flex-start" : "flex-end"}">${side === "pos" && x.v > 0 ? `<i style="height:${x.v / mx * 100}%" title="${sign(x.v)}"></i>` : side === "neg" && x.v < 0 ? `<i class="neg" style="height:${-x.v / mx * 100}%" title="${sign(x.v)}"></i>` : ""}</div>`).join("")}</div>`).join("")}</div>
-      <div class="vb" style="height:auto;padding:0">${dl.map((x, i) => `<div><span>${i % 2 ? "" : x.d.getDate()}</span></div>`).join("")}</div>
+      ${dayChart}
     </div>
   </div>
   ${rivalsBox(sel)}

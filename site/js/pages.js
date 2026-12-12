@@ -148,6 +148,47 @@ function wikiBox(w, name, power) {
     </div>
     <p class="muted small" style="margin:12px 0 0">${t("statsNote2")} <a href="https://brawlstars.fandom.com/wiki/${encodeURIComponent(w.page || name)}" target="_blank" rel="noopener">Brawl Stars Wiki ↗</a> (CC BY-SA).</p></div>`;
 }
+// Duelos a igual nivel: cuántos ataques completos necesita cada uno para derrotar al otro (datos de la wiki).
+// Vida y daño suben un 10 % por nivel en todos los brawlers, así que a igual nivel el resultado no depende del nivel.
+function combatBox(w, name, WK) {
+  if (!w?.stats) return "";
+  const es = L() === "es", all = WK?.b || {}, NAME = String(name || "").toUpperCase();
+  const num = v => { const m = String(v || "").replace(/,/g, "").match(/[0-9]+(\.[0-9]+)?/); return m ? parseFloat(m[0]) : null; };
+  const first = v => String(v || "").split(" · ")[0];
+  const shot = S => { const a = num(first(S.Attack)); if (!a || /per second|por segundo/i.test(S.AttackLabel || "")) return null; return a * (num(first(S.AttackBullets)) || 1); };
+  const me = w.stats, myD = shot(me), myH = num(first(me.Health));
+  if (!myD || !myH) return "";
+  const rows = Object.entries(all).filter(([n]) => n !== NAME && brId(n) != null).map(([n, x]) => {
+    const S = x.stats || {}, h = num(first(S.Health)), d = shot(S);
+    return h && d ? { n, k: Math.ceil(h / myD), d: Math.ceil(myH / d) } : null;
+  }).filter(Boolean);
+  if (rows.length < 10) return "";
+  const pct = num(first(me.AttackSuperCharge)), nb = num(first(me.AttackBullets)) || 1;
+  const toSuper = pct ? Math.ceil(100 / (pct * nb)) : null;
+  const rel = num(first(me.Reload));
+  const chip = r => `<a class="duel" href="#brawler-${brId(r.n)}" title="${esc(pretty(r.n))}: ${r.k} vs ${r.d}">${brImg(r.n, 34)}<small>${r.k}·${r.d}</small></a>`;
+  const grp = (cls, title, sub, list) => list.length ? `<div class="dgrp ${cls}"><h4>${title} <span class="muted small">(${list.length})</span></h4><p class="muted small">${sub}</p><div class="duels">${(window.duelAll ? list : list.slice(0, 12)).map(chip).join("")}</div></div>` : "";
+  const sortBy = (a, b) => (a.k - a.d) - (b.k - b.d) || a.k - b.k;
+  const win = rows.filter(r => r.k < r.d).sort(sortBy), tie = rows.filter(r => r.k === r.d).sort((a, b) => a.k - b.k), lose = rows.filter(r => r.k > r.d).sort((a, b) => sortBy(b, a));
+  const one = rows.filter(r => r.k <= 2).length, oneMe = rows.filter(r => r.d <= 2).length;
+  const fact = (big, txt) => `<div class="dfact"><b>${big}</b><small>${txt}</small></div>`;
+  return `<div class="box combat" style="margin-top:20px">
+    <h3>${es ? "Duelos a igual nivel" : "Duels at equal level"}</h3>
+    <p class="muted small">${es ? "Cuántos ataques completos (todos los proyectiles acertados) necesita cada uno para derrotar al otro, sin contar súper, gadgets, estelares ni equipamiento. Como la vida y el daño suben igual con el nivel, vale para cualquier nivel si ambos lo tenéis igual." : "How many full attacks (every projectile hitting) each one needs to defeat the other, without supers, gadgets, star powers or gears. Health and damage scale the same with level, so it holds at any level when both are equal."}</p>
+    <div class="dfacts">
+      ${fact(fmt(myD), es ? "daño de un ataque completo" : "damage of a full attack")}
+      ${toSuper ? fact(toSuper, es ? "ataques acertados para cargar el súper" : "hits to charge the super") : ""}
+      ${rel ? fact(fmt(Math.round(myD / rel)), es ? "daño por segundo seguido (con la munición vacía)" : "sustained damage per second (empty ammo)") : ""}
+      ${fact(one, es ? "brawlers que derrotas en 1–2 ataques" : "brawlers you defeat in 1–2 attacks")}
+      ${fact(oneMe, es ? "brawlers que te derrotan en 1–2 ataques" : "brawlers that defeat you in 1–2 attacks")}
+    </div>
+    <p class="muted small" style="margin:12px 0 6px">${es ? "En cada brawler: <b>ataques tuyos · ataques suyos</b>. Toca uno para ver su ficha." : "On each brawler: <b>your attacks · their attacks</b>. Tap one to open it."}</p>
+    ${grp("win", es ? "Ganas el intercambio" : "You win the trade", es ? "Lo derrotas con menos ataques de los que necesita él." : "You need fewer attacks than they do.", win)}
+    ${grp("tie", es ? "Igualados" : "Even", es ? "Los dos necesitáis los mismos ataques: decide quién acierta primero." : "Same number of attacks: whoever hits first wins.", tie)}
+    ${grp("lose", es ? "Pierdes el intercambio" : "You lose the trade", es ? "Necesitas más ataques que él: evita el cara a cara o usa el súper." : "You need more attacks: avoid straight duels or use your super.", lose)}
+    ${[win, tie, lose].some(l => l.length > 12) ? `<button class="chip" data-duelall style="margin-top:12px">${window.duelAll ? (es ? "Ver menos" : "Show less") : (es ? `Ver los ${rows.length} brawlers` : `Show all ${rows.length} brawlers`)}</button>` : ""}
+  </div>`;
+}
 function topWithBrawler(id, name) {
   const rk = got("rkB", "data/rankings/brawlers.json", { b: {} }), sum = D.proSum;
   const world = rk?.b?.[id] || [], pros = sum?.byBrawler?.[String(name).toUpperCase()] || [];
@@ -214,6 +255,7 @@ function vBrawler() {
     </div>
   </div>
   ${wikiBox(wk, inf?.name || name, b?.power)}
+  ${combatBox(wk, inf?.name || name, WK)}
   ${countersBox(inf?.name || b?.name || cat?.name || "")}
   ${topWithBrawler(selBr, inf?.name || b?.name || cat?.name)}
   ${b ? `<div class="box" style="margin-top:20px"><h3>${t("brHistory")}</h3>${lineChart("br" + b.id, days.map(dayLbl), days.map(d => hist.days[d].b[b.id]))}</div>` : ""}`;
