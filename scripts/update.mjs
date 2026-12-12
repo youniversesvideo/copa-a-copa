@@ -204,7 +204,7 @@ async function updateClub(clubTag, cfg) {
 // Catálogo de brawlers (para saber cuántos gadgets, habilidades e hipercargas existen).
 async function updateCatalogue() {
   const r = await api("/brawlers?limit=500");
-  const list = (r.items || r || []).map(b => ({ id: b.id, name: b.name, gadgets: names(b.gadgets), starPowers: names(b.starPowers), hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null }));
+  const list = (r.items || r || []).map(b => ({ id: b.id, name: b.name, gadgets: names(b.gadgets), starPowers: names(b.starPowers), gIds: (b.gadgets || []).map(x => x.id), spIds: (b.starPowers || []).map(x => x.id), hyperCharges: b.hyperCharges ? names(b.hyperCharges) : null }));
   await writeJSON(join(DATA, "brawlers.json"), list);
 }
 

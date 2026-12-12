@@ -370,7 +370,7 @@ const UI_G = {
   hello: ['#ffc21a', '<path d="M8 13V7.5a1.3 1.3 0 0 1 2.6 0V12M10.6 11V6a1.3 1.3 0 0 1 2.6 0v5M13.2 11V7a1.3 1.3 0 0 1 2.6 0v6c0 3-2 5.5-5 5.5-2.2 0-3.6-1.3-4.6-3l-1.6-2.8a1.2 1.2 0 0 1 2-1.3L8 13"/>']
 };
 // Iconos del juego (Brawl Stars Wiki, copia propia en data/img/ui). Los blancos van sobre una ficha oscura, como en el juego.
-const UI_IMG = { trophy: "trophy", bolt: "power", rank: "rank", ban: "rank", down: "hard", up: "easy", mates: "mates", bot: "bot", tip: "tip2", hello: "help", luck: "luck", fire: "fire", heart: "health", sword: "damage", star: "super", target: "range", clock: "reload", speed: "speed", wrench: "gadget", hyper: "hyper2", supercharge: "supercharge", record: "record" };
+const UI_IMG = { trophy: "trophy", bolt: "power", rank: "rank", ban: "rank", down: "hard", up: "easy", mates: "mates", bot: "bot", tip: "tip2", hello: "help", luck: "luck", fire: "fire", heart: "health", sword: "damage", star: "super", target: "range", clock: "reload", speed: "speed", wrench: "gadget", hyper: "hyper2", starpow: "star", supercharge: "supercharge", record: "record" };
 const UI_WHITE = new Set(["help", "easy", "fire", "health", "damage", "super", "range", "reload", "speed", "gadget", "supercharge"]);
 const ui = (k, size = 20) => {
   const f = UI_IMG[k];
