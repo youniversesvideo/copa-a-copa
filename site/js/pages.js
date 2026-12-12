@@ -11,9 +11,15 @@ const gearName = g => L() === "es" ? (GEAR_ES[String(g).toUpperCase()] || pretty
 // Brawlers con dos formas: la wiki pone sus ataques y súper en apartados distintos, así que se completan aquí
 const FORMS = {
   BONNIE: { attack: "Loose Tooth / Bomber Jacket", super: "Star Launcher / Clyde", es: { attack: "Diente de leche / As en la manga", super: "Mujer bala / Clyde" } },
-  KAZE: { attack: "Kaze's Delivery Service / Silent Shuriken", super: "Fan Storm / Fist of the Brawl Star", es: { attack: "Entregas a domicilio / Shuriken silencioso", super: "Tormenta de abanicos / El puño de la Estrella de Brawl" } }
+  KAZE: { attack: "Kaze's Delivery Service / Silent Shuriken", super: "Fan Storm / Fist of the Brawl Star", es: { attack: "Entregas a domicilio / Shuriken silencioso", super: "Tormenta de abanicos / El puño de la Estrella de Brawl" } },
+  CHESTER: { super: "Jack in the Box: Candy Popper → Jawbreaker → Salmiakki → Pop Rocks → Strong Mint", es: { super: "Caja Sorpresa: Caramelo Explosivo → Rompedientes → Regaliz → Picapica → Caramelo de Menta" } },
+  MEG: { attack: "Target Acquired / Crowd Control (mecha)", super: "Mecha Machina / Feel the Steel (mecha)", es: { attack: "Objetivo Localizado / Control de Multitudes (meca)", super: "Megamáquina / Golpe de Acero (meca)" } },
+  "R-T": { attack: "Tap Target / Eat Static (split)", super: "Hide And Seek / Radar Waves (split)", es: { attack: "Rifle de Marcas / Energía Estática (dividido)", super: "El escondite inglés / Ondas de Radar (dividido)" } },
+  KIT: { attack: "Claws / Yarn Balls (attached)", es: { attack: "Garras / Ovillos de lana (montado)" } },
+  MOE: { attack: "Shovel Slinger / Giga Drill Break (driller)", super: "Moe's Machine / Bail Out (driller)", es: { attack: "Lanzarocas / Gigaperforadora (Dora)", super: "Dora la excavadora / Extracción (Dora)" } },
+  "BUZZ LIGHTYEAR": { attack: "Set to Stun / Saber Slash / Galactic Blast", super: "Laser Frenzy / To the Rescue! / Flying with Style", es: { attack: "Rayo Abrasivo / Corte Estelar / Tiro Galáctico", super: "Tormenta Láser / ¡Al Rescate! / Volar con Estilo" } }
 };
-const withForms = (w, n) => { const f = FORMS[String(n || "").toUpperCase()]; if (!w || !f || w.attack) return w; return { ...w, attack: f.attack, super: f.super, es: { ...(w.es || {}), attack: f.es.attack, super: f.es.super } }; };
+const withForms = (w, n) => { const f = FORMS[String(n || "").toUpperCase()]; if (!w || !f) return w; return { ...w, attack: f.attack || w.attack, super: f.super || w.super, es: { ...(w.es || {}), attack: f.es.attack || w.es?.attack, super: f.es.super || w.es?.super } }; };
 const infoOf = id => (D.info || []).find(x => String(x.id) === String(id));
 const modeMeta = m => D.modes?.[String(m || "").toLowerCase()] || null;
 const MODE_ALIAS = { tagteam: 48000024, airhockey: 48000045, deathmatch5v5: 48000031 };

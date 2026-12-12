@@ -65,6 +65,9 @@
 </div>
 <script>
 (function () {
+  // Solo al abrir la app: si ya se ha visto en esta sesión (p. ej. al arrastrar para refrescar), no se muestra
+  var seen = false; try { seen = sessionStorage.getItem("mc:splash") === "1"; sessionStorage.setItem("mc:splash", "1"); } catch (e) {}
+  if (seen) { var sp0 = document.getElementById("splash"); if (sp0) sp0.remove(); window.hideSplash = function () {}; return; }
   var lang = ""; try { lang = (JSON.parse(localStorage.getItem("mc:settings") || "{}") || {}).lang || ""; } catch (e) {}
   var es = !/^en/.test((lang || navigator.language || "es").toLowerCase());
   var tips = es ? ["Contando copas…", "Buscando bots…", "Mirando el mapa de hoy…", "Calculando tus rachas…", "Preguntando a los pros…"]

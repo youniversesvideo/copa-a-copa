@@ -549,3 +549,8 @@ a.blink img{transition:transform .15s}a.blink:hover img{transform:scale(1.08)}
 .td span small{font-weight:700;font-size:10px;text-transform:capitalize}
 .td.off span{opacity:.5}
 b.pos{color:var(--g)}b.neg{color:var(--p)}
+.li-i>a,.li-i>img,.li-i>.br{flex:none}
+.li-i>div{min-width:0}
+.ev small.gl{display:block;line-height:1.45}
+.ev small.gl>span{white-space:nowrap}
+.ev .pill{flex:none}
