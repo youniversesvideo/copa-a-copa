@@ -393,7 +393,11 @@ function vMap() {
 function vHistorial2() {
   const days = Object.keys(hist.days || {}).sort();
   const intro = `<div class="box hintro"><p>${t("histIntro")}</p></div>`;
-  if (!days.length) return `<h2>${t("history")}</h2>${intro}<div class="empty">${t("histEmpty")}</div>`;
+  const es = L() === "es", gN = window.histN || 10;
+  const games = battles.length ? `<div class="box"><div class="row"><h3 style="margin:0">${es ? "Tus partidas" : "Your games"}</h3><span class="muted small">${es ? "Toca una para ver el detalle" : "Tap one for details"}</span></div>
+    <ul class="ev" style="margin-top:10px">${battles.slice(0, gN).map(gameRow).join("")}</ul>
+    <div class="morebar">${battles.length > gN ? `<button id="histMore">${t("seeMore", { n: Math.min(20, battles.length - gN) })}</button>` : ""}</div></div>` : "";
+  if (!days.length) return `<h2>${t("history")}</h2>${games}${intro}<div class="empty">${t("histEmpty")}</div>`;
   const tot = days.map(d => hist.days[d].total);
   const deltas = days.map((d, i) => i ? tot[i] - tot[i - 1] : null);
   const at = n => tot[Math.max(0, tot.length - 1 - n)];
@@ -405,8 +409,8 @@ function vHistorial2() {
   const ref = days[Math.max(0, days.length - 8)];
   const top = brawlers().map(b => ({ b, d: b.trophies - (hist.days[ref]?.b?.[b.id] ?? b.trophies) })).filter(x => x.d).sort((a, b) => b.d - a.d).slice(0, 8);
   const st = (v, l) => `<div class="st"><b class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v == null ? "—" : sign(v)}</b><span>${l}</span></div>`;
-  return `<h2>${t("history")}</h2>${intro}
-  <div class="stats">
+  return `<h2>${t("history")}</h2>${games}
+  <div class="stats" style="margin-top:20px">
     ${st(days.length > 1 ? last - at(1) : null, t("hToday"))}${st(days.length > 1 ? last - at(7) : null, t("h7"))}${st(days.length > 1 ? last - at(30) : null, t("h30"))}
     <div class="st"><b>${bestI > 0 ? sign(deltas[bestI]) : "—"}</b><span>${bestI > 0 ? t("hBest", { d: dayLbl(days[bestI]) }) : t("hBestNone")}</span></div>
   </div>

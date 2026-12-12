@@ -76,6 +76,7 @@ const clubOfLink = (p, inner) => p.clubTag ? `<a class="blink" href="#club-${esc
 // ───────── vista: página de un pro (#pro-TAG) ─────────
 let selPro = null;
 let selGuide = null;
+let selGame = null;
 function vPro() {
   const id = selPro, tag = "#" + id;
   const f = got("pro:" + id, null, null, async () => { try { return await getJSON("data/pros/" + id + ".json"); } catch { if (!API()) return null; const L2 = await fetchLive(id); return { tag, name: L2.P.name, trophies: L2.P.trophies, club: L2.P.club?.name || null, clubTag: L2.P.club?.tag || null, battles: L2.battles, profile: { icon: L2.P.icon, top: [...(L2.P.brawlers || [])].sort((a, b) => b.trophies - a.trophies).slice(0, 12).map(b => ({ id: b.id, name: b.name, trophies: b.trophies, power: b.power })) }, live: true }; } });

@@ -5,11 +5,11 @@ const GROUPS = { mapas: ["mapas", "mapasall"], mapasall: ["mapas", "mapasall"], 
 const subnav = v => GROUPS[v] ? `<nav class="subnav">${GROUPS[v].map(k => `<a href="#${k}" aria-current="${k === v ? "page" : "false"}">${t("sub." + k)}</a>`).join("")}</nav>` : "";
 
 // ───────── render y navegación ─────────
-const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal, pro: vPro, mapasall: vMapasAll };
+const VIEWS = { hoy: vHoy, perfil: vPerfil, metas: vMetas, brawlers: vBrawlers, analisis: vAnalisis, club: vClub, coleccion: vColeccion, pros: vPros, meta: vMeta, guias: vGuias, historial: vHistorial2, ajustes: vAjustes, mapas: vMapas, brawler: vBrawler, map: vMap, legal: vLegal, pro: vPro, mapasall: vMapasAll, partida: vPartida };
 const TABS = ["hoy", "perfil", "metas", "brawlers", "analisis", "meta", "mapas", "club", "pros"];
-const PARENT = { historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas", mapasall: "mapas", pro: "pros" };
+const PARENT = { partida: "perfil", historial: "perfil", coleccion: "brawlers", guias: "meta", brawler: "brawlers", map: "mapas", mapasall: "mapas", pro: "pros" };
 const BNAV = ["hoy", "metas", "brawlers", "analisis"];
-function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); selClubOf = null; return "club"; } const co = v.match(/^clubof-([0-9A-Z]+)$/i); if (co) { selClubOf = co[1].toUpperCase(); selClub = null; return "club"; } const gm = v.match(/^guia-([a-z0-9-]+)$/); if (gm) { selGuide = gm[1]; return "guias"; } const pm = v.match(/^pro-([0-9A-Z]+)$/i); if (pm) { selPro = pm[1].toUpperCase(); return "pro"; } if (v === "club") { selClub = null; selClubOf = null; } return VIEWS[v] ? v : "hoy"; }
+function route() { const v = (location.hash || "#hoy").slice(1); const m = v.match(/^brawler-(\d+)$/); if (m) { selBr = m[1]; return "brawler"; } const mp = v.match(/^map-(\d+)$/); if (mp) { selMap = mp[1]; return "map"; } const cm = v.match(/^club-([0-9A-Z]+)$/i); if (cm) { selClub = cm[1].toUpperCase(); selClubOf = null; return "club"; } const co = v.match(/^clubof-([0-9A-Z]+)$/i); if (co) { selClubOf = co[1].toUpperCase(); selClub = null; return "club"; } const bm = v.match(/^partida-(.+)$/); if (bm) { selGame = decodeURIComponent(bm[1]); return "partida"; } const gm = v.match(/^guia-([a-z0-9-]+)$/); if (gm) { selGuide = gm[1]; return "guias"; } const pm = v.match(/^pro-([0-9A-Z]+)$/i); if (pm) { selPro = pm[1].toUpperCase(); return "pro"; } if (v === "club") { selClub = null; selClubOf = null; } return VIEWS[v] ? v : "hoy"; }
 function paintChrome() {
   document.documentElement.lang = L();
   $("brandName").textContent = t("appName"); document.title = t("appName");
@@ -56,6 +56,7 @@ window.addEventListener("hashchange", () => { $("moreSheet").hidden = true; rend
 
 // ───────── acciones ─────────
 document.addEventListener("click", e => {
+  { const g = e.target.closest?.("[data-go]"); if (g && !e.target.closest("a,button,input,select")) { location.hash = g.dataset.go; return; } }
   if (e.target.closest("#who")) { e.preventDefault(); $("findbar").hidden = true; if (location.hash !== "#perfil") location.hash = "#perfil"; else window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const home = e.target.closest("#home, #brandName");
   if (home) { e.preventDefault(); $("findbar").hidden = true; if (location.hash !== "#hoy") location.hash = "#hoy"; else window.scrollTo({ top: 0, behavior: "smooth" }); return; }
@@ -102,6 +103,7 @@ document.addEventListener("click", e => {
     followReq(on ? "POST" : "DELETE").then(() => { settings.follow = on ? cur() : null; settings.followNo = false; saveSettings(); toast("✓ " + t(on ? "followDone" : "followRemoved"), "ok"); render(); }, () => { b.disabled = false; toast(t("followErr"), "bad"); });
     return;
   }
+  if (b.id === "histMore") { window.histN = (window.histN || 10) + 20; render(); return; }
   if (b.id === "collMore") { settings.collMore = !settings.collMore; saveSettings(); render(); return; }
   if (b.dataset.duelall !== undefined) { window.duelAll = !window.duelAll; render(); return; }
   if (b.id === "followLater") { settings.followNo = true; saveSettings(); render(); return; }
@@ -203,6 +205,10 @@ function lobbyOf(b, me) {
   const out = { pw: pb(mine || {})?.power ?? null, lo: [avg(opp, "trophies"), avg(opp, "power"), opp.length], la: mates.length ? [avg(mates, "trophies"), avg(mates, "power")] : null };
   if (bots || botsMates) out.bot = [bots, botsMates];
   if (bt.teams && bt.teams.length === 2) { out.op = opp.map(row).filter(Boolean); out.mt = mates.map(row).filter(Boolean); }
+  const list = bt.teams ? bt.teams.flatMap((t, i) => t.map(p => [p, i])) : (bt.players || []).map((p, i) => [p, i]);
+  if (list.length) out.pl = list.map(([p, i]) => { const x = pb(p); return [String(p.tag || "").replace("#", ""), String(p.name || "").slice(0, 24), x?.name || null, x?.trophies ?? null, x?.power ?? null, i, isBotP(p) ? 1 : 0]; });
+  if (bt.starPlayer?.tag) out.sp = String(bt.starPlayer.tag).replace("#", "");
+  if (bt.duration) out.du = bt.duration;
   return out;
 }
 function slimApiBattle(b, tag) {

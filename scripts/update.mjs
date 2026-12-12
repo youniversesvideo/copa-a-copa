@@ -55,6 +55,11 @@ function lobbyOf(b, me) {
   const out = { pw: pb(mine || {})?.power ?? null, lo: [avg(opp, "trophies"), avg(opp, "power"), opp.length], la: mates.length ? [avg(mates, "trophies"), avg(mates, "power")] : null };
   if (bots || botsMates) out.bot = [bots, botsMates];
   if (bt.teams && bt.teams.length === 2) { out.op = opp.map(row).filter(Boolean); out.mt = mates.map(row).filter(Boolean); }
+  // Detalle de la partida: [tag, nombre, brawler, copas o rango, nivel, equipo/puesto, bot]
+  const list = bt.teams ? bt.teams.flatMap((t, i) => t.map(p => [p, i])) : (bt.players || []).map((p, i) => [p, i]);
+  if (list.length) out.pl = list.map(([p, i]) => { const x = pb(p); return [String(p.tag || "").replace("#", ""), String(p.name || "").slice(0, 24), x?.name || null, x?.trophies ?? null, x?.power ?? null, i, isBotP(p) ? 1 : 0]; });
+  if (bt.starPlayer?.tag) out.sp = String(bt.starPlayer.tag).replace("#", "");
+  if (bt.duration) out.du = bt.duration;
   return out;
 }
 function slimBattle(b, tag) {

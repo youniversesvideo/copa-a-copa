@@ -31,7 +31,8 @@ function vHoy() {
   ${play}
   <div class="cols">
     <div>
-      <div class="box"><div class="row"><h3 style="margin:0">${t("events")}</h3><span class="muted small">${t("evUnplayed", { n: unplayed, t: evs.length })}</span></div>
+      ${retosBox(wins, tc, evs, tb)}
+      <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("events")}</h3><span class="muted small">${t("evUnplayed", { n: unplayed, t: evs.length })}</span></div>
         ${evs.length ? `<ul class="evl">${evs.slice(0, evN).map(e => `<li><a class="evrow" href="#map-${esc(e.ev.id)}" style="--mc:${esc(modeMeta(e.ev.mode)?.color || "#ffc21a")}">
           <span class="evthumb">${mapImg(e.ev.id)}</span>
           <span class="evtxt"><b class="bn">${modeIcon(e.ev.mode, 22)}<span>${esc(mapNm(e.ev.map || ""))}</span></b><small class="muted">${esc(modeName(e.ev.mode))}${mapsInfo[e.ev.id]?.env ? " · " + esc(envName(mapsInfo[e.ev.id].env)) : ""} · ${esc(timeLeft(e))}</small></span>
@@ -39,7 +40,7 @@ function vHoy() {
       </div>
     </div>
     <div class="box"><h3>${t("lastGames")}</h3>
-      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => `<li><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small class="gl">${[b.br ? `<span>${brLink(b.br, esc(pretty(b.br.name)))}</span>` : "", `<span>${whenTxt(parseBT(b.t))}</span>`, b.ev?.map ? `<span>${b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))}</span>` : ""].filter(Boolean).join(" · ")}</small>${(() => { const x = [b.rank != null ? `<span>${t("place")} ${b.rank}</span>` : "", b.lo && b.lo[0] != null && b.type === "ranked" ? `<span>${t("lobbyVs", { t: fmt(Math.round(b.lo[0])), p: b.lo[1] ?? "—" })}</span>` : b.lo && b.type === "soloRanked" && b.lo[0] <= 22 ? `<span>${esc(rankName(b.lo[0]))}</span>` : "", b.bot?.[0] ? `<span class="botc" title="${esc(t("botsT"))}">${ui("bot", 14)} ${b.bot[0]}</span>` : ""].filter(Boolean); return x.length ? `<small class="gl">${x.join(" · ")}</small>` : ""; })()}</div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span></li>`).join("")}</ul>
+      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => gameRow(b)).join("")}</ul>
       <div class="morebar">${battles.length > lastN ? `<button id="lastMore">${t("seeMore", { n: Math.min(10, battles.length - lastN) })}</button>` : ""}${lastN > 8 ? `<button id="lastLess">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("noGames")}</p>`}
     </div>
   </div>`;
@@ -740,6 +741,69 @@ function dayBarsHtml(dl) {
         <div class="tdn" style="height:${hN}px">${x.v < 0 ? `<i class="neg" style="height:${Math.max(4, -x.v / mxN * (hN - 18))}px"></i><b class="neg">${sign(x.v)}</b>` : ""}</div>
         <span>${x.d.getDate()}<small>${dShort(x.d)}</small></span></div>`).join("")}</div>
       ${played.length < 3 ? `<p class="muted small" style="margin:8px 0 0">${L() === "es" ? "Con más días jugados verás aquí tu tendencia." : "Play more days to see your trend here."}</p>` : ""}`;
+}
+
+const gameRow = b => `<li class="gamerow" data-go="#partida-${encodeURIComponent(b.t)}"><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 34)) : ""}<div><b>${b.ev?.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(modeName(modeOf(b)))}</a>` : esc(modeName(modeOf(b)))}</b><small class="gl">${[b.br ? `<span>${brLink(b.br, esc(pretty(b.br.name)))}</span>` : "", `<span>${whenTxt(parseBT(b.t))}</span>`, b.ev?.map ? `<span>${b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))}</span>` : ""].filter(Boolean).join(" · ")}</small>${(() => { const x = [b.rank != null ? `<span>${t("place")} ${b.rank}</span>` : "", b.lo && b.lo[0] != null && b.type === "ranked" ? `<span>${t("lobbyVs", { t: fmt(Math.round(b.lo[0])), p: b.lo[1] ?? "—" })}</span>` : b.lo && b.type === "soloRanked" && b.lo[0] <= 22 ? `<span>${esc(rankName(b.lo[0]))}</span>` : "", b.bot?.[0] ? `<span class="botc" title="${esc(t("botsT"))}">${ui("bot", 14)} ${b.bot[0]}</span>` : ""].filter(Boolean); return x.length ? `<small class="gl">${x.join(" · ")}</small>` : ""; })()}</div></div><span class="pill ${isWin(b) ? "si" : "no"}">${b.tc != null ? sign(b.tc) : isWin(b) ? t("win") : t("loss")}</span><span class="gchev" aria-hidden="true">›</span></li>`;
+
+// ───────── vista: detalle de una partida ─────────
+const W_SHOT = S => { const n = v => { const m = String(v || "").split(" · ")[0].replace(/,/g, "").match(/[0-9]+(\.[0-9]+)?/); return m ? parseFloat(m[0]) : null; }; const a = n(S?.Attack); if (!a || /per second|por segundo/i.test(S?.AttackLabel || "")) return null; return { d: a * (n(S.AttackBullets) || 1), h: n(S.Health) }; };
+function duelOf(a, b) { const W = got("wiki", "data/wiki.json", { b: {} }) || { b: {} }; const A = W_SHOT(W.b?.[UP(a)]?.stats), B = W_SHOT(W.b?.[UP(b)]?.stats); if (!A?.d || !A?.h || !B?.d || !B?.h) return null; return { k: Math.ceil(B.h / A.d), d: Math.ceil(A.h / B.d) }; }
+function vPartida() {
+  const es = L() === "es", back = `<a class="back" href="#historial">‹ ${t("history")}</a>`;
+  const b = battles.find(x => x.t === selGame);
+  if (!b) return back + `<div class="empty">${es ? "No encuentro esa partida (se guardan los últimos 60 días)." : "Game not found (the last 60 days are kept)."}</div>`;
+  MU();
+  const me = String(cur() || "").replace("#", ""), win = isWin(b), myBr = b.br?.name;
+  const typ = b.type === "soloRanked" ? (es ? "Clasificatoria" : "Ranked") : b.type === "ranked" ? (es ? "Copas" : "Trophies") : b.type === "friendly" ? (es ? "Amistosa" : "Friendly") : (b.type || "");
+  const dur = b.du ? `${Math.floor(b.du / 60)}:${String(b.du % 60).padStart(2, "0")}` : null;
+  const ranked = b.type === "soloRanked";
+  const chip = (txt, cls = "") => `<span class="pchip ${cls}">${txt}</span>`;
+  const prow = p => { const [tag, name, br, tr, pw, , bot] = p; const isMe = tag === me, star = b.sp && b.sp === tag;
+    return `<li class="${isMe ? "me" : ""}">${br ? brLink({ name: br }, brImg({ name: br }, 36)) : `<span class="abph"></span>`}<div><b>${bot ? esc(name || "Bot") : `<a class="blink" href="#pro-${esc(tag)}">${esc(name || tag)}</a>`}</b><small>${br ? brLink({ name: br }, esc(pretty(br))) : ""}</small></div>
+    <div class="pchips">${isMe ? chip(es ? "Tú" : "You", "me") : ""}${star ? chip("★ " + (es ? "Estrella" : "Star"), "star") : ""}${bot ? chip("Bot", "bot") : ""}${pw != null ? chip((es ? "nv. " : "lvl ") + pw) : ""}${tr != null ? chip(ranked && tr <= 22 ? esc(rankName(tr)) : fmt(tr) + " 🏆") : ""}</div></li>`; };
+  const avgOf = l => { const v = l.filter(p => !p[6]); const a = k => { const x = v.map(p => p[k]).filter(n => typeof n === "number"); return x.length ? Math.round(x.reduce((s, n) => s + n, 0) / x.length * 10) / 10 : null; }; return { tr: a(3), pw: a(4) }; };
+  let teams = "";
+  if (b.pl?.length) {
+    const solo = String(b.ts || "").startsWith("solo");
+    if (solo) teams = `<div class="box" style="margin-top:16px"><h3>${es ? "Clasificación" : "Standings"}</h3><ol class="plist">${b.pl.map(prow).join("")}</ol></div>`;
+    else { const groups = [...new Set(b.pl.map(p => p[5]))].map(i => b.pl.filter(p => p[5] === i)); const mine = groups.findIndex(g => g.some(p => p[0] === me));
+      const ordered = mine > 0 ? [groups[mine], ...groups.filter((_, i) => i !== mine)] : groups;
+      teams = `<div class="cols" style="margin-top:16px">${ordered.map((g, i) => { const av = avgOf(g); return `<div class="box"><h3>${groups.length === 2 ? (i === 0 ? (es ? "Tu equipo" : "Your team") : (es ? "Rivales" : "Opponents")) : (es ? `Equipo ${i + 1}` : `Team ${i + 1}`)}</h3><p class="muted small" style="margin-top:-4px">${av.tr != null ? (ranked ? (es ? "Rango medio " : "Avg rank ") + esc(rankName(Math.round(av.tr))) : fmt(Math.round(av.tr)) + (es ? " copas de media" : " avg trophies")) : ""}${av.pw != null ? ` · ${es ? "nivel medio" : "avg level"} ${av.pw}` : ""}</p><ul class="plist">${g.map(prow).join("")}</ul></div>`; }).join("")}</div>`; }
+  } else if (b.op || b.mt) {
+    const r = (x, who) => `<li>${brImg({ name: x[0] }, 36)}<div><b>${brLink({ name: x[0] }, esc(pretty(x[0])))}</b><small>${who}</small></div><div class="pchips">${x[2] != null ? chip((es ? "nv. " : "lvl ") + x[2]) : ""}${x[1] != null ? chip(fmt(x[1]) + " 🏆") : ""}</div></li>`;
+    teams = `<div class="cols" style="margin-top:16px"><div class="box"><h3>${es ? "Tu equipo" : "Your team"}</h3><ul class="plist">${(b.mt || []).map(x => r(x, es ? "compañero" : "teammate")).join("")}</ul></div><div class="box"><h3>${es ? "Rivales" : "Opponents"}</h3><ul class="plist">${(b.op || []).map(x => r(x, es ? "rival" : "opponent")).join("")}</ul></div></div>
+    <p class="muted small">${es ? "Esta partida es anterior al detalle completo: solo se guardaron los brawlers de cada equipo." : "This game predates full details: only each team's brawlers were saved."}</p>`;
+  }
+  // Duelos y datos contra cada rival (partidas de dos equipos)
+  const opps = b.pl?.length && !String(b.ts || "").startsWith("solo") ? (() => { const myT = b.pl.find(p => p[0] === me)?.[5]; return b.pl.filter(p => p[5] !== myT && !p[6] && p[2]).map(p => p[2]); })() : (b.op || []).map(x => x[0]);
+  const vs = myBr && opps.length ? `<div class="box" style="margin-top:16px"><h3>${es ? `Tu ${esc(pretty(myBr))} contra cada rival` : `Your ${esc(pretty(myBr))} vs each opponent`}</h3>
+    <table class="tbl"><thead><tr><th>${es ? "Rival" : "Opponent"}</th><th class="n">${es ? "Duelo" : "Duel"}</th><th class="n">${es ? "Comunidad" : "Community"}</th><th class="n">${es ? "Tú" : "You"}</th></tr></thead><tbody>${[...new Set(opps)].map(o => {
+      const du = duelOf(myBr, o), mu = muWr(myBr, o, b.type === "soloRanked" ? "ranked" : "trophy"), rec = battles.filter(x => x.br?.name === myBr && ((x.op || []).some(y => y[0] === o) || (x.pl || []).some(y => y[2] === o && y[5] !== (x.pl.find(z => z[0] === me)?.[5])))), w = rec.filter(isWin).length;
+      return `<tr><td>${brLink({ name: o }, `<span class="cell-i">${brImg({ name: o }, 26)}${esc(pretty(o))}</span>`)}</td><td class="n">${du ? `<b class="${du.k < du.d ? "pos" : du.k > du.d ? "neg" : ""}">${du.k}·${du.d}</b>` : "—"}</td><td class="n">${mu && mu.n >= 30 ? `<b class="${mu.wr >= 52 ? "pos" : mu.wr <= 48 ? "neg" : ""}">${mu.wr} %</b>` : "—"}</td><td class="n">${rec.length ? `${w}–${rec.length - w}` : "—"}</td></tr>`; }).join("")}</tbody></table>
+    <p class="muted small" style="margin:8px 0 0">${es ? "<b>Duelo</b>: ataques tuyos · ataques suyos para derrotaros a igual nivel. <b>Comunidad</b>: % de victorias de tu brawler contra el suyo en miles de partidas. <b>Tú</b>: tus victorias–derrotas con este brawler contra él." : "<b>Duel</b>: your attacks · theirs to defeat each other at equal level. <b>Community</b>: your brawler's win rate against theirs. <b>You</b>: your wins–losses with this brawler against it."}</p></div>` : "";
+  return back + `<div class="box gdhead">
+    <div class="row"><div class="li-i">${b.br ? brLink(b.br, brImg(b.br, 52)) : ""}<div><h2 style="margin:0">${esc(modeName(modeOf(b)))}</h2><small class="muted">${b.ev?.map ? (b.ev.id ? `<a class="blink" href="#map-${esc(b.ev.id)}">${esc(mapNm(b.ev.map))}</a>` : esc(mapNm(b.ev.map))) + " · " : ""}${esc(typ)}</small></div></div>
+    <span class="pill ${win ? "si" : "no"}">${b.tc != null ? sign(b.tc) : win ? t("win") : t("loss")}</span></div>
+    <div class="pchips" style="margin-top:10px">${chip(whenTxt(parseBT(b.t)))}${b.br ? chip(esc(pretty(b.br.name)) + (b.pw ? ` · ${es ? "nv." : "lvl"} ${b.pw}` : "")) : ""}${b.rank != null ? chip((es ? "Puesto " : "Place ") + b.rank) : ""}${dur ? chip("⏱ " + dur) : ""}${b.sp && b.sp === me ? chip("★ " + (es ? "Jugador estrella" : "Star player"), "star") : ""}${b.bot?.[0] ? chip(`${b.bot[0]} ${es ? "bots rivales" : "bot opponents"}`, "bot") : ""}</div>
+  </div>${teams}${vs}
+  <p class="muted small" style="margin-top:14px">${es ? "La API oficial no da daño, eliminaciones ni otras estadísticas de dentro de la partida." : "The official API doesn't provide damage, kills or other in-match stats."}</p>`;
+}
+
+
+// Retos del día: se generan solos con tus datos y se marcan solos al jugar (sustituyen a las tareas a mano)
+function retosBox(wins, tc, evs, tb) {
+  const es = L() === "es", list = [];
+  const goalW = wins >= 5 ? 8 : 5; list.push({ t: es ? `Gana ${goalW} partidas` : `Win ${goalW} games`, v: wins, g: goalW });
+  const goalT = tc >= 100 ? 200 : 100; list.push({ t: es ? `Suma +${goalT} copas` : `Gain +${goalT} trophies`, v: Math.max(0, tc), g: goalT });
+  if (evs.length) { const g = Math.min(5, evs.length); list.push({ t: es ? `Juega ${g} eventos distintos` : `Play ${g} different events`, v: Math.min(g, evs.filter(e => e.done).length), g }); }
+  const MS = [500, 750, 1000, 1250, 1500, 2000];
+  const near = brawlers().map(b => { const m = MS.find(x => x > b.trophies); return m ? { b, m, left: m - b.trophies } : null; }).filter(x => x && x.left <= 60).sort((a, b) => a.left - b.left)[0];
+  if (near) { const start = near.m - 60; list.push({ t: es ? `Lleva a ${near.b.nice} a ${fmt(near.m)} copas (te faltan ${near.left})` : `Get ${near.b.nice} to ${fmt(near.m)} trophies (${near.left} to go)`, v: Math.max(0, near.b.trophies - start), g: 60, br: near.b }); }
+  const today = new Set(tb.map(b => b.br?.name).filter(Boolean)); list.push({ t: es ? "Juega con 3 brawlers distintos" : "Play 3 different brawlers", v: Math.min(3, today.size), g: 3 });
+  const done = list.filter(x => x.v >= x.g).length;
+  return `<div class="box retos"><div class="row"><h3 style="margin:0">${es ? "Retos de hoy" : "Today's challenges"}</h3><span class="muted small">${done}/${list.length}</span></div>
+    <ul>${list.map(x => { const ok = x.v >= x.g, p = Math.min(100, Math.round(x.v / x.g * 100)); return `<li class="${ok ? "ok" : ""}"><span class="rck">${ok ? "✓" : ""}</span><div><b>${x.br ? brLink(x.br, esc(x.t)) : esc(x.t)}</b><div class="bar"><i style="width:${p}%"></i></div></div><small>${ok ? (es ? "¡Hecho!" : "Done!") : `${fmt(Math.min(x.v, x.g))}/${fmt(x.g)}`}</small></li>`; }).join("")}</ul>
+    <p class="muted small" style="margin:8px 0 0">${es ? "Se marcan solos al jugar y cambian cada día." : "They tick themselves as you play and change every day."}</p></div>`;
 }
 
 // ───────── vista: guías ─────────
