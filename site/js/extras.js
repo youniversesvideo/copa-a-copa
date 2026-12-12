@@ -158,7 +158,15 @@ setTimeout(checkVersion, 20e3);
 
 
 // cabecera compacta al bajar (móvil)
-{ let mini = false; const onSc = () => { const m = window.scrollY > 60; if (m !== mini) { mini = m; document.querySelector(".top")?.classList.toggle("mini", m); } }; window.addEventListener("scroll", onSc, { passive: true }); }
+// Cabecera fija: el hueco que deja arriba se mide con la cabecera grande, así que al compactarla nada se mueve
+// (antes, al encogerse, el contenido subía, la página volvía a cruzar el límite y la cabecera daba saltos).
+{
+  const top = document.querySelector(".top"); let mini = false;
+  const setH = () => { if (top && !mini) document.documentElement.style.setProperty("--toph", top.offsetHeight + "px"); };
+  if (top && "ResizeObserver" in window) new ResizeObserver(setH).observe(top); setH();
+  const onSc = () => { const y = window.scrollY, m = mini ? y > 24 : y > 96; if (m !== mini) { if (m) setH(); mini = m; top?.classList.toggle("mini", m); } };
+  window.addEventListener("scroll", onSc, { passive: true });
+}
 
 
 // ───────── estado de las fuentes ─────────

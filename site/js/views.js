@@ -734,8 +734,9 @@ function vGuias() {
   const g = window.CONTENT?.guides?.[L()] || window.CONTENT?.guides?.es || [];
   const open = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]);
   return `<h2>${t("tabs.guias")}</h2><p class="sub">${t("guidesIntro")}</p>
-  <div class="guides">${g.map(x => { const o = open.has(x.id); return `<section class="box guide${o ? " open" : ""}" id="guide-${esc(x.id)}"><button class="gsum" data-gtoggle="${esc(x.id)}" aria-expanded="${o}" aria-controls="gb-${esc(x.id)}">${x.icon || ""}<span>${esc(x.title)}</span><span class="gpm" aria-hidden="true">${o ? "−" : "+"}</span></button>${o ? `<div class="gbody" id="gb-${esc(x.id)}">${x.body}</div>` : ""}</section>`; }).join("")}</div>`;
+  <div class="guides">${g.map(x => guideSec(x, open.has(x.id))).join("")}</div>`;
 }
+const guideSec = (x, o) => `<section class="box guide${o ? " open" : ""}" id="guide-${esc(x.id)}"><button class="gsum" data-gtoggle="${esc(x.id)}" aria-expanded="${o}" aria-controls="gb-${esc(x.id)}">${x.icon || ""}<span>${esc(x.title)}</span><span class="gpm" aria-hidden="true">${o ? "−" : "+"}</span></button>${o ? `<div class="gbody" id="gb-${esc(x.id)}">${x.body}</div>` : ""}</section>`;
 
 // ───────── vista: historial ─────────
 function vHistorial() {

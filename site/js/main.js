@@ -72,7 +72,11 @@ document.addEventListener("click", e => {
   if (b.id === "lastMore") { lastN += 10; render(); return; }
   if (d.patchn) { settings.patchN = +d.patchn; saveSettings(); render(); return; }
   if (b.id === "noBots") { settings.noBots = !settings.noBots; saveSettings(); render(); return; }
-  if (d.gtoggle) { const g = window.CONTENT?.guides?.[L()] || []; const o = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]); o.has(d.gtoggle) ? o.delete(d.gtoggle) : o.add(d.gtoggle); settings.guidesOpen = [...o]; saveSettings(); const y = b.getBoundingClientRect().top; render(); const nb = document.querySelector(`[data-gtoggle="${CSS.escape(d.gtoggle)}"]`); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - y); nb.focus({ preventScroll: true }); } return; }
+  if (d.gtoggle) { const g = window.CONTENT?.guides?.[L()] || []; const o = new Set(Array.isArray(settings.guidesOpen) ? settings.guidesOpen : [settings.guide || g[0]?.id]); o.has(d.gtoggle) ? o.delete(d.gtoggle) : o.add(d.gtoggle); settings.guidesOpen = [...o]; saveSettings(); const y = b.getBoundingClientRect().top;
+    // Solo se redibuja la guía pulsada, no toda la página (menos trabajo para el móvil)
+    const sec = b.closest("section.guide"), x = g.find(z => z.id === d.gtoggle);
+    if (sec && x) sec.outerHTML = guideSec(x, o.has(d.gtoggle)); else render();
+    const nb = document.querySelector(`[data-gtoggle="${CSS.escape(d.gtoggle)}"]`); if (nb) { window.scrollBy(0, nb.getBoundingClientRect().top - y); nb.focus({ preventScroll: true }); } return; }
   if (b.id === "howBtn" || b.id === "howBtn2") { howTo(); return; }
   if (d.ptype) { setPtype(d.ptype); return; }
   if (d.tsrc) { settings.tierSrc = d.tsrc; saveSettings(); render(); return; }
