@@ -765,8 +765,11 @@ function vPartida() {
   let teams = "";
   if (b.pl?.length) {
     const solo = String(b.ts || "").startsWith("solo");
-    if (solo) teams = `<div class="box" style="margin-top:16px"><h3>${es ? "Clasificación" : "Standings"}</h3><ol class="plist">${b.pl.map(prow).join("")}</ol></div>`;
-    else { const groups = [...new Set(b.pl.map(p => p[5]))].map(i => b.pl.filter(p => p[5] === i)); const mine = groups.findIndex(g => g.some(p => p[0] === me));
+    const groups = [...new Set(b.pl.map(p => p[5]))].map(i => b.pl.filter(p => p[5] === i));
+    const sd = /showdown/i.test(modeOf(b) || b.mode || "");
+    if (solo || groups.every(g => g.length === 1)) teams = `<div class="box" style="margin-top:16px"><h3>${es ? "Clasificación" : "Standings"}</h3><ol class="plist">${b.pl.map(prow).join("")}</ol></div>`;
+    else if (sd || groups.length > 2) teams = `<div class="box" style="margin-top:16px"><h3>${es ? "Clasificación" : "Standings"}</h3>${groups.map((g, i) => `<p class="muted small" style="margin:12px 0 0"><b>${es ? "Puesto" : "Place"} ${i + 1}</b>${g.some(p => p[0] === me) ? (es ? " · tu equipo" : " · your team") : ""}</p><ul class="plist">${g.map(prow).join("")}</ul>`).join("")}</div>`;
+    else { const mine = groups.findIndex(g => g.some(p => p[0] === me));
       const ordered = mine > 0 ? [groups[mine], ...groups.filter((_, i) => i !== mine)] : groups;
       teams = `<div class="cols" style="margin-top:16px">${ordered.map((g, i) => { const av = avgOf(g); return `<div class="box"><h3>${groups.length === 2 ? (i === 0 ? (es ? "Tu equipo" : "Your team") : (es ? "Rivales" : "Opponents")) : (es ? `Equipo ${i + 1}` : `Team ${i + 1}`)}</h3><p class="muted small" style="margin-top:-4px">${av.tr != null ? (ranked ? (es ? "Rango medio " : "Avg rank ") + esc(rankName(Math.round(av.tr))) : fmt(Math.round(av.tr)) + (es ? " copas de media" : " avg trophies")) : ""}${av.pw != null ? ` · ${es ? "nivel medio" : "avg level"} ${av.pw}` : ""}</p><ul class="plist">${g.map(prow).join("")}</ul></div>`; }).join("")}</div>`; }
   } else if (b.op || b.mt) {
