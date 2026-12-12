@@ -733,18 +733,15 @@ function vMeta() {
 // Lista de tarjetas: cada guía se abre en su propia página (#guia-ID). Sin paneles que se desplieguen:
 // algunos Android pintaban mal la página al crecer y encoger los desplegables.
 const guideList = () => window.CONTENT?.guides?.[L()] || window.CONTENT?.guides?.es || [];
-const guideDesc = x => { const txt = String(x.body || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); const first = txt.split(/(?<=[.!?])\s/)[0] || txt; return first.length > 110 ? first.slice(0, 107).replace(/\s\S*$/, "").replace(/[\s,;:(]+$/, "") + "…" : first; };
 function vGuias() {
-  const g = guideList();
-  return `<h2>${t("tabs.guias")}</h2><p class="sub">${L() === "es" ? "Consejos para subir copas y entender el juego." : "Tips to climb trophies and understand the game."}</p>
-  <div class="gcards">${g.map(x => `<a class="box gcard" href="#guia-${esc(x.id)}">${x.icon || ""}<span class="gct"><b>${esc(x.title)}</b><small>${esc(guideDesc(x))}</small></span><span class="garr" aria-hidden="true">›</span></a>`).join("")}</div>`;
-}
-function vGuia() {
-  const g = guideList(), i = g.findIndex(x => x.id === selGuide), x = g[i];
-  if (!x) return vGuias();
-  const prev = g[i - 1], next = g[i + 1];
+  // "Guías y consejos" abre directamente una guía completa; arriba, botones de texto para saltar a las demás
+  const g = guideList(); if (!g.length) return `<h2>${t("tabs.guias")}</h2>`;
+  const id = g.some(x => x.id === selGuide) ? selGuide : g.some(x => x.id === settings.lastGuide) ? settings.lastGuide : g[0].id;
+  if (settings.lastGuide !== id) { settings.lastGuide = id; saveSettings(); }
+  const i = g.findIndex(x => x.id === id), x = g[i], prev = g[i - 1], next = g[i + 1];
   const nav = (y, lbl) => y ? `<a class="box gnav" href="#guia-${esc(y.id)}"><small class="muted">${lbl}</small><b>${esc(y.title)}</b></a>` : "<span></span>";
-  return `<p class="back"><a href="#guias">‹ ${t("tabs.guias")}</a></p>
+  return `<h2>${t("tabs.guias")}</h2>
+  <nav class="gchips" aria-label="${t("tabs.guias")}">${g.map(y => `<a class="chip" href="#guia-${esc(y.id)}" aria-current="${y.id === id ? "page" : "false"}">${esc(y.title)}</a>`).join("")}</nav>
   <article class="box guidepg"><div class="gph">${x.icon || ""}<h2>${esc(x.title)}</h2></div><div class="gbody">${x.body}</div></article>
   <div class="gnavs">${nav(prev, L() === "es" ? "Anterior" : "Previous")}${nav(next, L() === "es" ? "Siguiente" : "Next")}</div>`;
 }

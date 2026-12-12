@@ -523,3 +523,6 @@ a.blink img{transition:transform .15s}a.blink:hover img{transform:scale(1.08)}
 .gnav:last-child{text-align:right}
 @media(max-width:600px){.guidepg .gph h2{font-size:22px}.gcard .gct b{font-size:18px}}
 .brand>a#home{flex:none;display:block;line-height:0}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.gchips .chip{text-decoration:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--track);color:var(--ink);font-weight:800;font-size:14px}
+.gchips .chip[aria-current="page"]{background:var(--y);color:#141b3a}
