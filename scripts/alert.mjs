@@ -9,7 +9,7 @@ const bad = Object.entries(st).filter(([k, v]) => NAMES[k] && v.err && (!v.ok ||
 const open = await (await fetch(`https://api.github.com/repos/${repo}/issues?state=open&labels=alerta`, { headers: H })).json();
 const cur = Array.isArray(open) ? open[0] : null;
 if (bad.length && !cur) {
-  const body = "La actualización automática detecta fuentes que llevan más de 6 horas fallando:\n\n" + bad.map(([k, v]) => `- **${NAMES[k]}**: ${v.err} (último bien: ${v.ok || "nunca"})`).join("\n") + "\n\nQué mirar primero: el apartado **Mantenimiento** del README. Esta issue se cerrará sola cuando todo vuelva a funcionar.";
+  const body = "La actualización automática detecta fuentes que llevan más de 6 horas fallando:\n\n" + bad.map(([k, v]) => `- **${NAMES[k]}**: ${v.err} (último bien: ${v.ok || "nunca"})`).join("\n") + "\n\nQué mirar primero: el apartado **Mantenimiento** de docs/desarrollo.md. Esta issue se cerrará sola cuando todo vuelva a funcionar.";
   await fetch(`https://api.github.com/repos/${repo}/issues`, { method: "POST", headers: H, body: JSON.stringify({ title: "⚠️ Copa a Copa: una fuente de datos está fallando", body, labels: ["alerta"] }) });
   console.log("issue abierta");
 } else if (!bad.length && cur) {
