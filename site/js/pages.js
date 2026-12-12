@@ -8,6 +8,12 @@ const trCls = c => ES()?.cls?.[c] || c;
 const trRar = r => ES()?.rarity?.[r] || r;
 const GEAR_ES = { "DAMAGE": "Daño", "SPEED": "Velocidad", "SHIELD": "Escudo", "HEALTH": "Vida", "VISION": "Visión", "RELOAD SPEED": "Velocidad de recarga", "SUPER CHARGE": "Carga de súper", "GADGET CHARGE": "Carga de gadget", "PET POWER": "Poder de mascota", "GADGET COOLDOWN": "Enfriamiento de gadget", "TALK TO THE HAND": "Habla con la mano", "STICKY SPIKES": "Púas pegajosas", "ENDURING TOXIN": "Toxina duradera", "SUPER TURRET": "Súper torreta", "LINGERING SMOKE": "Humo persistente", "STICKY OIL": "Aceite pegajoso", "BADGE OF HONOR": "Insignia de honor", "QUADRUPLETS": "Cuatrillizos", "EXHAUSTING STORM": "Tormenta agotadora", "THICC HEAD": "Cabezón", "BAT STORM": "Tormenta de murciélagos" };
 const gearName = g => L() === "es" ? (GEAR_ES[String(g).toUpperCase()] || pretty(g)) : pretty(g);
+// Brawlers con dos formas: la wiki pone sus ataques y súper en apartados distintos, así que se completan aquí
+const FORMS = {
+  BONNIE: { attack: "Loose Tooth / Bomber Jacket", super: "Star Launcher / Clyde", es: { attack: "Diente de leche / As en la manga", super: "Mujer bala / Clyde" } },
+  KAZE: { attack: "Kaze's Delivery Service / Silent Shuriken", super: "Fan Storm / Fist of the Brawl Star", es: { attack: "Entregas a domicilio / Shuriken silencioso", super: "Tormenta de abanicos / El puño de la Estrella de Brawl" } }
+};
+const withForms = (w, n) => { const f = FORMS[String(n || "").toUpperCase()]; if (!w || !f || w.attack) return w; return { ...w, attack: f.attack, super: f.super, es: { ...(w.es || {}), attack: f.es.attack, super: f.es.super } }; };
 const infoOf = id => (D.info || []).find(x => String(x.id) === String(id));
 const modeMeta = m => D.modes?.[String(m || "").toLowerCase()] || null;
 const MODE_ALIAS = { tagteam: 48000024, airhockey: 48000045, deathmatch5v5: 48000031 };
@@ -231,12 +237,12 @@ function vBrawler() {
   const mine = b ? battles.filter(x => x.br?.id === b.id) : [];
   const byM = [...group(mine, modeOf)].map(([m, a]) => ({ m, a, wr: winPct(a) })).sort((x, y) => y.a.length - x.a.length);
   const days = Object.keys(hist.days || {}).sort().filter(d => hist.days[d].b?.[b?.id] != null);
-  const wkB = WK?.b?.[String(inf?.name || b?.name || cat?.name || "").toUpperCase()];
+  const wkB = withForms(WK?.b?.[String(inf?.name || b?.name || cat?.name || "").toUpperCase()], inf?.name || b?.name || cat?.name);
   const offi = n => L() === "es" ? wkB?.es?.abil?.[String(n).toLowerCase()] : null;
-  const abil = (title, list, owned, folder, bk) => list?.length ? `<h3 style="margin-top:16px">${title}</h3><ul class="abil">${list.map(a => { const o = has(owned, a.name), of = offi(a.name), bf = of?.buff || (wkB?.abil?.[a.name.toLowerCase()]?.buff ? trX(wkB.abil[a.name.toLowerCase()].buff) : null), bo = b?.buffies?.[bk]; return `<li class="${o ? "own" : ""}">${a.id ? img(`${folder}/regular/${a.id}.png`, 44, "ab") : ui(folder === "gadgets" ? "wrench" : "starpow", 44)}<div><b>${esc(of?.name || trA(a.name))}${(of?.name || trA(a.name)) !== a.name ? ` <small class="muted">(${esc(a.name)})</small>` : ""} <span class="ck ${o ? "" : "no"}">${o ? "✓ " + t("owned") : t("notOwned")}</span></b>${of?.desc ? `<p>${esc(of.desc)}</p>` : a.desc ? `<p>${esc(trT(a.id, a.desc))}</p>` : ""}${bf ? `<p class="bufl"><span class="buft ${bk}">${t("withBuffie")}</span> ${esc(bf)}${b?.buffies ? ` <span class="ck ${bo ? "" : "no"}">${bo ? "✓" : t("notOwned")}</span>` : ""}</p>` : ""}</div></li>`; }).join("")}</ul>` : "";
+  const abil = (title, list, owned, folder, bk) => list?.length ? `<h3 style="margin-top:16px">${title}</h3><ul class="abil">${list.map(a => { const o = has(owned, a.name), of = offi(a.name), bf = of?.buff || (wkB?.abil?.[a.name.toLowerCase()]?.buff ? trX(wkB.abil[a.name.toLowerCase()].buff) : null), bo = b?.buffies?.[bk]; return `<li class="${o ? "own" : ""}">${a.id ? img(`${folder}/regular/${a.id}.png`, 44, "ab") : ui(folder === "gadgets" ? "wrench" : "starpow", 44)}<div><b>${esc(of?.name || trA(a.name))}${(of?.name || trA(a.name)) !== a.name ? ` <small class="muted">(${esc(a.name === a.name.toUpperCase() ? pretty(a.name) : a.name)})</small>` : ""} <span class="ck ${o ? "" : "no"}">${o ? "✓ " + t("owned") : t("notOwned")}</span></b>${of?.desc ? `<p>${esc(of.desc)}</p>` : a.desc ? `<p>${esc(trT(a.id, a.desc))}</p>` : ""}${bf ? `<p class="bufl"><span class="buft ${bk}">${t("withBuffie")}</span> ${esc(bf)}${b?.buffies ? ` <span class="ck ${bo ? "" : "no"}">${bo ? "✓" : t("notOwned")}</span>` : ""}</p>` : ""}</div></li>`; }).join("")}</ul>` : "";
   const ICO = { h: '<svg viewBox="0 0 24 24" class="abico"><rect x="1" y="1" width="22" height="22" rx="6" fill="#7a3cff"/><path d="M13.5 3.5 6.5 13h5l-1 7.5 7-9.5h-5z" fill="#ffc21a" stroke="#141b3a" stroke-width="1.2" stroke-linejoin="round"/></svg>', buf: k => `<svg viewBox="0 0 24 24" class="abico"><rect x="1" y="1" width="22" height="22" rx="6" fill="${k === "g" ? "#1fbf75" : k === "s" ? "#ffc21a" : "#7a3cff"}"/><path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fff" stroke="#141b3a" stroke-width="1.2" stroke-linejoin="round"/></svg>` };
   const rarity = inf?.rarity;
-  const wk = WK?.b?.[String(inf?.name || b?.name || cat?.name || "").toUpperCase()];
+  const wk = withForms(WK?.b?.[String(inf?.name || b?.name || cat?.name || "").toUpperCase()], inf?.name || b?.name || cat?.name);
   const ab = wk?.abil || {}, bufOf = n => ab[String(n || "").toLowerCase()]?.buff;
   return `<a class="back" href="#brawlers">← ${t("tabs.brawlers")}</a>
   <div class="bhead">${brImg(b || inf || cat, 120)}<div>
