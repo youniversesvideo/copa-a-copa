@@ -25,18 +25,13 @@ function vHoy() {
     <div class="st hl"><b>${wins}</b><span>${t("winsToday")}</span></div>
     <div class="st"><b class="${tc > 0 ? "up" : tc < 0 ? "down" : ""}">${sign(tc)}</b><span>${t("trophiesToday")}</span></div>
     <div class="st"><b>${tb.length}</b><span>${t("gamesToday")}</span></div>
-    <div class="st"><b>${left}</b><span>${t("tasksLeft")}</span></div>
+    <div class="st"><b>${unplayed}</b><span>${L() === "es" ? "eventos sin jugar" : "events not played"}</span></div>
   </div>
   ${hot.length ? `<p class="hotline">${ui("fire", 18)} ${t("onStreak")} ${hot.map(b => `${brLink(b, `<b>${esc(b.nice)}</b>`)} ${b.streak}`).join(" · ")}</p>` : ""}
   ${play}
   <div class="cols">
     <div>
-      <div class="box"><h3>${t("tasks")}</h3>
-        <ul class="check">${my.checklist.map(c => `<li class="${done.has(c.id) ? "done" : ""}"><input type="checkbox" id="c-${esc(c.id)}" data-chk="${esc(c.id)}" ${done.has(c.id) ? "checked" : ""}><span><label for="c-${esc(c.id)}">${esc(chkText(c))}</label></span><button data-delchk="${esc(c.id)}" aria-label="${t("remove")}">✕</button></li>`).join("")}</ul>
-        <form class="addrow" id="addchk"><input id="chktxt" placeholder="${esc(t("addTask"))}" aria-label="${esc(t("newTask"))}"><button class="pri">${t("add")}</button></form>
-        <p class="muted small">${t("tasksNote")}</p>
-      </div>
-      <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("events")}</h3><span class="muted small">${t("evUnplayed", { n: unplayed, t: evs.length })}</span></div>
+      <div class="box"><div class="row"><h3 style="margin:0">${t("events")}</h3><span class="muted small">${t("evUnplayed", { n: unplayed, t: evs.length })}</span></div>
         ${evs.length ? `<ul class="evl">${evs.slice(0, evN).map(e => `<li><a class="evrow" href="#map-${esc(e.ev.id)}" style="--mc:${esc(modeMeta(e.ev.mode)?.color || "#ffc21a")}">
           <span class="evthumb">${mapImg(e.ev.id)}</span>
           <span class="evtxt"><b class="bn">${modeIcon(e.ev.mode, 22)}<span>${esc(mapNm(e.ev.map || ""))}</span></b><small class="muted">${esc(modeName(e.ev.mode))}${mapsInfo[e.ev.id]?.env ? " · " + esc(envName(mapsInfo[e.ev.id].env)) : ""} · ${esc(timeLeft(e))}</small></span>
@@ -102,7 +97,7 @@ function vPerfil() {
       <h3 style="margin-top:16px">${t("streaksMax")}</h3>${streakMax.length ? streakMax.map(b => row(brN(b, `<span class="cell-i">${brImg(b, 28)}${esc(b.nice)}</span>`), b.maxStreak)).join("") : `<p class="muted">—</p>`}</div>
     <div class="box"><h3>${t("powerDist")}</h3>
       <div class="vb">${pw.map((v, i) => `<div><b style="bottom:calc(${v / pwMax * 80}% + 22px)">${v || ""}</b><i style="height:${v / pwMax * 80}%;background:${i === 10 ? "var(--g)" : "var(--y)"}"></i><span>${i + 1}</span></div>`).join("")}</div>
-      ${coll.length ? `<h3 style="margin-top:16px">${t("tabs.coleccion")}</h3>` + coll.map(([k, h, tt]) => hbar(t(k), tt ? Math.round(h / tt * 100) : 0, `${h}/${tt}`, tt ? Math.round(h / tt * 100) + " %" : "")).join("") : ""}
+
     </div>
   </div>
   <div class="box" style="margin-top:20px"><h3>${t("moreData")}</h3><div class="kvg">
@@ -114,8 +109,8 @@ function vPerfil() {
     ${row(t("brawlersMax"), `${list.filter(b => b.power >= 11).length} / ${owned}`)}
     ${row(t("trophiesAvg"), fmt(Math.round(P.trophies / Math.max(1, owned))))}
   </div></div>
-  <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">★ ${t("following")}</h3><a class="small" href="#pros">${t("tabs.pros")} →</a></div>
-    ${favs().length ? `<div class="chips" style="margin-top:10px">${favs().map(tag => `<span class="favchip">${nameBtn(tag, favName(tag))}${favBtn(tag, favName(tag))}</span>`).join("")}</div>` : `<p class="muted">${t("favEmpty")}</p>`}</div>`;
+
+`;
 }
 
 // ───────── vista: metas ─────────
@@ -342,20 +337,6 @@ function vAnalisis() {
   // copas por día (últimos 14 días de todo el registro)
   const dayMap = group(all, b => localKey(parseBT(b.t)));
   const dl = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const k = localKey(d), a = dayMap.get(k) || []; return { d, n: a.length, v: a.reduce((x, b) => x + (b.tc || 0), 0) }; });
-  // Se empieza en el primer día con partidas (mínimo 7 columnas) para no dejar media gráfica vacía
-  const f0 = dl.findIndex(x => x.n), dd = f0 < 0 ? [] : dl.slice(Math.min(f0, dl.length - 7));
-  const played = dd.filter(x => x.n), dTot = played.reduce((a, x) => a + x.v, 0);
-  const dBest = played.length ? played.reduce((a, x) => x.v > a.v ? x : a) : null, dWorst = played.length ? played.reduce((a, x) => x.v < a.v ? x : a) : null;
-  const mxP = Math.max(0, ...dd.map(x => x.v)), mxN = Math.max(0, ...dd.map(x => -x.v)), H = 150;
-  const hP = mxP || mxN ? Math.max(mxN ? 0 : H, Math.round(H * mxP / (mxP + mxN))) : H, hN = H - hP;
-  const dShort = d => d.toLocaleDateString(L() === "es" ? "es-ES" : "en-GB", { weekday: "short" }).replace(".", "").slice(0, 2);
-  const dayChart = !dd.length ? `<p class="muted">—</p>` : `<p class="small" style="margin:0 0 8px"><b class="${dTot >= 0 ? "pos" : "neg"}">${sign(dTot)}</b> ${L() === "es" ? `en ${played.length} ${played.length === 1 ? "día" : "días"} con partidas` : `over ${played.length} ${played.length === 1 ? "day" : "days"} played`}${played.length > 1 ? ` · ${L() === "es" ? "mejor" : "best"} <b class="pos">${sign(dBest.v)}</b> · ${L() === "es" ? "peor" : "worst"} <b class="${dWorst.v >= 0 ? "pos" : "neg"}">${sign(dWorst.v)}</b>` : ""}</p>
-      <div class="tdc">${dd.map(x => `<div class="td${x.n ? "" : " off"}" title="${x.d.getDate()}/${x.d.getMonth() + 1}: ${x.n ? sign(x.v) + " · " + x.n + " " + t("gamesN") : "—"}">
-        <div class="tdp" style="height:${hP}px">${x.v > 0 ? `<b class="pos">${sign(x.v)}</b><i style="height:${Math.max(4, x.v / mxP * (hP - 18))}px"></i>` : x.n && x.v === 0 ? `<b>0</b>` : ""}</div>
-        <div class="tdz"></div>
-        <div class="tdn" style="height:${hN}px">${x.v < 0 ? `<i class="neg" style="height:${Math.max(4, -x.v / mxN * (hN - 18))}px"></i><b class="neg">${sign(x.v)}</b>` : ""}</div>
-        <span>${x.d.getDate()}<small>${dShort(x.d)}</small></span></div>`).join("")}</div>
-      ${played.length < 3 ? `<p class="muted small" style="margin:8px 0 0">${L() === "es" ? "Con más días jugados verás aquí tu tendencia." : "Play more days to see your trend here."}</p>` : ""}`;
   // consejos
   const tips = [];
   const m5 = modes.filter(x => x.a.length >= 5).sort((a, b) => b.wr - a.wr);
@@ -456,12 +437,10 @@ function vAnalisis() {
     </tbody></table></div>
   <div class="cols" style="margin-top:20px">
     <div class="box"><h3>${t("sdPlaces")}</h3>${soloR.length ? `<p class="muted small">${t("solo")} · ${soloR.length} ${t("gamesN")}</p>` + places(soloR, 10) : ""}${duoR.length ? `<p class="muted small" style="margin-top:14px">${t("duo")} · ${duoR.length} ${t("gamesN")}</p>` + places(duoR, 5) : ""}${!soloR.length && !duoR.length ? `<p class="muted">—</p>` : ""}</div>
-    <div class="box"><h3>${t("perDay")}</h3>
-      ${dayChart}
     </div>
   </div>
   ${rivalsBox(sel)}
-  <div class="box" style="margin-top:20px"><h3>${t("compareTitle")}</h3>${cmp}</div>`;
+  ${favs().length ? `<div class="box" style="margin-top:20px"><h3>${t("compareTitle")}</h3>${cmp}</div>` : ""}`;
 }
 async function loadOther(tag) {
   const id = encodeURIComponent(tag.replace("#", "")), dir = "data/" + id + "/";
@@ -577,6 +556,10 @@ function vColeccion() {
     if (mine.some(b => b.buffies)) { rows.push(["cBufG", mine.filter(b => b.buffies?.g).length, mine.length]); rows.push(["cBufS", mine.filter(b => b.buffies?.s).length, mine.length]); rows.push(["cBufH", mine.filter(b => b.buffies?.h).length, mine.length]); }
   }
   const ownedIds = new Set(mine.map(b => b.id));
+  if (!("info" in D)) need("info", "data/brawlers-info.json", []);
+  const WKc = got("wiki", "data/wiki.json", { b: {} }) || { b: {} };
+  const rarOf = b => { const r = String(infoOf(b.id)?.rarity?.name || WKc.b?.[String(b.name).toUpperCase()]?.stats?.Rarity || ""); return RAR_ORDER.find(x => x.toLowerCase() === r.toLowerCase()) || (/ultra/i.test(r) ? "Ultra Legendary" : null); };
+  const missingB = cat.filter(b => !ownedIds.has(b.id)).map(b => ({ ...b, r: rarOf(b) }));
   const missing = cat.filter(b => !ownedIds.has(b.id)).sort((a, b) => pretty(a.name).localeCompare(pretty(b.name))).map(b => brLink(b, esc(pretty(b.name))));
   const pb = (have, total) => total ? Math.round(have / total * 100) : null;
   const inc = mine.map(b => { const c = byIdC.get(b.id) || {}; return { b, g: b.gadgets?.length ?? 0, gT: c.gadgets?.length ?? 2, s: b.starPowers?.length ?? 0, sT: c.starPowers?.length ?? 2, h: b.hyperCharges?.length ?? 0, hT: c.hyperCharges?.length ?? (hcKnown ? 1 : 0), gr: b.gears?.length ?? 0 }; })
@@ -593,21 +576,22 @@ function vColeccion() {
     <div class="box"><h3>${t("progress")}</h3>
       ${rows.map(([k, have, total]) => { const p = pb(have, total); return `<div class="hb"><span class="l">${t(k)}</span><div class="bar"><i class="${p == null ? "mid" : p >= 80 ? "hi" : p >= 40 ? "mid" : "lo"}" style="width:${p ?? 100}%"></i></div><span class="v">${fmt(have)}${total ? `<small> / ${fmt(total)} · ${p} %</small>` : ""}</span></div>`; }).join("")}
       ${!hasItems ? `<p class="muted small">${t("itemsSoon")}</p>` : ""}
-      ${missing.length ? `<p class="small" style="margin-top:12px"><b>${t("missingBr", { n: missing.length })}</b> ${missing.join(", ")}</p>` : cat.length ? `<p class="okmsg" style="margin-top:12px">${t("allBrawlers")}</p>` : ""}
     </div>
-    <div class="box"><h3>${t("myCollect")}</h3>
-      <p class="muted small" style="margin-top:-4px">${t("collectNote")}</p>
-      <ul class="collc">${coll.map((c, i) => { const p = c.total > 0 ? Math.min(100, Math.round(c.have / c.total * 100)) : 0; const nm = esc(c.text || t("col." + c.id)); return `<li><span class="cn">${nm}</span>
-        <span class="cin"><input type="number" min="0" inputmode="numeric" value="${c.have}" data-ch="${i}" aria-label="${nm}: ${t("have")}"><span>/</span><input type="number" min="0" inputmode="numeric" value="${c.total || ""}" placeholder="${t("total")}" data-ct="${i}" aria-label="${nm}: ${t("total")}"></span>
-        <span class="cp"><span class="bar"><i style="width:${p}%"></i></span><small class="muted">${c.total > 0 ? p + "%" : ""}</small></span><button data-cdel="${i}" aria-label="${t("remove")} ${nm}">✕</button></li>`; }).join("")}</ul>
-      <form class="addrow" id="addcoll"><input id="colltxt" placeholder="${esc(t("addCollect"))}" aria-label="${esc(t("addCollect"))}"><button class="pri">${t("add")}</button></form>
+    <div class="box"><h3>${L() === "es" ? `Brawlers que te faltan (${missingB.length})` : `Brawlers you're missing (${missingB.length})`}</h3>
+      ${missingB.length ? `<p class="muted small" style="margin-top:-4px">${L() === "es" ? "Se consiguen con <b>créditos</b> en <b>Brawler Blast</b> (en la colección de brawlers del juego), que sustituyó a Starr Road en 2026. Los créditos llenan la siguiente rareza en un orden fijo; al abrirlo, el brawler sale de entre los que te faltan de esa rareza y a veces puedes elegir." : "Unlocked with <b>Credits</b> in <b>Brawler Blast</b> (in the game's Brawler Collection), which replaced Starr Road in 2026. Credits fill the next rarity in a fixed order; when it opens, the brawler comes from the ones you're missing of that rarity, and sometimes you get to choose."}</p>
+      ${RAR_ORDER.filter(r => missingB.some(x => x.r === r)).map(r => `<div class="mrar"><div class="row"><b>${esc(rarName(r))}</b><span class="muted small">${RAR_COST[r] ? fmt(RAR_COST[r]) + (L() === "es" ? " créditos" : " credits") : ""}</span></div><div class="duels">${missingB.filter(x => x.r === r).map(x => `<a class="duel" href="#brawler-${x.id}" title="${esc(pretty(x.name))}">${brImg(x, 40)}<small>${esc(pretty(x.name))}</small></a>`).join("")}</div></div>`).join("")}
+      ${missingB.some(x => !x.r) ? `<div class="mrar"><b>${L() === "es" ? "Otros" : "Other"}</b><div class="duels">${missingB.filter(x => !x.r).map(x => `<a class="duel" href="#brawler-${x.id}">${brImg(x, 40)}<small>${esc(pretty(x.name))}</small></a>`).join("")}</div></div>` : ""}
+      <p class="muted small" style="margin-top:10px">${L() === "es" ? "Costes oficiales de las notas de versión de agosto de 2026." : "Official costs from the August 2026 release notes."}</p>` : `<p class="okmsg">${t("allBrawlers")}</p>`}
     </div>
   </div>
   ${hasItems ? `<div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("pending")}</h3><button class="chip" id="collAll" aria-pressed="${!!settings.collAll}">${t("showAll")}</button></div>
     <p class="muted small">${t("sortHint")}</p><table class="tbl stack"><thead><tr>${th("name", t("brawler"), false)}${th("tr", t("trophies"))}${th("power", t("power"))}${th("g", t("gadgetsS"))}${th("s", t("starS"))}${hcKnown ? th("h", t("hyperS")) : ""}${th("gr", t("gearsS"))}${mine.some(b => b.buffies) ? th("buf", t("buffiesS")) : ""}${th("miss", t("missingS"))}</tr></thead><tbody>
-    ${inc.slice(0, 120).map(x => `<tr><td>${brLink(x.b, `<span class="cell-i">${brImg(x.b, 26)}<b>${esc(x.b.nice)}</b></span>`)}</td><td class="n">${fmt(x.b.trophies)}</td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td>${x.b.buffies ? `<td class="n">${["g", "s", "h"].map(k => x.b.buffies[k] ? `<span class="up">${k.toUpperCase()}</span>` : `<span class="muted">·</span>`).join(" ")}</td>` : ""}<td class="n"><b>${x.miss}</b></td></tr>`).join("") || `<tr><td colspan="9">${t("allDone")}</td></tr>`}
-    </tbody></table></div>` : ""}`;
+    ${inc.slice(0, settings.collMore ? 200 : 15).map(x => `<tr><td>${brLink(x.b, `<span class="cell-i">${brImg(x.b, 26)}<b>${esc(x.b.nice)}</b></span>`)}</td><td class="n">${fmt(x.b.trophies)}</td><td class="n">${tick(x.b.power, 11)}</td><td class="n">${tick(x.g, x.gT)}</td><td class="n">${tick(x.s, x.sT)}</td>${hcKnown ? `<td class="n">${tick(x.h, x.hT)}</td>` : ""}<td class="n">${x.gr}</td>${x.b.buffies ? `<td class="n">${["g", "s", "h"].map(k => x.b.buffies[k] ? `<span class="up">${k.toUpperCase()}</span>` : `<span class="muted">·</span>`).join(" ")}</td>` : ""}<td class="n"><b>${x.miss}</b></td></tr>`).join("") || `<tr><td colspan="9">${t("allDone")}</td></tr>`}
+    </tbody></table>${inc.length > 15 ? `<button class="chip" id="collMore" style="margin-top:10px">${settings.collMore ? (L() === "es" ? "Ver menos" : "Show less") : (L() === "es" ? `Ver los ${inc.length}` : `Show all ${inc.length}`)}</button>` : ""}</div>` : ""}`;
 }
+const RAR_ORDER = ["Rare", "Super Rare", "Epic", "Mythic", "Legendary", "Ultra Legendary"];
+const RAR_COST = { "Rare": 160, "Super Rare": 430, "Epic": 925, "Mythic": 1900, "Legendary": 3800, "Ultra Legendary": 5500 };
+const rarName = r => L() === "es" ? ({ "Rare": "Especial", "Super Rare": "Superespecial", "Epic": "Épico", "Mythic": "Mítico", "Legendary": "Legendario", "Ultra Legendary": "Ultralegendario" }[r] || r) : r;
 
 // ───────── vista: pros ─────────
 function vPros() {
@@ -738,7 +722,24 @@ function vMeta() {
   <div class="box" style="margin-bottom:20px"><div class="row"><h3 style="margin:0">${t("tierAuto")}</h3><div class="seg"><button class="chip" data-tsrc="com" aria-pressed="${!!useCom}">${t("srcCom2")}</button><button class="chip" data-tsrc="pros" aria-pressed="${!useCom}">${t("srcPros")}</button></div></div>
     ${["S", "A", "B", "C"].map(k => tiers[k].length ? `<div class="tier"><span class="tl t${k}">${k}</span><div class="chips">${tiers[k].map(chip).join("")}</div></div>` : "").join("")}
     <p class="muted small">${useCom ? t("tierComNote", { g: fmt(stats.games), p: fmt(stats.players || 0), n: minN }) : t("tierAutoNote", { n: minN })}</p></div>
-  <div class="box"><h3>${t("mostPicked")}</h3>${all.slice(0, 12).map(x => hbar(pretty(x.name), Math.round(x.n / all[0].n * 100), Math.round(x.n / games * 1000) / 10 + " %", x.n, brLink(x, brImg(x, 22)))).join("")}<p class="muted small">${t("mostPickedNote")}</p></div>`;
+`;
+}
+
+function dayBarsHtml(dl) {
+  // Se empieza en el primer día con partidas (mínimo 7 columnas) para no dejar media gráfica vacía
+  const f0 = dl.findIndex(x => x.n), dd = f0 < 0 ? [] : dl.slice(Math.min(f0, dl.length - 7));
+  const played = dd.filter(x => x.n), dTot = played.reduce((a, x) => a + x.v, 0);
+  const dBest = played.length ? played.reduce((a, x) => x.v > a.v ? x : a) : null, dWorst = played.length ? played.reduce((a, x) => x.v < a.v ? x : a) : null;
+  const mxP = Math.max(0, ...dd.map(x => x.v)), mxN = Math.max(0, ...dd.map(x => -x.v)), H = 150;
+  const hP = mxP || mxN ? Math.max(mxN ? 0 : H, Math.round(H * mxP / (mxP + mxN))) : H, hN = H - hP;
+  const dShort = d => d.toLocaleDateString(L() === "es" ? "es-ES" : "en-GB", { weekday: "short" }).replace(".", "").slice(0, 2);
+  return !dd.length ? `<p class="muted">—</p>` : `<p class="small" style="margin:0 0 8px"><b class="${dTot >= 0 ? "pos" : "neg"}">${sign(dTot)}</b> ${L() === "es" ? `en ${played.length} ${played.length === 1 ? "día" : "días"} con partidas` : `over ${played.length} ${played.length === 1 ? "day" : "days"} played`}${played.length > 1 ? ` · ${L() === "es" ? "mejor" : "best"} <b class="pos">${sign(dBest.v)}</b> · ${L() === "es" ? "peor" : "worst"} <b class="${dWorst.v >= 0 ? "pos" : "neg"}">${sign(dWorst.v)}</b>` : ""}</p>
+      <div class="tdc">${dd.map(x => `<div class="td${x.n ? "" : " off"}" title="${x.d.getDate()}/${x.d.getMonth() + 1}: ${x.n ? sign(x.v) + " · " + x.n + " " + t("gamesN") : "—"}">
+        <div class="tdp" style="height:${hP}px">${x.v > 0 ? `<b class="pos">${sign(x.v)}</b><i style="height:${Math.max(4, x.v / mxP * (hP - 18))}px"></i>` : x.n && x.v === 0 ? `<b>0</b>` : ""}</div>
+        <div class="tdz"></div>
+        <div class="tdn" style="height:${hN}px">${x.v < 0 ? `<i class="neg" style="height:${Math.max(4, -x.v / mxN * (hN - 18))}px"></i><b class="neg">${sign(x.v)}</b>` : ""}</div>
+        <span>${x.d.getDate()}<small>${dShort(x.d)}</small></span></div>`).join("")}</div>
+      ${played.length < 3 ? `<p class="muted small" style="margin:8px 0 0">${L() === "es" ? "Con más días jugados verás aquí tu tendencia." : "Play more days to see your trend here."}</p>` : ""}`;
 }
 
 // ───────── vista: guías ─────────

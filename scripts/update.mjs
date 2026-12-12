@@ -431,13 +431,29 @@ async function latestPatch(cfg) {
 }
 
 const KEEP = ["Health", "HealthLabel", "Attack", "AttackLabel", "AttackBullets", "AttackRange", "Reload", "Super", "SuperLabel", "SuperBullets", "SuperRange", "MovementSpeed", "HyperchargeMultiplier", "Gadget1Name", "Gadget1Cooldown", "Gadget2Name", "Gadget2Cooldown", "StarPower1Name", "StarPower1", "StarPower1Label", "StarPower2Name", "StarPower2", "StarPower2Label", "AttackSuperCharge", "Class", "Rarity", "Title"];
+// Aspectos de cada brawler desde la plantilla {{Skin Gallery}} de la wiki: nombre, cómo se consigue, rareza y si es limitado.
+function parseSkins(w) {
+  const i = w.indexOf("{{Skin Gallery"); if (i < 0) return [];
+  let d = 0, j = i;
+  for (; j < w.length - 1; j++) { const two = w.slice(j, j + 2); if (two === "{{") { d++; j++; } else if (two === "}}") { d--; j++; if (!d) break; } }
+  const body = w.slice(i + 2, j - 1), parts = []; let cur = "", dd = 0;
+  for (let k = 0; k < body.length; k++) { const c = body[k], two = body.slice(k, k + 2); if (two === "{{" || two === "[[") { dd++; cur += two; k++; continue; } if (two === "}}" || two === "]]") { dd--; cur += two; k++; continue; } if (c === "|" && !dd) { parts.push(cur); cur = ""; continue; } cur += c; }
+  parts.push(cur);
+  const kv = {}; for (const p of parts) { const m = p.match(/^\s*([A-Za-z]+?)(P?\d+)\s*=\s*([\s\S]*)$/); if (m) (kv[m[2]] ||= {})[m[1]] = m[3].trim(); }
+  const clean = v => String(v || "").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^}]*\}\}/g, "").replace(/<[^>]+>/g, "").replace(/'''?/g, "").replace(/\s+/g, " ").trim();
+  return Object.entries(kv).filter(([, x]) => x.Name).map(([id, x]) => {
+    const cost = String(x.Cost || ""), flag = (cost.match(/'''([A-Z])'''/) || [])[1] || null;
+    return [clean(x.Name), clean(cost.replace(/•?\s*'''[A-Z]'''/g, "")), clean(x.Rarity) || null, flag, id.startsWith("P") ? 1 : 0];
+  });
+}
+
 async function updateWiki() {
   const fp = join(DATA, "wiki.json"), old = await readJSON(fp, { at: null, b: {} });
-  if (old.v === 4 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
+  if (old.v === 5 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
   const info = await readJSON(join(DATA, "brawlers-info.json"), []), cat = await readJSON(join(DATA, "brawlers.json"), []);
   const tc = s => String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z0-9])/g, (m, a, c) => a + c.toUpperCase());
   const names = [...new Set([...info.map(b => b.name), ...cat.map(b => tc(b.name)).filter(n => !info.some(i => i.name.toUpperCase() === n.toUpperCase()))])];
-  const out = {};
+  const out = {}, skins = {};
   for (let i = 0; i < names.length; i += 40) {
     const chunk = names.slice(i, i + 40);
     const u = `${WIKI}?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&titles=${encodeURIComponent(chunk.join("|"))}`;
@@ -450,6 +466,7 @@ async function updateWiki() {
       let src = p.title; while (redir.has(src)) src = redir.get(src);
       const key = (names.find(n => n.toLowerCase() === src.toLowerCase()) || names.find(n => n.toLowerCase() === p.title.toLowerCase()) || p.title).toUpperCase();
       const ib = infobox(w), sec = sections(w), stats = {};
+      try { const sk = parseSkins(w); if (sk.length) skins[key] = sk; } catch {}
       for (const k of KEEP) { const v = ib[k] ?? ib[k + "1"] ?? ib[k.replace(/^(Attack|Super|Health)(Label)?$/, "$1$21")]; if (v) stats[k] = v; }
       out[key] = { page: p.title, order: kitEnOrder(w), stats, attack: sec.attack, super: sec.super, hyper: sec.hyper, hyperDesc: sec.hyperDesc || null, hyperBuff: sec.hyperBuff || null, abil: sec.abil };
     }
@@ -473,7 +490,8 @@ async function updateWiki() {
   const all = await readJSON(join(DATA, "maps-all.json"), { list: [] });
   const keepNames = new Set([...all.list.map(m => m.name), ...Object.values(out).map(b => b.page), ...all.list.map(m => m.mode).filter(Boolean)]);
   const esn = {}; for (const [en, es] of Object.entries(esMap)) if (keepNames.has(en) && es !== en) esn[en] = es;
-  await writeJSON(fp, { v: 4, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", names: esn, b: out });
+  await writeJSON(fp, { v: 5, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", names: esn, b: out });
+  if (Object.keys(skins).length > 20) await writeJSON(join(DATA, "skins.json"), { at: new Date().toISOString(), b: skins });
   // nombres oficiales compactos para toda la web (mapas y habilidades)
   const ab = {};
   for (const b of Object.values(out)) {

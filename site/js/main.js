@@ -102,6 +102,7 @@ document.addEventListener("click", e => {
     followReq(on ? "POST" : "DELETE").then(() => { settings.follow = on ? cur() : null; settings.followNo = false; saveSettings(); toast("✓ " + t(on ? "followDone" : "followRemoved"), "ok"); render(); }, () => { b.disabled = false; toast(t("followErr"), "bad"); });
     return;
   }
+  if (b.id === "collMore") { settings.collMore = !settings.collMore; saveSettings(); render(); return; }
   if (b.dataset.duelall !== undefined) { window.duelAll = !window.duelAll; render(); return; }
   if (b.id === "followLater") { settings.followNo = true; saveSettings(); render(); return; }
   if (b.id === "welcomeX") { settings.welcomed = true; saveSettings(); render(); return; }

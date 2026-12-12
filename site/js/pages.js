@@ -177,6 +177,23 @@ function gearsBox(b) {
   <ul class="abil">${GEARS_ALL.map(([k, id, tEs, tEn]) => { const o = own.has(k); return `<li class="${o ? "own" : ""}">${img(`gears/regular/${id}.png`, 44, "ab")}<div><b>${esc(gearName(k))} ${b ? `<span class="ck ${o ? "" : "no"}">${o ? "✓ " + t("owned") : t("notOwned")}</span>` : ""}</b><p>${es ? tEs : tEn}</p></div></li>`; }).join("")}
   ${extra.map(g => `<li class="own"><span class="abph"></span><div><b>${esc(gearName(g))} <span class="ck">✓ ${t("owned")}</span></b></div></li>`).join("")}</ul>`;
 }
+// Aspectos del brawler (Brawl Stars Wiki). El juego no dice qué aspectos tienes: solo se marca el que llevas puesto.
+const costEs = c => L() !== "es" ? c : String(c)
+  .replace(/(\d[\d,]*) Gems/g, "$1 gemas").replace(/(\d[\d,]*) Bling/gi, "$1 bling").replace(/(\d[\d,]*) Coins/g, "$1 monedas")
+  .replace(/Free after reaching (\d+) Trophies/g, "Gratis al llegar a $1 copas").replace(/Free after unlocking ([^,]+)/g, "Gratis al desbloquear a $1")
+  .replace(/Brawl Pass Plus/g, "Brawl Pass Plus").replace(/Brawl Pass Exclusive/g, "Exclusivo del Brawl Pass").replace(/Free from/g, "Gratis en").replace(/Free for/g, "Gratis por")
+  .replace(/\bFree\b/g, "Gratis").replace(/\bor\b/g, "o").replace(/\band\b/g, "y").replace(/Starr Drops/g, "Starr Drops");
+function skinsBox(name, b) {
+  const S = got("skins", "data/skins.json", null); if (!S) return "";
+  const list = S.b?.[String(name || "").toUpperCase()]; if (!list?.length) return "";
+  const es = L() === "es", on = String(b?.skin || "").toLowerCase();
+  const rar = r => r ? (es ? ({ "Rare": "Especial", "Super Rare": "Superespecial", "Epic": "Épico", "Mythic": "Mítico", "Legendary": "Legendario", "Hypercharge": "Hipercarga", "Ultra Legendary": "Ultralegendario" }[r] || r) : r) : "";
+  const tag = f => f === "E" ? `<span class="ck no">${es ? "Limitado" : "Limited"}</span>` : f === "S" ? `<span class="ck no">${es ? "De temporada" : "Seasonal"}</span>` : "";
+  return `<div class="box skins" style="margin-top:20px"><h3>${es ? "Aspectos" : "Skins"} <span class="muted small">(${list.length})</span></h3>
+    <p class="muted small" style="margin-top:-4px">${es ? "El juego no dice qué aspectos tienes, así que aquí salen todos con cómo se consiguen; el que llevas puesto aparece marcado." : "The game doesn't say which skins you own, so all of them are listed with how to get them; the one you're wearing is marked."}</p>
+    <ul class="skl">${list.map(([n, c, r, f, pass]) => { const mine = on && (on === n.toLowerCase() || on.includes(n.toLowerCase())); return `<li class="${mine ? "own" : ""}"><div><b>${esc(n)}</b> ${r ? `<span class="rar">${esc(rar(r))}</span>` : ""} ${mine ? `<span class="ck">✓ ${es ? "Puesto" : "Equipped"}</span>` : ""}${tag(f)}${pass ? ` <span class="ck no">Brawl Pass</span>` : ""}</div><small>${esc(costEs(c)) || "—"}</small></li>`; }).join("")}</ul>
+    <p class="muted small" style="margin:10px 0 0">${es ? "Datos de la" : "Data from the"} <a href="https://brawlstars.fandom.com/wiki/${encodeURIComponent(pretty(name))}" target="_blank" rel="noopener">Brawl Stars Wiki ↗</a> (CC BY-SA)${es ? ", en inglés en parte." : "."}</p></div>`;
+}
 // Duelos a igual nivel: cuántos ataques completos necesita cada uno para derrotar al otro (datos de la wiki).
 // Vida y daño suben un 10 % por nivel en todos los brawlers, así que a igual nivel el resultado no depende del nivel.
 function combatBox(w, name, WK) {
@@ -285,6 +302,7 @@ function vBrawler() {
   </div>
   ${wikiBox(wk, inf?.name || name, b?.power)}
   ${combatBox(wk, inf?.name || name, WK)}
+  ${skinsBox(inf?.name || b?.name || cat?.name, b)}
   ${countersBox(inf?.name || b?.name || cat?.name || "")}
   ${topWithBrawler(selBr, inf?.name || b?.name || cat?.name)}
   ${b ? `<div class="box" style="margin-top:20px"><h3>${t("brHistory")}</h3>${lineChart("br" + b.id, days.map(dayLbl), days.map(d => hist.days[d].b[b.id]))}</div>` : ""}`;
@@ -393,8 +411,7 @@ function vHistorial2() {
     <div class="st"><b>${bestI > 0 ? sign(deltas[bestI]) : "—"}</b><span>${bestI > 0 ? t("hBest", { d: dayLbl(days[bestI]) }) : t("hBestNone")}</span></div>
   </div>
   <div class="box"><h3>${t("hPerDay")}</h3>
-    ${d30.length > 1 ? `<div class="vbz">${["pos", "neg"].map(side => `<div class="vb" style="height:100%;padding:0;${side === "neg" ? "align-items:flex-start" : ""}">${d30.map(d => { const v = deltas[days.indexOf(d)] || 0; return `<div style="justify-content:${side === "neg" ? "flex-start" : "flex-end"}">${side === "pos" && v > 0 ? `<i style="height:${v / mx * 100}%" title="${esc(dayLbl(d))}: ${sign(v)}"></i>` : side === "neg" && v < 0 ? `<i class="neg" style="height:${-v / mx * 100}%" title="${esc(dayLbl(d))}: ${sign(v)}"></i>` : ""}</div>`; }).join("")}</div>`).join("")}</div>
-    <div class="vb" style="height:auto;padding:0">${d30.map((d, i) => `<div><span>${i % 3 ? "" : new Date(d + "T12:00").getDate()}</span></div>`).join("")}</div>` : `<p class="muted">${t("comeBack")}</p>`}
+    ${d30.length > 1 ? dayBarsHtml(d30.slice(-14).map(d => { const v = deltas[days.indexOf(d)]; return { d: new Date(d + "T12:00"), n: v == null ? 0 : 1, v: v || 0 }; })) : `<p class="muted">${t("comeBack")}</p>`}
   </div>
   <div class="box" style="margin-top:20px"><h3>${t("perDayTotal")}</h3>${lineChart("total", days.map(dayLbl), tot)}</div>
   <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("hBrawler")}</h3>
