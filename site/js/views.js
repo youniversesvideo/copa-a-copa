@@ -30,18 +30,18 @@ function vHoy() {
   ${hot.length ? `<p class="hotline">${ui("fire", 18)} ${t("onStreak")} ${hot.map(b => `${brLink(b, `<b>${esc(b.nice)}</b>`)} ${b.streak}`).join(" · ")}</p>` : ""}
   ${play}
   <div class="cols">
+    <div class="box"><h3>${t("lastGames")}</h3>
+      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => gameRow(b)).join("")}</ul>
+      <div class="morebar">${battles.length > lastN ? `<button id="lastMore">${t("seeMore", { n: Math.min(10, battles.length - lastN) })}</button>` : ""}${lastN > 8 ? `<button id="lastLess">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("noGames")}</p>`}
+    </div>
     <div>
-      ${retosBox(wins, tc, evs, tb)}
-      <div class="box" style="margin-top:20px"><div class="row"><h3 style="margin:0">${t("events")}</h3><span class="muted small">${t("evUnplayed", { n: unplayed, t: evs.length })}</span></div>
+      <div class="box"><div class="row"><h3 style="margin:0">${t("events")}</h3><span class="muted small">${t("evUnplayed", { n: unplayed, t: evs.length })}</span></div>
         ${evs.length ? `<ul class="evl">${evs.slice(0, evN).map(e => `<li><a class="evrow" href="#map-${esc(e.ev.id)}" style="--mc:${esc(modeMeta(e.ev.mode)?.color || "#ffc21a")}">
           <span class="evthumb">${mapImg(e.ev.id)}</span>
           <span class="evtxt"><b class="bn">${modeIcon(e.ev.mode, 22)}<span>${esc(mapNm(e.ev.map || ""))}</span></b><small class="muted">${esc(modeName(e.ev.mode))}${mapsInfo[e.ev.id]?.env ? " · " + esc(envName(mapsInfo[e.ev.id].env)) : ""} · ${esc(timeLeft(e))}</small></span>
           <span class="pill ${e.done ? "si" : "no"}">${e.done ? t("playedToday") : t("notPlayed")}</span></a></li>`).join("")}</ul><div class="morebar">${evs.length > evN ? `<button data-evn="${evs.length}">${t("seeMore", { n: evs.length - evN })}</button>` : ""}${evN > 5 ? `<button data-evn="5">${t("seeLess")}</button>` : ""}<a class="small" href="#mapas" style="align-self:center">${t("allMaps")} →</a></div>` : `<p class="muted">${t("noRotation")}</p>`}
       </div>
-    </div>
-    <div class="box"><h3>${t("lastGames")}</h3>
-      ${battles.length ? `<ul class="ev">${battles.slice(0, lastN).map(b => gameRow(b)).join("")}</ul>
-      <div class="morebar">${battles.length > lastN ? `<button id="lastMore">${t("seeMore", { n: Math.min(10, battles.length - lastN) })}</button>` : ""}${lastN > 8 ? `<button id="lastLess">${t("seeLess")}</button>` : ""}</div>` : `<p class="muted">${t("noGames")}</p>`}
+          <div style="margin-top:20px">${retosBox(wins, tc, evs, tb)}</div>
     </div>
   </div>`;
 }

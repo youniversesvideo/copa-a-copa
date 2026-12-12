@@ -13,7 +13,11 @@ function zoomImg(src, alt) {
   if (!z) { z = document.createElement("div"); z.id = "zoombox"; z.setAttribute("role", "dialog"); z.setAttribute("aria-modal", "true"); document.body.appendChild(z); }
   z.innerHTML = `<button class="zclose" aria-label="${t("close")}">✕</button><img src="${esc(src)}" alt="${esc(alt || "")}">`;
   z.hidden = false; z.querySelector(".zclose").focus();
+  // El botón atrás del móvil cierra la imagen en vez de salir de la página
+  try { history.pushState({ zoom: 1 }, ""); } catch {}
 }
+function closeZoom() { const z = $("zoombox"); if (!z || z.hidden) return; z.hidden = true; if (history.state?.zoom) history.back(); }
+window.addEventListener("popstate", () => { const z = $("zoombox"); if (z && !z.hidden) z.hidden = true; });
 document.addEventListener("click", e => {
   const bg = e.target.closest("[data-brgo]");
   if (bg && bg.dataset.brgo) { e.preventDefault(); e.stopPropagation(); location.hash = "#brawler-" + bg.dataset.brgo; return; }
@@ -21,9 +25,9 @@ document.addEventListener("click", e => {
   if (lvb) { const box = lvb.closest("[data-statbox]"), l = +lvb.dataset.lvl; box.querySelectorAll("[data-lvl]").forEach(x => x.setAttribute("aria-pressed", x === lvb)); box.querySelectorAll("[data-base]").forEach(x => { x.textContent = fmt(Math.round(+x.dataset.base * (1 + 0.1 * (l - 1)))); }); box.querySelectorAll("[data-basew]").forEach(x => { x.style.width = Math.round((1 + 0.1 * (l - 1)) / 2 * 100) + "%"; }); return; }
   const zb = e.target.closest("[data-zoom]");
   if (zb) { e.preventDefault(); zoomImg(zb.dataset.zoom, zb.dataset.alt); return; }
-  if (e.target.closest("#zoombox")) $("zoombox").hidden = true;
+  if (e.target.closest("#zoombox")) closeZoom();
 }, true);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && $("zoombox") && !$("zoombox").hidden) $("zoombox").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeZoom(); });
 
 // ───────── directos (Twitch, vía decapi.me, sin clave) ─────────
 const LIVE = {};
