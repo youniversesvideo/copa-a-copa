@@ -452,9 +452,18 @@ function parseSkins(w) {
   });
 }
 
+// Consejos de la comunidad: viñetas de la sección «Tips» (inglés) o «Consejos» (español) de la wiki
+function wikiTips(w, es) {
+  const m = w.match(es ? /^==\s*Consejos\s*==\s*$/mi : /^==\s*Tips\s*==\s*$/mi); if (!m) return [];
+  const rest = w.slice(w.indexOf(m[0]) + m[0].length), end = rest.search(/^==[^=]/m), sec = end < 0 ? rest : rest.slice(0, end);
+  const clean = v => v.replace(/\{\{(?:[^{}|]*\|)*([^{}|]*)\}\}/g, (x, last) => /^\d+$|^\s*$/.test(last) ? "" : last)
+    .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'''?/g, "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  return sec.split("\n").filter(l => /^\*[^*]/.test(l)).map(l => clean(l.replace(/^\*\s*/, ""))).filter(x => x.length > 20).slice(0, 14).map(x => x.length > 420 ? x.slice(0, 417).replace(/\s\S*$/, "") + "…" : x);
+}
+
 async function updateWiki() {
   const fp = join(DATA, "wiki.json"), old = await readJSON(fp, { at: null, b: {} });
-  if (old.v === 5 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
+  if (old.v === 6 && old.at && Date.now() - new Date(old.at) < 20 * 3600e3) return "skip";
   const info = await readJSON(join(DATA, "brawlers-info.json"), []), cat = await readJSON(join(DATA, "brawlers.json"), []);
   const tc = s => String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z0-9])/g, (m, a, c) => a + c.toUpperCase());
   const names = [...new Set([...info.map(b => b.name), ...cat.map(b => tc(b.name)).filter(n => !info.some(i => i.name.toUpperCase() === n.toUpperCase()))])];
@@ -472,8 +481,9 @@ async function updateWiki() {
       const key = (names.find(n => n.toLowerCase() === src.toLowerCase()) || names.find(n => n.toLowerCase() === p.title.toLowerCase()) || p.title).toUpperCase();
       const ib = infobox(w), sec = sections(w), stats = {};
       try { const sk = parseSkins(w); if (sk.length) skins[key] = sk; } catch {}
+      let tipsEn = []; try { tipsEn = wikiTips(w, false); } catch {}
       for (const k of KEEP) { const v = ib[k] ?? ib[k + "1"] ?? ib[k.replace(/^(Attack|Super|Health)(Label)?$/, "$1$21")]; if (v) stats[k] = v; }
-      out[key] = { page: p.title, order: kitEnOrder(w), stats, attack: sec.attack, super: sec.super, hyper: sec.hyper, hyperDesc: sec.hyperDesc || null, hyperBuff: sec.hyperBuff || null, abil: sec.abil };
+      out[key] = { page: p.title, order: kitEnOrder(w), stats, attack: sec.attack, super: sec.super, hyper: sec.hyper, hyperDesc: sec.hyperDesc || null, hyperBuff: sec.hyperBuff || null, tips: tipsEn, abil: sec.abil };
     }
     await sleep(500);
   }
@@ -486,6 +496,7 @@ async function updateWiki() {
     for (const b of Object.values(out)) {
       const w = txt.get(esMap[b.page] || b.page); if (!w) continue;
       const k = kitEs(w), es = { attack: k.attack, super: k.super, hyper: k.hyper, hyperDesc: k.hyperDesc, hyperBuff: k.hyperBuff, abil: {} };
+      try { const tp = wikiTips(w, true); if (tp.length) es.tips = tp; } catch {}
       b.order.gadgets.forEach((n, i) => { if (k.gadgets[i]) es.abil[n.toLowerCase()] = k.gadgets[i]; });
       b.order.stars.forEach((n, i) => { if (k.stars[i]) es.abil[n.toLowerCase()] = k.stars[i]; });
       b.es = es;
@@ -495,7 +506,7 @@ async function updateWiki() {
   const all = await readJSON(join(DATA, "maps-all.json"), { list: [] });
   const keepNames = new Set([...all.list.map(m => m.name), ...Object.values(out).map(b => b.page), ...all.list.map(m => m.mode).filter(Boolean)]);
   const esn = {}; for (const [en, es] of Object.entries(esMap)) if (keepNames.has(en) && es !== en) esn[en] = es;
-  await writeJSON(fp, { v: 5, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", names: esn, b: out });
+  await writeJSON(fp, { v: 6, at: new Date().toISOString(), src: "https://brawlstars.fandom.com", names: esn, b: out });
   if (Object.keys(skins).length > 20) await writeJSON(join(DATA, "skins.json"), { at: new Date().toISOString(), b: skins });
   // nombres oficiales compactos para toda la web (mapas y habilidades)
   const ab = {};

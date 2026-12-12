@@ -345,6 +345,11 @@ function vAnalisis() {
   if (m5.length > 1 && m5[m5.length - 1].wr < 45) tips.push(t("tipWorstMode", { m: esc(modeName(m5[m5.length - 1].m)), p: m5[m5.length - 1].wr }));
   const bad = brs.filter(x => x.a.length >= 4 && x.tc < 0).sort((a, b) => a.tc - b.tc)[0];
   if (bad) tips.push(t("tipBadBrawler", { b: brN(bad.n, esc(pretty(bad.n))), v: fmt1(Math.abs(bad.tc)) }));
+  // Mejora que más compensa: tu brawler más jugado al que le falta gadget (nivel 7+) o estelar (nivel 9+)
+  { const es = L() === "es", tot = sel.length;
+    const up = tot >= 15 ? brs.map(x => ({ x, mine: brawlers().find(b => UP(b.name) === UP(x.n)) })).filter(({ x, mine }) => mine && x.a.length / tot >= 0.2 && ((mine.power >= 7 && Array.isArray(mine.gadgets) && !mine.gadgets.length) || (mine.power >= 9 && Array.isArray(mine.starPowers) && !mine.starPowers.length))).sort((a, b) => b.x.a.length - a.x.a.length)[0] : null;
+    if (up) { const miss = up.mine.power >= 7 && !up.mine.gadgets.length ? (es ? "gadget" : "a gadget") : (es ? "habilidad estelar" : "a star power"), sh = Math.round(up.x.a.length / tot * 100);
+      tips.push(es ? `${brN(up.x.n, esc(pretty(up.x.n)))} es el ${sh} % de tus partidas y no tiene ${miss}: es donde mejor rinden tus monedas.` : `${brN(up.x.n, esc(pretty(up.x.n)))} is ${sh}% of your games and has no ${miss}: that's where your coins pay off most.`); } }
   if (best && best.tc > 0) tips.push(t("tipGoodBrawler", { b: brN(best.n, esc(pretty(best.n))), v: sign1(best.tc) }));
   const hb = blocks.filter(x => x.a.length >= 5).sort((a, b) => b.wr - a.wr)[0];
   if (hb) tips.push(t("tipHour", { h: hb.h, p: hb.wr }));

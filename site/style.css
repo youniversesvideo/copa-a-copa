@@ -593,3 +593,5 @@ ol.plist li::before{counter-increment:pl;content:counter(pl);font-weight:800;col
 @media(min-width:701px){.maphead-img .mapbig{height:220px}}
 .maphead-img .zhint{position:absolute;left:8px;bottom:8px;background:#141b3acc;color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:8px}
 .retos li b{font-size:13px;margin-bottom:3px}.retos .bar{height:6px}.retos ul{gap:6px}
+.wtips ul{margin:8px 0 10px;padding-left:20px;display:grid;gap:8px}
+.wtips li{line-height:1.45}

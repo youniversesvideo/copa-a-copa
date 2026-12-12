@@ -194,6 +194,18 @@ function skinsBox(name, b) {
     <ul class="skl">${list.map(([n, c, r, f, pass]) => { const mine = on && (on === n.toLowerCase() || on.includes(n.toLowerCase())); return `<li class="${mine ? "own" : ""}"><div><b>${esc(n)}</b> ${r ? `<span class="rar">${esc(rar(r))}</span>` : ""} ${mine ? `<span class="ck">✓ ${es ? "Puesto" : "Equipped"}</span>` : ""}${tag(f)}${pass ? ` <span class="ck no">Brawl Pass</span>` : ""}</div><small>${esc(costEs(c)) || "—"}</small></li>`; }).join("")}</ul>
     <p class="muted small" style="margin:10px 0 0">${es ? "Datos de la" : "Data from the"} <a href="https://brawlstars.fandom.com/wiki/${encodeURIComponent(pretty(name))}" target="_blank" rel="noopener">Brawl Stars Wiki ↗</a> (CC BY-SA)${es ? ", en inglés en parte." : "."}</p></div>`;
 }
+// Consejos de la comunidad (sección «Consejos»/«Tips» de la Brawl Stars Wiki)
+function tipsBox(w, name) {
+  if (!w) return "";
+  const es = L() === "es", esT = w.es?.tips || [], enT = w.tips || [], list = es && esT.length ? esT : enT;
+  if (!list.length) return "";
+  const all = window.tipsAll, shown = all ? list : list.slice(0, 5);
+  return `<div class="box wtips" style="margin-top:20px"><h3>${es ? "Consejos de la comunidad" : "Community tips"}</h3>
+    ${es && !esT.length ? `<p class="muted small" style="margin-top:-4px">La wiki en español aún no tiene consejos de este brawler: estos son los de la versión en inglés.</p>` : ""}
+    <ul>${shown.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    ${list.length > 5 ? `<button class="chip" data-tipsall>${all ? (es ? "Ver menos" : "Show less") : (es ? `Ver los ${list.length}` : `Show all ${list.length}`)}</button>` : ""}
+    <p class="muted small" style="margin:10px 0 0">${es ? "Escritos por la comunidad en la" : "Written by the community on the"} <a href="https://brawlstars.fandom.com/${es && esT.length ? "es/" : ""}wiki/${encodeURIComponent(w.page || pretty(name))}" target="_blank" rel="noopener">Brawl Stars Wiki ↗</a> (CC BY-SA).</p></div>`;
+}
 // Duelos a igual nivel: cuántos ataques completos necesita cada uno para derrotar al otro (datos de la wiki).
 // Vida y daño suben un 10 % por nivel en todos los brawlers, así que a igual nivel el resultado no depende del nivel.
 function combatBox(w, name, WK) {
@@ -301,6 +313,7 @@ function vBrawler() {
     </div>
   </div>
   ${wikiBox(wk, inf?.name || name, b?.power)}
+  ${tipsBox(wk, inf?.name || name)}
   ${combatBox(wk, inf?.name || name, WK)}
   ${skinsBox(inf?.name || b?.name || cat?.name, b)}
   ${countersBox(inf?.name || b?.name || cat?.name || "")}

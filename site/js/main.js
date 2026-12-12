@@ -105,6 +105,7 @@ document.addEventListener("click", e => {
   }
   if (b.id === "histMore") { window.histN = (window.histN || 10) + 20; render(); return; }
   if (b.id === "collMore") { settings.collMore = !settings.collMore; saveSettings(); render(); return; }
+  if (b.dataset.tipsall !== undefined) { window.tipsAll = !window.tipsAll; render(); return; }
   if (b.dataset.duelall !== undefined) { window.duelAll = !window.duelAll; render(); return; }
   if (b.id === "followLater") { settings.followNo = true; saveSettings(); render(); return; }
   if (b.id === "welcomeX") { settings.welcomed = true; saveSettings(); render(); return; }
